@@ -39,7 +39,7 @@ function Guarded() {
   ];
   return (
     <Shell
-      brand={{ title: 'Reynrel Partner', subtitle: 'Admin panel' }}
+      brand={{ title: 'Reyven Partner', subtitle: 'Admin panel' }}
       items={items}
       user={{ name: user.name, sub: `${user.email} · ${user.role}` }}
       onLogout={() => { logout(); navigate('/admin/login'); }}

@@ -1,27 +1,38 @@
 import { createContext, useContext, useEffect } from 'react';
+import { SiteContext, EMPTY_SITE } from '../site/lib/data';
 
-const SITE_NAME = 'Reyven Technologies';
-const SITE_URL = 'https://reynrel.in';
-const DEFAULT_IMAGE = `${SITE_URL}/assets/brand/og-image.png`;
-
-// During build-time prerendering the page's metadata is collected here instead of being
-// written to document.head (see src/site/entry-server.jsx).
+// During server rendering the page's metadata is collected here instead of being written to
+// document.head (see src/site/entry-server.jsx and backend/lib/ssr.js).
 export const SeoContext = createContext(null);
 
-export function buildSeo({ title, description, path = '/', jsonLd, image, noindex, fullTitle }) {
-  const t = fullTitle || (title ? `${title} | ${SITE_NAME}` : SITE_NAME);
+const abs = (base, u) => (!u ? '' : /^https?:\/\//.test(u) ? u : `${base}${u.startsWith('/') ? '' : '/'}${u}`);
+
+export function buildSeo(props, settings) {
+  const s = settings?.seo || {};
+  const override = props.page ? settings?.pages?.[props.page] || {} : {};
+  const base = (s.siteUrl || (typeof window !== 'undefined' ? window.location.origin : '')).replace(/\/+$/, '');
+  const company = settings?.company?.name || 'Reyven Technologies';
+  const rawTitle = override.title || props.title;
+  const title = props.fullTitle && !override.title ? props.fullTitle
+    : rawTitle ? (s.titleTemplate || `%s | ${company}`).replace('%s', rawTitle) : s.defaultTitle || company;
+  const path = props.path || '/';
   return {
-    title: t,
-    description,
-    url: `${SITE_URL}${path === '/' ? '/' : path.replace(/\/$/, '')}`,
-    image: image ? `${SITE_URL}${image}` : DEFAULT_IMAGE,
-    jsonLd: jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [],
-    noindex: !!noindex
+    title,
+    description: override.description || props.description || s.defaultDescription || '',
+    url: props.canonical ? abs(base, props.canonical) : `${base}${path === '/' ? '/' : path.replace(/\/$/, '')}`,
+    image: abs(base, override.ogImage || props.image || s.defaultOgImage || '/assets/brand/og-image.png'),
+    keywords: props.keywords || '',
+    type: props.type || 'website',
+    publishedTime: props.publishedTime || '',
+    modifiedTime: props.modifiedTime || '',
+    jsonLd: props.jsonLd ? (Array.isArray(props.jsonLd) ? props.jsonLd.filter(Boolean) : [props.jsonLd]) : [],
+    noindex: !!(props.noindex || override.noindex)
   };
 }
 
-function setMetaTag(attr, key, content) {
+function setMeta(attr, key, content) {
   let el = document.querySelector(`meta[${attr}="${key}"]`);
+  if (!content) { el?.remove(); return; }
   if (!el) {
     el = document.createElement('meta');
     el.setAttribute(attr, key);
@@ -40,28 +51,30 @@ function setCanonical(href) {
   link.setAttribute('href', href);
 }
 
-// Plain DOM API instead of react-helmet: react-helmet v6 relies on legacy
-// lifecycle methods that don't reliably flush to document.head under React 18.
 const Seo = (props) => {
   const ssr = useContext(SeoContext);
-  const s = buildSeo(props);
+  const site = useContext(SiteContext) || EMPTY_SITE;
+  const s = buildSeo(props, site.settings);
   if (ssr) Object.assign(ssr, s);
 
   const key = JSON.stringify(s);
   useEffect(() => {
+    const indexable = site.settings?.seo?.allowIndexing !== false && !s.noindex;
     document.title = s.title;
-    if (s.description) setMetaTag('name', 'description', s.description);
-    setMetaTag('name', 'robots', s.noindex ? 'noindex, nofollow' : 'index, follow');
+    setMeta('name', 'description', s.description);
+    setMeta('name', 'robots', indexable ? 'index, follow, max-image-preview:large' : 'noindex, nofollow');
     setCanonical(s.url);
-    setMetaTag('property', 'og:title', s.title);
-    if (s.description) setMetaTag('property', 'og:description', s.description);
-    setMetaTag('property', 'og:url', s.url);
-    setMetaTag('property', 'og:image', s.image);
-    setMetaTag('property', 'og:type', 'website');
-    setMetaTag('property', 'og:site_name', SITE_NAME);
-    setMetaTag('name', 'twitter:card', 'summary_large_image');
-    setMetaTag('name', 'twitter:title', s.title);
-    if (s.description) setMetaTag('name', 'twitter:description', s.description);
+    setMeta('name', 'keywords', s.keywords);
+    setMeta('property', 'og:title', s.title);
+    setMeta('property', 'og:description', s.description);
+    setMeta('property', 'og:url', s.url);
+    setMeta('property', 'og:image', s.image);
+    setMeta('property', 'og:type', s.type === 'article' ? 'article' : 'website');
+    setMeta('property', 'article:published_time', s.publishedTime);
+    setMeta('property', 'article:modified_time', s.modifiedTime);
+    setMeta('name', 'twitter:card', 'summary_large_image');
+    setMeta('name', 'twitter:title', s.title);
+    setMeta('name', 'twitter:description', s.description);
     document.querySelectorAll('script[data-seo-jsonld]').forEach((n) => n.remove());
     for (const obj of s.jsonLd) {
       const tag = document.createElement('script');

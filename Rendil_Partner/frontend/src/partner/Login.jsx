@@ -29,7 +29,7 @@ export default function Login() {
   return (
     <div className="min-h-screen grid lg:grid-cols-2">
       <div className="hidden lg:flex flex-col justify-between bg-slate-950 text-white p-12">
-        <div className="flex items-center gap-2.5"><img src="/logo.png" alt="" className="w-8 h-8" /><span className="font-semibold text-lg">Reynrel Partner</span></div>
+        <div className="flex items-center gap-2.5"><img src="/logo.png" alt="" className="w-8 h-8" /><span className="font-semibold text-lg">Reyven Partner</span></div>
         <div>
           <h1 className="text-4xl font-bold leading-tight">Your customers and commission in one place.</h1>
           <ul className="mt-8 space-y-3 text-slate-300">
@@ -38,18 +38,18 @@ export default function Login() {
             ))}
           </ul>
         </div>
-        <p className="text-sm text-slate-500">Reynrel Infotech · Partner Platform</p>
+        <p className="text-sm text-slate-500">Reyven Technologies · Partner Platform</p>
       </div>
       <div className="flex items-center justify-center p-6">
         <form onSubmit={submit} className="w-full max-w-sm space-y-5">
-          <div className="lg:hidden flex items-center gap-2"><img src="/logo.png" alt="" className="w-8 h-8" /><span className="font-semibold">Reynrel Partner</span></div>
+          <div className="lg:hidden flex items-center gap-2"><img src="/logo.png" alt="" className="w-8 h-8" /><span className="font-semibold">Reyven Partner</span></div>
           <div><h2 className="text-2xl font-bold">Partner login</h2><p className="text-sm text-slate-500 mt-1">Use your email, mobile number or partner ID.</p></div>
           {error && <Alert>{error}</Alert>}
           <Field label="Email, mobile or partner ID"><Input autoComplete="username" value={identifier} onChange={(e) => setIdentifier(e.target.value)} required /></Field>
           <Field label="Password"><Input type="password" autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} required /></Field>
           <Button type="submit" loading={busy} className="w-full">Log in</Button>
           <p className="text-sm text-slate-500 text-center">New partner? <Link to="/apply" className="text-brand-600 font-medium">Apply to join</Link></p>
-          <p className="text-xs text-slate-400 text-center">Forgot your password? Ask your Reynrel contact to reset it.</p>
+          <p className="text-xs text-slate-400 text-center">Forgot your password? Ask your Reyven contact to reset it.</p>
         </form>
       </div>
     </div>

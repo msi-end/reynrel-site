@@ -50,7 +50,7 @@ function Guarded() {
     { to: '/portal/profile', label: 'Profile', icon: UserCog }
   ];
   return (
-    <Shell brand={{ title: 'Reynrel Partner', subtitle: 'Partner dashboard' }} items={items}
+    <Shell brand={{ title: 'Reyven Partner', subtitle: 'Partner dashboard' }} items={items}
       user={{ name: me.fullName, sub: `${me.code}${me.tier ? ` · ${me.tier}` : ''}` }} onLogout={doLogout}
       banner={<TermsBanner me={me} refresh={refresh} />} />
   );

@@ -1,53 +1,36 @@
 import React, { useEffect, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
-import Icon from '../AppIcon';
-import Button from './Button';
+import { Link, useLocation } from 'react-router-dom';
+import { CONSENT_KEY, initAnalytics } from '../../lib/analytics';
 
-const STORAGE_KEY = 'reynrel_cookie_consent';
-
-const CookieConsentBanner = () => {
-  const navigate = useNavigate();
+// Analytics loads only after "Accept". Not shown in the admin or client panels.
+export default function CookieConsentBanner() {
+  const { pathname } = useLocation();
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
-    const consent = localStorage.getItem(STORAGE_KEY);
-    if (!consent) {
-      setVisible(true);
-    }
+    try { if (!localStorage.getItem(CONSENT_KEY)) setVisible(true); } catch { /* storage blocked */ }
   }, []);
 
-  const handleChoice = (value) => {
-    localStorage.setItem(STORAGE_KEY, value);
+  const choose = (value) => {
+    try { localStorage.setItem(CONSENT_KEY, value); } catch { /* ignore */ }
     setVisible(false);
+    if (value === 'accepted') initAnalytics();
   };
 
-  if (!visible) return null;
+  if (!visible || /^\/(admin|client)(\/|$)/.test(pathname)) return null;
 
   return (
-    <div className="fixed bottom-0 left-0 right-0 z-[var(--z-modal)] p-4 md:p-6">
-      <div className="max-w-4xl mx-auto bg-[var(--color-brand-navy)] text-white rounded-2xl shadow-2xl border border-white/10 p-5 md:p-6 flex flex-col md:flex-row items-center gap-4 md:gap-6">
-        <Icon name="Cookie" size={28} color="var(--color-brand-electric)" className="flex-shrink-0" />
-        <p className="text-sm text-white/90 flex-1 text-center md:text-left">
-          We use essential and analytics cookies to run this site and understand how it's used. See our{' '}
-          <button
-            onClick={() => navigate('/cookie-policy')}
-            className="underline hover:text-[var(--color-brand-electric)]"
-          >
-            Cookie Policy
-          </button>{' '}
-          for details.
+    <div className="rv-site fixed inset-x-0 bottom-0 z-[60] p-3 sm:p-5" role="region" aria-label="Cookie consent">
+      <div className="mx-auto flex max-w-3xl flex-col gap-4 rounded-2xl border border-white/10 bg-rv-navy p-5 text-white shadow-2xl sm:flex-row sm:items-center">
+        <p className="flex-1 text-sm leading-relaxed text-white/80">
+          We use essential cookies to run this site and, with your permission, analytics cookies to understand how it is used.{' '}
+          <Link to="/cookie-policy" className="font-medium text-white underline underline-offset-2">Cookie policy</Link>
         </p>
-        <div className="flex items-center gap-3 flex-shrink-0">
-          <Button variant="outline" size="sm" className="border-white/30 text-white hover:bg-white/10" onClick={() => handleChoice('declined')}>
-            Decline
-          </Button>
-          <Button variant="default" size="sm" className="bg-[var(--color-brand-electric)] text-[var(--color-brand-navy)] hover:bg-[var(--color-brand-electric)]/90" onClick={() => handleChoice('accepted')}>
-            Accept
-          </Button>
+        <div className="flex shrink-0 gap-2">
+          <button type="button" onClick={() => choose('declined')} className="rounded-lg border border-white/25 px-4 py-2 text-sm font-medium text-white hover:bg-white/10">Decline</button>
+          <button type="button" onClick={() => choose('accepted')} className="rounded-lg bg-white px-4 py-2 text-sm font-semibold text-rv-navy hover:bg-white/90">Accept</button>
         </div>
       </div>
     </div>
   );
-};
-
-export default CookieConsentBanner;
+}

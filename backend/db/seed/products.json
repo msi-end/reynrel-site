@@ -1,0 +1,1384 @@
+[
+  {
+    "name": "General Billing Software",
+    "slug": "billing-software",
+    "tagline": "Billing, GST invoicing and inventory in one system",
+    "shortDescription": "Manage sales, purchases, inventory, invoices, suppliers and customers from one organized system.",
+    "fullDescription": "Bill walk-in customers on a fast counter, raise GST invoices for business buyers, keep stock and purchases in order and know exactly who owes you what — on your own PC, with or without internet.",
+    "category": "Billing Software",
+    "tier": "primary",
+    "status": "published",
+    "order": 1,
+    "icon": "Receipt",
+    "visual": "billing",
+    "benefits": [
+      {
+        "title": "One system instead of several",
+        "description": "Counter bills, GST invoices, stock and accounts stay in step."
+      },
+      {
+        "title": "Fewer billing errors",
+        "description": "Tax, totals, due dates and numbering are worked out for you."
+      },
+      {
+        "title": "Clear view of money owed",
+        "description": "Customer and vendor balances always match the bills."
+      },
+      {
+        "title": "Less month-end work",
+        "description": "GST and sales data are ready when your accountant asks."
+      }
+    ],
+    "features": [
+      {
+        "title": "Billing and invoicing",
+        "status": "available"
+      },
+      {
+        "title": "Inventory management",
+        "status": "available"
+      },
+      {
+        "title": "Purchase and sales tracking",
+        "status": "available"
+      },
+      {
+        "title": "Warehouse and stock transfers",
+        "status": "available"
+      },
+      {
+        "title": "Payment management",
+        "status": "available"
+      },
+      {
+        "title": "Business reports",
+        "status": "available"
+      }
+    ],
+    "useCases": [
+      {
+        "icon": "Store",
+        "title": "Retail Stores",
+        "description": "Kirana, general, electronics and hardware stores need a counter that keeps up with the queue and accounts that stay correct at the end of the day."
+      },
+      {
+        "icon": "Truck",
+        "title": "Distributors",
+        "description": "Distributors and wholesalers invoice other businesses, give credit, move stock between locations and answer to GST every month."
+      }
+    ],
+    "industries": [
+      {
+        "icon": "Store",
+        "title": "Retail stores",
+        "description": "Kirana, general, electronics and hardware stores that need a quick counter and clean GST bills."
+      },
+      {
+        "icon": "Truck",
+        "title": "Distributors & wholesalers",
+        "description": "Businesses that invoice other businesses, give credit and track dispatch and payments."
+      },
+      {
+        "icon": "Pill",
+        "title": "Pharmacies",
+        "description": "HSN-wise GST invoices, customer credit and stock alerts."
+      },
+      {
+        "icon": "Wrench",
+        "title": "Service providers",
+        "description": "SAC-coded service invoices, quotations and payment receipts."
+      }
+    ],
+    "faqs": [
+      {
+        "q": "Does it work without internet?",
+        "a": "Yes. It is an offline-first desktop application. The server runs on your own PC, so billing, invoices, ledgers and reports work without internet. It can also be set up on your shop network or a cloud server."
+      },
+      {
+        "q": "Can I use it for both counter billing and GST invoices?",
+        "a": "Yes. Choose Retail, Business (B2B) or Both. Retail gives POS and Standard Billing, B2B gives Standard or Advanced Billing, and Both gives all three billing screens."
+      },
+      {
+        "q": "Is inventory included?",
+        "a": "Inventory & Stock, Warehouses, Purchases & Vendors and barcode labels are optional modules. They are switched off by default and can be turned on in Settings when you need them."
+      },
+      {
+        "q": "Does it prepare GST returns?",
+        "a": "It prepares GSTR-1 (B2B, B2C, credit notes, rate-wise and HSN) and GSTR-3B (output tax against input tax credit) reports with CSV export for filing."
+      },
+      {
+        "q": "Can I control what my staff can see?",
+        "a": "Yes. Admin, Manager, Employee and Cashier roles come with default permissions that you can change per user, along with login hours."
+      }
+    ],
+    "logo": "",
+    "thumbnail": "",
+    "banner": "",
+    "bannerAlt": "",
+    "screenshots": [],
+    "videos": [],
+    "sections": [
+      {
+        "id": "hero",
+        "type": "hero",
+        "enabled": true,
+        "eyebrow": "General Billing Software",
+        "title": "Billing, GST invoicing and inventory in one organized system.",
+        "text": "Bill walk-in customers on a fast counter, raise GST invoices for business buyers, keep stock and purchases in order and know exactly who owes you what — on your own PC, with or without internet.",
+        "points": [
+          "Works offline on your own PC",
+          "GSTR-1 and GSTR-3B ready",
+          "Retail, B2B or both"
+        ],
+        "visual": "billing"
+      },
+      {
+        "id": "industries",
+        "type": "industries",
+        "enabled": true,
+        "title": "Built for",
+        "subtitle": ""
+      },
+      {
+        "id": "problems",
+        "type": "problems",
+        "enabled": true,
+        "title": "Problems it solves",
+        "subtitle": "",
+        "items": [
+          {
+            "title": "Queues at the counter",
+            "description": "Handwritten bills and searching for prices slow every sale."
+          },
+          {
+            "title": "Stock you are never sure about",
+            "description": "Items run out before you notice, or sit unsold."
+          },
+          {
+            "title": "Credit that slips",
+            "description": "Udhar is spread across notebooks and memory."
+          },
+          {
+            "title": "Invoices with missing details",
+            "description": "Buyer’s order, dispatch and e-way bill details typed separately."
+          },
+          {
+            "title": "Outstanding you cannot see",
+            "description": "Payments received do not clearly close specific bills."
+          },
+          {
+            "title": "Stock in several places",
+            "description": "Godown and shop stock kept in different registers."
+          }
+        ]
+      },
+      {
+        "id": "features",
+        "type": "features",
+        "enabled": true,
+        "title": "What you can do with it",
+        "subtitle": "",
+        "groups": [
+          {
+            "title": "Billing and invoicing",
+            "description": "Three billing screens share one engine: a keyboard-driven POS for the counter, Standard Billing for everyday GST invoices and Advanced Billing with buyer’s order, dispatch and delivery details.",
+            "points": [
+              "CGST/SGST or IGST worked out from the buyer’s state",
+              "Normal, Classic, Tally Standard and Tally Professional templates",
+              "Payment terms with automatic due dates",
+              "Barcode scanning, hold bills and split payments with UPI QR"
+            ],
+            "status": "available",
+            "visual": "invoice"
+          },
+          {
+            "title": "Inventory and warehouses",
+            "description": "Switch on the inventory modules when you need them. Stock moves with every sale, purchase, return and adjustment.",
+            "points": [
+              "Current stock, average buying price and stock value",
+              "Warehouse-wise stock and stock transfers",
+              "Low-stock alerts per product and per location",
+              "Stock adjustments with reasons and a full ledger"
+            ],
+            "status": "available",
+            "visual": "stock"
+          },
+          {
+            "title": "Purchases and suppliers",
+            "description": "Purchase entries update stock and costs automatically, and vendor payments settle bills in order.",
+            "points": [
+              "Purchase register bill-wise or item-wise",
+              "Vendor ledger with payable and advances",
+              "Input tax credit kept by tax head for GSTR-3B",
+              "Edit, cancel or delete with stock and ledger kept correct"
+            ],
+            "status": "available",
+            "visual": "purchases"
+          },
+          {
+            "title": "Customers and payments",
+            "description": "Every sale, payment, return and credit note posts to a simple ledger. Payments settle the chosen bill first, then the oldest open bills.",
+            "points": [
+              "Customer ledger with opening and closing balance",
+              "Numbered payment receipts on A5 or A4",
+              "Advances kept and applied automatically",
+              "One-click WhatsApp reminders for dues"
+            ],
+            "status": "available",
+            "visual": "ledger"
+          },
+          {
+            "title": "Business documents",
+            "description": "Quotations, estimates, proforma invoices, sales orders, purchase orders, GRNs, credit notes and debit notes — converted to invoices without retyping.",
+            "points": [
+              "Your own numbering per document type",
+              "Documents for new contacts before they become customers",
+              "Revisions and status tracking"
+            ],
+            "status": "available",
+            "visual": "documents"
+          },
+          {
+            "title": "Reports and GST",
+            "description": "A dashboard for the day and detailed reports for your accountant.",
+            "points": [
+              "GSTR-1 and GSTR-3B side by side",
+              "Sales and purchase registers with Excel-ready CSV",
+              "Profit, top products, top customers and payments due"
+            ],
+            "status": "available",
+            "visual": "gst"
+          }
+        ]
+      },
+      {
+        "id": "workflow",
+        "type": "workflow",
+        "enabled": true,
+        "title": "From purchase to GST return",
+        "subtitle": "",
+        "steps": [
+          {
+            "title": "Add products",
+            "description": "Products with HSN, GST rate, prices and opening stock — imported or added."
+          },
+          {
+            "title": "Record purchases",
+            "description": "Supplier bills update stock, cost and input tax credit."
+          },
+          {
+            "title": "Bill customers",
+            "description": "POS for the counter, GST invoices for businesses."
+          },
+          {
+            "title": "Collect payments",
+            "description": "Receipts settle bills; dues and advances stay correct."
+          },
+          {
+            "title": "Review and file",
+            "description": "Profit, stock and GSTR-1 / GSTR-3B from the same data."
+          }
+        ]
+      },
+      {
+        "id": "screenshots",
+        "type": "screenshots",
+        "enabled": true,
+        "title": "Screenshots",
+        "subtitle": ""
+      },
+      {
+        "id": "benefits",
+        "type": "benefits",
+        "enabled": true,
+        "title": "Why businesses choose it",
+        "subtitle": "",
+        "extras": [
+          "Staff roles and permissions with login hours",
+          "Works on desktop, tablet and phone over the shop network",
+          "One-click database backup",
+          "Thermal 2\" / 3\" and A4 printing"
+        ]
+      },
+      {
+        "id": "useCases",
+        "type": "useCases",
+        "enabled": true,
+        "title": "How different businesses use it",
+        "subtitle": ""
+      },
+      {
+        "id": "pricing",
+        "type": "pricing",
+        "enabled": true,
+        "title": "Pricing",
+        "text": "Pricing depends on the modules, number of users and installation you need. Tell us about your business and we will share a quote — there is no obligation.",
+        "mode": "inquiry",
+        "plans": []
+      },
+      {
+        "id": "faq",
+        "type": "faq",
+        "enabled": true,
+        "title": "Frequently asked questions"
+      },
+      {
+        "id": "proof",
+        "type": "proof",
+        "enabled": true,
+        "title": "What customers say",
+        "items": []
+      },
+      {
+        "id": "cta",
+        "type": "cta",
+        "enabled": true,
+        "title": "See General Billing Software with your own workflow",
+        "text": "Book a free demo. We will show the parts that matter to your business and answer your questions.",
+        "buttonLabel": "Request a demo"
+      },
+      {
+        "id": "related",
+        "type": "related",
+        "enabled": true,
+        "title": "Other products"
+      }
+    ],
+    "destination": {
+      "type": "cms",
+      "page": "",
+      "url": "",
+      "newTab": false
+    },
+    "cta": {
+      "label": "Request a demo",
+      "url": ""
+    },
+    "shell": {
+      "header": true,
+      "footer": true,
+      "headerTheme": "light",
+      "footerTheme": "dark",
+      "primary": "",
+      "accent": "",
+      "logo": "",
+      "nav": []
+    },
+    "seo": {
+      "title": "Billing & Inventory Software with GST Invoicing",
+      "description": "Offline-first billing software for Indian retail and B2B businesses: POS billing, GST tax invoices, inventory, purchases, warehouses, customer ledger and GSTR-1 / GSTR-3B reports.",
+      "keywords": "",
+      "canonical": "",
+      "ogImage": "",
+      "noindex": false
+    },
+    "schema": {
+      "type": "SoftwareApplication",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Windows"
+    }
+  },
+  {
+    "name": "Consumption Management Software",
+    "slug": "consumption-management",
+    "tagline": "Consumption-based billing for salons, restaurants and cafés",
+    "shortDescription": "Understand material consumption, monitor wastage and gain better visibility into operational costs.",
+    "fullDescription": "Built for businesses that consume materials as they sell — salons, restaurants and cafés. Bill fast, know your regular customers, record expenses and salaries, and see your real profit. Material consumption and wastage tracking are being added next.",
+    "category": "Consumption Management",
+    "tier": "primary",
+    "status": "published",
+    "order": 2,
+    "icon": "Gauge",
+    "visual": "consumption",
+    "benefits": [
+      {
+        "title": "Shorter queues",
+        "description": "One touch screen with your popular items up front."
+      },
+      {
+        "title": "Regulars recognised",
+        "description": "Visit history and dues on every bill."
+      },
+      {
+        "title": "Profit, not just sales",
+        "description": "Expenses and salaries flow into the numbers."
+      },
+      {
+        "title": "Reliable at rush hour",
+        "description": "No duplicate bills, and billing continues if the network drops."
+      }
+    ],
+    "features": [
+      {
+        "title": "Touch-first billing for services and items",
+        "status": "available"
+      },
+      {
+        "title": "Customers, credit and visit history",
+        "status": "available"
+      },
+      {
+        "title": "Expenses, salaries and net profit",
+        "status": "available"
+      },
+      {
+        "title": "Expected versus actual material usage",
+        "status": "planned"
+      },
+      {
+        "title": "Wastage monitoring",
+        "status": "planned"
+      },
+      {
+        "title": "Consumption cost reports",
+        "status": "planned"
+      }
+    ],
+    "useCases": [
+      {
+        "icon": "Scissors",
+        "title": "Salons",
+        "description": "Salons sell services, use products on every client and pay staff in different ways. You need fast billing and a clear picture of what each day really earns."
+      },
+      {
+        "icon": "UtensilsCrossed",
+        "title": "Restaurants",
+        "description": "Restaurants and cafés run on speed at the counter and thin margins in the kitchen. Billing has to be quick, and costs have to be visible."
+      }
+    ],
+    "industries": [
+      {
+        "icon": "Scissors",
+        "title": "Salons & beauty parlours",
+        "description": "Services, staff “served by”, commission and regular clients."
+      },
+      {
+        "icon": "UtensilsCrossed",
+        "title": "Restaurants",
+        "description": "Dine-in, takeaway, table numbers and running bills."
+      },
+      {
+        "icon": "Coffee",
+        "title": "Cafés & beverage shops",
+        "description": "Quick touch billing with item notes and popular items."
+      },
+      {
+        "icon": "CakeSlice",
+        "title": "Bakeries & food counters",
+        "description": "Photos, categories and fast checkout on any device."
+      }
+    ],
+    "faqs": [
+      {
+        "q": "Which businesses is it for?",
+        "a": "Salons, beauty parlours, restaurants, cafés, beverage shops and similar businesses that sell services or prepared items."
+      },
+      {
+        "q": "Can I track material consumption and wastage today?",
+        "a": "Not yet. Billing, customers, expenses, staff and reports are available now. Consumption per service, expected versus actual usage and wastage monitoring are in development."
+      },
+      {
+        "q": "Does it work on a tablet or phone?",
+        "a": "Yes. It runs as a desktop app on one machine, or on a server you can use from desktops, tablets and phones."
+      },
+      {
+        "q": "What happens if the network goes down?",
+        "a": "Billing continues. Bills wait in an outbox on the device and sync automatically when the connection returns."
+      },
+      {
+        "q": "Does it support GST?",
+        "a": "Yes. Each item has a GST rate, inclusive or exclusive pricing, a GST breakup on receipts and a rate-wise and HSN-wise GST report."
+      }
+    ],
+    "logo": "",
+    "thumbnail": "",
+    "banner": "",
+    "bannerAlt": "",
+    "screenshots": [],
+    "videos": [],
+    "sections": [
+      {
+        "id": "hero",
+        "type": "hero",
+        "enabled": true,
+        "eyebrow": "Consumption Management Software",
+        "title": "Know what every service and order really costs you.",
+        "text": "Built for businesses that consume materials as they sell — salons, restaurants and cafés. Bill fast, know your regular customers, record expenses and salaries, and see your real profit. Material consumption and wastage tracking are being added next.",
+        "points": [
+          "Fast touch billing",
+          "Expenses and salaries in profit",
+          "Works on desktop, tablet and phone"
+        ],
+        "visual": "consumption"
+      },
+      {
+        "id": "industries",
+        "type": "industries",
+        "enabled": true,
+        "title": "Built for",
+        "subtitle": ""
+      },
+      {
+        "id": "problems",
+        "type": "problems",
+        "enabled": true,
+        "title": "Problems it solves",
+        "subtitle": "",
+        "items": [
+          {
+            "title": "Regular clients forgotten",
+            "description": "No record of visits, usual services or dues."
+          },
+          {
+            "title": "Staff pay worked out by hand",
+            "description": "Commission and salaries in a separate notebook."
+          },
+          {
+            "title": "Product usage unknown",
+            "description": "Shampoo, colour and treatment products used without tracking."
+          },
+          {
+            "title": "Rush-hour billing",
+            "description": "Running tables, takeaway and split payments at the same time."
+          },
+          {
+            "title": "Sales known, profit unknown",
+            "description": "Rent, salaries and purchases kept somewhere else."
+          },
+          {
+            "title": "Ingredient wastage",
+            "description": "Spoilage and over-portioning go unrecorded."
+          }
+        ]
+      },
+      {
+        "id": "features",
+        "type": "features",
+        "enabled": true,
+        "title": "What you can do with it",
+        "subtitle": "",
+        "groups": [
+          {
+            "title": "Touch-first billing",
+            "description": "A product grid with pictures, category tabs and a Popular tab of your best sellers. Search instantly or scan a short code.",
+            "points": [
+              "Line and bill discounts, GST inclusive or exclusive",
+              "Cash with change, UPI QR, card, split or credit",
+              "Hold and resume bills for running tables",
+              "Order types, table numbers and served-by staff"
+            ],
+            "status": "available",
+            "visual": "consumption"
+          },
+          {
+            "title": "Customers and credit",
+            "description": "Look up a regular by phone or name. Visits, usual items and dues show while you bill.",
+            "points": [
+              "Repeat, top, with-dues, new and lapsed customer lists",
+              "Visits, lifetime spend and average bill",
+              "Credit ledger with limits and WhatsApp reminders"
+            ],
+            "status": "available",
+            "visual": "customer"
+          },
+          {
+            "title": "Expenses and staff",
+            "description": "Rent, utilities, purchases and salaries are recorded next to your sales, so profit is real profit.",
+            "points": [
+              "Expense categories with CSV export",
+              "Monthly, weekly, daily, hourly or commission pay",
+              "Advances, bonuses and full payment history"
+            ],
+            "status": "available",
+            "visual": "expenses"
+          },
+          {
+            "title": "Dashboard and reports",
+            "description": "Net sales, bills, average bill, net profit after cost and expenses, and credit due — compared with the previous period.",
+            "points": [
+              "Profit & loss and day-wise close",
+              "Item profitability and staff commission",
+              "GST report rate-wise and HSN-wise"
+            ],
+            "status": "available",
+            "visual": "pnl"
+          }
+        ]
+      },
+      {
+        "id": "roadmap",
+        "type": "roadmap",
+        "enabled": true,
+        "title": "Material consumption and wastage — in development",
+        "text": "These capabilities are being built now. They are not part of the current release. If they matter to your business, tell us your workflow in a demo and we will share timelines.",
+        "items": [
+          {
+            "title": "Consumption per service or product",
+            "description": "Define the materials each service, dish or drink uses."
+          },
+          {
+            "title": "Expected versus actual usage",
+            "description": "Compare what should have been used with what was actually used."
+          },
+          {
+            "title": "Wastage monitoring",
+            "description": "Record spoilage, spills and expired material with reasons."
+          },
+          {
+            "title": "Consumption cost visibility",
+            "description": "See material cost per service, per order and per period."
+          }
+        ]
+      },
+      {
+        "id": "workflow",
+        "type": "workflow",
+        "enabled": true,
+        "title": "How it fits your day",
+        "subtitle": "",
+        "steps": [
+          {
+            "title": "Set up your menu",
+            "description": "Services or items with photos, categories, prices and GST."
+          },
+          {
+            "title": "Bill at the counter",
+            "description": "Tap, take payment, print a receipt."
+          },
+          {
+            "title": "Record expenses",
+            "description": "Purchases, rent, utilities and salaries."
+          },
+          {
+            "title": "See real profit",
+            "description": "Sales minus cost and every expense."
+          }
+        ]
+      },
+      {
+        "id": "screenshots",
+        "type": "screenshots",
+        "enabled": true,
+        "title": "Screenshots",
+        "subtitle": ""
+      },
+      {
+        "id": "benefits",
+        "type": "benefits",
+        "enabled": true,
+        "title": "Why businesses choose it",
+        "subtitle": "",
+        "extras": [
+          "Thermal receipts with logo, GST breakup and optional UPI QR",
+          "Bills cannot be edited after issue; voids need a reason",
+          "Roles: Admin, Manager, Cashier, Accountant, Employee",
+          "Bills queue offline and sync when the network returns"
+        ]
+      },
+      {
+        "id": "useCases",
+        "type": "useCases",
+        "enabled": true,
+        "title": "How different businesses use it",
+        "subtitle": ""
+      },
+      {
+        "id": "pricing",
+        "type": "pricing",
+        "enabled": true,
+        "title": "Pricing",
+        "text": "Pricing depends on the modules, number of users and installation you need. Tell us about your business and we will share a quote — there is no obligation.",
+        "mode": "inquiry",
+        "plans": []
+      },
+      {
+        "id": "faq",
+        "type": "faq",
+        "enabled": true,
+        "title": "Frequently asked questions"
+      },
+      {
+        "id": "proof",
+        "type": "proof",
+        "enabled": true,
+        "title": "What customers say",
+        "items": []
+      },
+      {
+        "id": "cta",
+        "type": "cta",
+        "enabled": true,
+        "title": "See Consumption Management Software with your own workflow",
+        "text": "Book a free demo. We will show the parts that matter to your business and answer your questions.",
+        "buttonLabel": "Request a demo"
+      },
+      {
+        "id": "related",
+        "type": "related",
+        "enabled": true,
+        "title": "Other products"
+      }
+    ],
+    "destination": {
+      "type": "cms",
+      "page": "",
+      "url": "",
+      "newTab": false
+    },
+    "cta": {
+      "label": "Request a demo",
+      "url": ""
+    },
+    "shell": {
+      "header": true,
+      "footer": true,
+      "headerTheme": "light",
+      "footerTheme": "dark",
+      "primary": "",
+      "accent": "",
+      "logo": "",
+      "nav": []
+    },
+    "seo": {
+      "title": "Consumption Management Software for Salons & Restaurants",
+      "description": "Billing, customers, expenses, staff and profit for salons, restaurants and cafés, with material consumption and wastage tracking in development.",
+      "keywords": "",
+      "canonical": "",
+      "ogImage": "",
+      "noindex": false
+    },
+    "schema": {
+      "type": "SoftwareApplication",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Windows, Android, Web"
+    }
+  },
+  {
+    "name": "DocGen",
+    "slug": "docgen",
+    "tagline": "Business documents from templates in minutes",
+    "shortDescription": "Create professional business documents and invoices with a simple, organized document generation system.",
+    "fullDescription": "DocGen keeps your products, services and templates in one place, so every invoice and sales order looks consistent, is calculated correctly and is ready as a PDF.",
+    "category": "Document Management",
+    "tier": "standard",
+    "status": "published",
+    "order": 3,
+    "icon": "FileText",
+    "visual": "docgen",
+    "benefits": [
+      {
+        "title": "Consistent documents",
+        "description": "Every document follows the same template."
+      },
+      {
+        "title": "Less retyping",
+        "description": "Products and services are saved once."
+      },
+      {
+        "title": "Everything in one place",
+        "description": "Saved documents are easy to find again."
+      },
+      {
+        "title": "Ready to share",
+        "description": "PDFs for print, email or WhatsApp."
+      }
+    ],
+    "features": [
+      {
+        "title": "Invoice generation",
+        "status": "available"
+      },
+      {
+        "title": "Sales orders",
+        "status": "available"
+      },
+      {
+        "title": "Document templates",
+        "status": "available"
+      },
+      {
+        "title": "Product and service lists",
+        "status": "available"
+      },
+      {
+        "title": "Saved documents",
+        "status": "available"
+      },
+      {
+        "title": "PDF generation",
+        "status": "available"
+      }
+    ],
+    "useCases": [],
+    "industries": [
+      {
+        "icon": "Briefcase",
+        "title": "Freelancers & consultants",
+        "description": "Clean invoices without a full accounting system."
+      },
+      {
+        "icon": "Building2",
+        "title": "Small businesses",
+        "description": "Consistent documents across the team."
+      },
+      {
+        "icon": "Wrench",
+        "title": "Service providers",
+        "description": "Reusable service lists and rates."
+      },
+      {
+        "icon": "Package",
+        "title": "Traders",
+        "description": "Sales orders and invoices from one product list."
+      }
+    ],
+    "faqs": [
+      {
+        "q": "What documents can I create?",
+        "a": "Invoices and sales orders from templates, using your saved product and service lists."
+      },
+      {
+        "q": "Can I download documents as PDF?",
+        "a": "Yes. Documents can be generated as PDFs."
+      },
+      {
+        "q": "Are my documents saved?",
+        "a": "Yes. Saved documents can be opened again later."
+      },
+      {
+        "q": "How do I get access?",
+        "a": "Use “Try DocGen” to request access and our team will set you up."
+      }
+    ],
+    "logo": "",
+    "thumbnail": "",
+    "banner": "",
+    "bannerAlt": "",
+    "screenshots": [],
+    "videos": [],
+    "sections": [
+      {
+        "id": "hero",
+        "type": "hero",
+        "enabled": true,
+        "eyebrow": "DocGen",
+        "title": "Professional invoices and business documents in minutes.",
+        "text": "DocGen keeps your products, services and templates in one place, so every invoice and sales order looks consistent, is calculated correctly and is ready as a PDF.",
+        "points": [
+          "Templates for invoices and sales orders",
+          "Saved product and service lists",
+          "Download as PDF"
+        ],
+        "visual": "docgen"
+      },
+      {
+        "id": "industries",
+        "type": "industries",
+        "enabled": true,
+        "title": "Built for",
+        "subtitle": ""
+      },
+      {
+        "id": "problems",
+        "type": "problems",
+        "enabled": true,
+        "title": "Problems it solves",
+        "subtitle": "",
+        "items": [
+          {
+            "title": "Retyping the same documents",
+            "description": "Quotations, letters and agreements are rebuilt from old files for every customer."
+          },
+          {
+            "title": "Inconsistent formatting",
+            "description": "Different staff produce documents with different layouts, logos and terms."
+          },
+          {
+            "title": "Files that are hard to find",
+            "description": "Past documents are scattered across email, WhatsApp and desktop folders."
+          }
+        ]
+      },
+      {
+        "id": "features",
+        "type": "features",
+        "enabled": true,
+        "title": "What you can do with it",
+        "subtitle": "",
+        "groups": [
+          {
+            "title": "Invoice generation",
+            "description": "Create invoices from your saved products and services with totals worked out for you.",
+            "points": [
+              "Line items from your saved lists",
+              "Automatic totals",
+              "Consistent numbering and layout"
+            ],
+            "status": "available",
+            "visual": "invoice"
+          },
+          {
+            "title": "Sales orders",
+            "description": "Prepare sales orders with the same items and layout as your invoices.",
+            "points": [
+              "Same product list as invoices",
+              "Clean, printable layout"
+            ],
+            "status": "available",
+            "visual": "docgen"
+          },
+          {
+            "title": "Templates and lists",
+            "description": "Keep document templates and your product and service list in one place.",
+            "points": [
+              "Document templates",
+              "Product and service lists",
+              "Saved documents to reopen and reuse"
+            ],
+            "status": "available",
+            "visual": "items"
+          },
+          {
+            "title": "PDF generation",
+            "description": "Every document can be downloaded as a PDF to print, email or share.",
+            "points": [
+              "Download as PDF",
+              "Ready to share"
+            ],
+            "status": "available",
+            "visual": "documents"
+          }
+        ]
+      },
+      {
+        "id": "workflow",
+        "type": "workflow",
+        "enabled": true,
+        "title": "How DocGen works",
+        "subtitle": "",
+        "steps": [
+          {
+            "title": "Add your details",
+            "description": "Business details and your products and services."
+          },
+          {
+            "title": "Pick a template",
+            "description": "Invoice, sales order or another document."
+          },
+          {
+            "title": "Fill in the items",
+            "description": "Choose from your saved lists."
+          },
+          {
+            "title": "Save and download",
+            "description": "Keep it in saved documents and get the PDF."
+          }
+        ]
+      },
+      {
+        "id": "screenshots",
+        "type": "screenshots",
+        "enabled": true,
+        "title": "Screenshots",
+        "subtitle": ""
+      },
+      {
+        "id": "benefits",
+        "type": "benefits",
+        "enabled": true,
+        "title": "Why businesses choose it",
+        "subtitle": "",
+        "extras": []
+      },
+      {
+        "id": "useCases",
+        "type": "useCases",
+        "enabled": true,
+        "title": "How different businesses use it",
+        "subtitle": ""
+      },
+      {
+        "id": "pricing",
+        "type": "pricing",
+        "enabled": true,
+        "title": "Pricing",
+        "text": "Pricing depends on the modules, number of users and installation you need. Tell us about your business and we will share a quote — there is no obligation.",
+        "mode": "inquiry",
+        "plans": []
+      },
+      {
+        "id": "faq",
+        "type": "faq",
+        "enabled": true,
+        "title": "Frequently asked questions"
+      },
+      {
+        "id": "proof",
+        "type": "proof",
+        "enabled": true,
+        "title": "What customers say",
+        "items": []
+      },
+      {
+        "id": "cta",
+        "type": "cta",
+        "enabled": true,
+        "title": "See DocGen with your own workflow",
+        "text": "Book a free demo. We will show the parts that matter to your business and answer your questions.",
+        "buttonLabel": "Try DocGen"
+      },
+      {
+        "id": "related",
+        "type": "related",
+        "enabled": true,
+        "title": "Other products"
+      }
+    ],
+    "destination": {
+      "type": "cms",
+      "page": "",
+      "url": "",
+      "newTab": false
+    },
+    "cta": {
+      "label": "Try DocGen",
+      "url": ""
+    },
+    "shell": {
+      "header": true,
+      "footer": true,
+      "headerTheme": "light",
+      "footerTheme": "dark",
+      "primary": "",
+      "accent": "",
+      "logo": "",
+      "nav": []
+    },
+    "seo": {
+      "title": "DocGen — Invoice & Business Document Generator",
+      "description": "Create invoices, sales orders and business documents from templates, keep a product and service list, save documents and download PDFs.",
+      "keywords": "",
+      "canonical": "",
+      "ogImage": "",
+      "noindex": false
+    },
+    "schema": {
+      "type": "SoftwareApplication",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Web"
+    }
+  },
+  {
+    "name": "Construction Management Software",
+    "slug": "construction-management",
+    "tagline": "Projects, materials, labour and expenses for contractors",
+    "shortDescription": "Manage construction projects, phases, expenses, teams and project progress in one place.",
+    "fullDescription": "Plan projects in phases and subphases, assign your people, record expenses as they happen and see progress and spend against each project without chasing spreadsheets.",
+    "category": "Construction Management",
+    "tier": "other",
+    "status": "published",
+    "order": 10,
+    "icon": "HardHat",
+    "visual": "construction",
+    "benefits": [
+      {
+        "title": "One source of truth",
+        "description": "Projects, people and expenses together."
+      },
+      {
+        "title": "Spend under control",
+        "description": "Expenses recorded against each project."
+      },
+      {
+        "title": "Clear responsibility",
+        "description": "Everyone knows which project they are on."
+      },
+      {
+        "title": "Progress you can see",
+        "description": "Phase-wise status without phone calls."
+      }
+    ],
+    "features": [
+      {
+        "title": "Project management",
+        "status": "available"
+      },
+      {
+        "title": "Project phases and subphases",
+        "status": "available"
+      },
+      {
+        "title": "Expense tracking",
+        "status": "available"
+      },
+      {
+        "title": "Employee assignment",
+        "status": "available"
+      },
+      {
+        "title": "Project progress",
+        "status": "available"
+      },
+      {
+        "title": "Financial tracking",
+        "status": "available"
+      }
+    ],
+    "useCases": [],
+    "industries": [
+      {
+        "icon": "HardHat",
+        "title": "Contractors",
+        "description": "Several sites and teams running at the same time."
+      },
+      {
+        "icon": "Building2",
+        "title": "Builders & developers",
+        "description": "Projects with many phases and suppliers."
+      },
+      {
+        "icon": "Ruler",
+        "title": "Interior & fit-out firms",
+        "description": "Phase-wise work with tight budgets."
+      },
+      {
+        "icon": "Users",
+        "title": "Project managers",
+        "description": "A single view of progress and spend."
+      }
+    ],
+    "faqs": [
+      {
+        "q": "Can a project have several phases?",
+        "a": "Yes. Projects are organised in phases and subphases."
+      },
+      {
+        "q": "Can I track expenses per project?",
+        "a": "Yes. Expenses are recorded against projects so you can see spend per project."
+      },
+      {
+        "q": "Can I assign employees to projects?",
+        "a": "Yes. Employees can be assigned to projects."
+      },
+      {
+        "q": "Can it be adapted to how we work?",
+        "a": "Talk to us in a demo. We configure the system to your workflow and can build additional features where needed."
+      }
+    ],
+    "logo": "",
+    "thumbnail": "",
+    "banner": "",
+    "bannerAlt": "",
+    "screenshots": [],
+    "videos": [],
+    "sections": [
+      {
+        "id": "hero",
+        "type": "hero",
+        "enabled": true,
+        "eyebrow": "Construction Management Software",
+        "title": "Every project, phase and rupee — in one place.",
+        "text": "Plan projects in phases and subphases, assign your people, record expenses as they happen and see progress and spend against each project without chasing spreadsheets.",
+        "points": [
+          "Phases and subphases",
+          "Expenses per project",
+          "Team assignment"
+        ],
+        "visual": "construction"
+      },
+      {
+        "id": "industries",
+        "type": "industries",
+        "enabled": true,
+        "title": "Built for",
+        "subtitle": ""
+      },
+      {
+        "id": "problems",
+        "type": "problems",
+        "enabled": true,
+        "title": "Problems it solves",
+        "subtitle": "",
+        "items": [
+          {
+            "title": "Costs discovered too late",
+            "description": "Material and labour spending is totalled only at the end of a project."
+          },
+          {
+            "title": "Material without a trail",
+            "description": "Deliveries and site usage are recorded on paper, if at all."
+          },
+          {
+            "title": "Scattered project records",
+            "description": "Payments, bills and progress notes sit in different notebooks and phones."
+          }
+        ]
+      },
+      {
+        "id": "features",
+        "type": "features",
+        "enabled": true,
+        "title": "What you can do with it",
+        "subtitle": "",
+        "groups": [
+          {
+            "title": "Project management",
+            "description": "Create projects and keep their details, people and status together.",
+            "points": [
+              "All projects in one list",
+              "Status and progress at a glance"
+            ],
+            "status": "available",
+            "visual": "projects"
+          },
+          {
+            "title": "Phases and subphases",
+            "description": "Break each project into phases and subphases and track them separately.",
+            "points": [
+              "Phase and subphase structure",
+              "Progress per phase"
+            ],
+            "status": "available",
+            "visual": "construction"
+          },
+          {
+            "title": "Expense tracking",
+            "description": "Record expenses against a project as they happen.",
+            "points": [
+              "Expenses per project",
+              "Running totals"
+            ],
+            "status": "available",
+            "visual": "project-expenses"
+          },
+          {
+            "title": "Team and finances",
+            "description": "Assign employees to projects and see the financial picture of each project.",
+            "points": [
+              "Employee assignment",
+              "Financial overview per project"
+            ],
+            "status": "available",
+            "visual": "construction"
+          }
+        ]
+      },
+      {
+        "id": "workflow",
+        "type": "workflow",
+        "enabled": true,
+        "title": "How projects run in Construction Management",
+        "subtitle": "",
+        "steps": [
+          {
+            "title": "Create the project",
+            "description": "Basic details and the team."
+          },
+          {
+            "title": "Plan phases",
+            "description": "Phases and subphases for the work."
+          },
+          {
+            "title": "Record expenses",
+            "description": "Costs as they happen, against the project."
+          },
+          {
+            "title": "Track progress",
+            "description": "Progress and spend in one view."
+          }
+        ]
+      },
+      {
+        "id": "screenshots",
+        "type": "screenshots",
+        "enabled": true,
+        "title": "Screenshots",
+        "subtitle": ""
+      },
+      {
+        "id": "benefits",
+        "type": "benefits",
+        "enabled": true,
+        "title": "Why businesses choose it",
+        "subtitle": "",
+        "extras": []
+      },
+      {
+        "id": "useCases",
+        "type": "useCases",
+        "enabled": true,
+        "title": "How different businesses use it",
+        "subtitle": ""
+      },
+      {
+        "id": "pricing",
+        "type": "pricing",
+        "enabled": true,
+        "title": "Pricing",
+        "text": "Pricing depends on the modules, number of users and installation you need. Tell us about your business and we will share a quote — there is no obligation.",
+        "mode": "inquiry",
+        "plans": []
+      },
+      {
+        "id": "faq",
+        "type": "faq",
+        "enabled": true,
+        "title": "Frequently asked questions"
+      },
+      {
+        "id": "proof",
+        "type": "proof",
+        "enabled": true,
+        "title": "What customers say",
+        "items": []
+      },
+      {
+        "id": "cta",
+        "type": "cta",
+        "enabled": true,
+        "title": "See Construction Management Software with your own workflow",
+        "text": "Book a free demo. We will show the parts that matter to your business and answer your questions.",
+        "buttonLabel": "Request a demo"
+      },
+      {
+        "id": "related",
+        "type": "related",
+        "enabled": true,
+        "title": "Other products"
+      }
+    ],
+    "destination": {
+      "type": "cms",
+      "page": "",
+      "url": "",
+      "newTab": false
+    },
+    "cta": {
+      "label": "Request a demo",
+      "url": ""
+    },
+    "shell": {
+      "header": true,
+      "footer": true,
+      "headerTheme": "light",
+      "footerTheme": "dark",
+      "primary": "",
+      "accent": "",
+      "logo": "",
+      "nav": []
+    },
+    "seo": {
+      "title": "Construction Project Management Software",
+      "description": "Manage construction projects with phases and subphases, expense tracking, employee assignment, progress and a financial overview in one place.",
+      "keywords": "",
+      "canonical": "",
+      "ogImage": "",
+      "noindex": false
+    },
+    "schema": {
+      "type": "SoftwareApplication",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Web"
+    }
+  }
+]

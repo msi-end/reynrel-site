@@ -22,7 +22,7 @@ export default function NewCustomer() {
   const { values: v, set, bind, errors, setErrors } = useForm({ businessName: '', contactName: '', mobile: '', email: '', gstin: '', businessType: '', address: '', city: '', state: me.address?.state || '', pincode: '', notes: '', consent: false });
   const onOrder = useCallback((o) => setOrder(o), []);
   if (!catalogue) return <Loading rows={8} />;
-  if (!me.permissions.addCustomers) return <Alert tone="amber">Adding customers is not enabled for your account. Contact Reynrel.</Alert>;
+  if (!me.permissions.addCustomers) return <Alert tone="amber">Adding customers is not enabled for your account. Contact Reyven.</Alert>;
   if (!catalogue.length) return <Alert tone="amber">No products are assigned to your account yet.</Alert>;
   const submit = (e) => {
     e.preventDefault();
@@ -45,7 +45,7 @@ export default function NewCustomer() {
               <Field label="Business type"><Select value={v.businessType} onChange={(e) => set('businessType', e.target.value)}><option value="">Select</option>{BUSINESS_TYPES.map((b) => <option key={b}>{b}</option>)}</Select></Field>
               <Field label="City" required error={errors.city}><Input {...bind('city')} /></Field>
               <Field label="State" required error={errors.state}><Select value={v.state} error={errors.state} onChange={(e) => set('state', e.target.value)}><option value="">Select</option>{INDIAN_STATES.map((s) => <option key={s}>{s}</option>)}</Select></Field>
-              <Field label="Notes for Reynrel" className="sm:col-span-2"><Textarea {...bind('notes')} placeholder="Current software, number of billing counters, best time to call…" /></Field>
+              <Field label="Notes for Reyven" className="sm:col-span-2"><Textarea {...bind('notes')} placeholder="Current software, number of billing counters, best time to call…" /></Field>
             </div>
           </Card>
         </div>
@@ -54,7 +54,7 @@ export default function NewCustomer() {
             <OrderPicker catalogue={catalogue} value={order} onChange={onOrder} errors={errors} />
           </Card>
           <Card>
-            <Checkbox checked={v.consent} onChange={(e) => set('consent', e.target.checked)} label={<>The customer agreed to share these details with Reynrel for onboarding and installation.{errors.consent && <span className="block text-red-600">{errors.consent}</span>}</>} />
+            <Checkbox checked={v.consent} onChange={(e) => set('consent', e.target.checked)} label={<>The customer agreed to share these details with Reyven for onboarding and installation.{errors.consent && <span className="block text-red-600">{errors.consent}</span>}</>} />
             <Button type="submit" loading={busy} className="w-full mt-4">Submit for approval</Button>
             <p className="text-xs text-slate-500 mt-3">We review the customer and contact them. Once they are approved and onboarded, your commission is credited automatically.</p>
           </Card>

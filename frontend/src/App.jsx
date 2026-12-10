@@ -1,16 +1,15 @@
-import React from "react";
-import Routes from "./Routes";
-import { AdminAuthProvider } from "./context/AdminAuthContext";
-import { ClientAuthProvider } from "./context/ClientAuthContext";
+import React from 'react';
+import Routes from './Routes';
+import { ClientAuthProvider } from './context/ClientAuthContext';
+import { SiteProvider } from './site/lib/data';
 
-function App() {
+// The admin panel has its own auth provider (src/admin/AdminApp.jsx), loaded only on /admin.
+export default function App() {
   return (
-    <AdminAuthProvider>
+    <SiteProvider>
       <ClientAuthProvider>
         <Routes />
       </ClientAuthProvider>
-    </AdminAuthProvider>
+    </SiteProvider>
   );
 }
-
-export default App;

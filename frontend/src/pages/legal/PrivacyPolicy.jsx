@@ -1,20 +1,20 @@
 import React from 'react';
-import LegalPageLayout from './components/LegalPageLayout';
+import LegalPageLayout, { ContactEmail, ContactPhone, ContactAddress } from './components/LegalPageLayout';
 
 const PrivacyPolicy = () => {
   return (
     <LegalPageLayout
       icon="ShieldCheck"
       title="Privacy Policy"
-      lastUpdated="August 5, 2026"
-      description="How Reynrel Infotech collects, uses, and protects your personal information."
+      lastUpdated="December 10, 2026"
+      description="How Reyven Technologies collects, uses, and protects your personal information."
       path="/privacy-policy"
     >
       <p>
-        Reynrel Infotech ("Reynrel Infotech", "we", "us", or "our") respects your privacy and is
+        Reyven Technologies ("we", "us", or "our") respects your privacy and is
         committed to protecting the personal information you share with us. This Privacy Policy
         explains what information we collect, how we use it, and the choices you have, when you
-        visit reynrel.in or use our products and services (together, the "Services").
+        visit our website or use our products and services (together, the "Services").
       </p>
 
       <h2>1. Information We Collect</h2>
@@ -22,8 +22,16 @@ const PrivacyPolicy = () => {
       <ul>
         <li>
           <strong>Information you provide directly</strong> — such as your name, email address,
-          phone number, company name, and project details when you fill out a contact or lead
-          form, request a quote, sign up for a client account, or message us on WhatsApp.
+          phone number, country, company name, and project details when you fill out a contact,
+          consultation, callback, partner or enquiry form, sign up for a client account, or message
+          us on WhatsApp. Forms ask for your consent before they are sent, and we record the date
+          and version of the consent text you agreed to.
+        </li>
+        <li>
+          <strong>How you found us</strong> — when you send a form we store the page you were on,
+          the page you first landed on, the website that referred you and any campaign (UTM)
+          parameters in the link. We use this only to understand which pages and campaigns bring
+          enquiries.
         </li>
         <li>
           <strong>Account information</strong> — when you create a client account, we store your
@@ -96,9 +104,9 @@ const PrivacyPolicy = () => {
         us at:
       </p>
       <ul>
-        <li>Email: <a href="mailto:info.reynrel@gmail.com">info.reynrel@gmail.com</a></li>
-        <li>Phone: +91 94010 69337</li>
-        <li>Address: House No. 46, LKRB Path, Nabin Nagar, Guwahati, Assam 781024, India</li>
+        <li>Email: <ContactEmail /></li>
+        <li>Phone: <ContactPhone /></li>
+        <li>Address: <ContactAddress /></li>
       </ul>
     </LegalPageLayout>
   );

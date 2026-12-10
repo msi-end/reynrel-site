@@ -40,8 +40,8 @@ const ClientDetail = () => {
 
   useEffect(() => {
     load();
-    adminApi.get('/products').then((res) => setProducts(res.data));
-    adminApi.get('/services').then((res) => setServices(res.data));
+    adminApi.get('/admin/products').then((res) => setProducts(res.data));
+    adminApi.get('/admin/services').then((res) => setServices(res.data));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [id]);
 

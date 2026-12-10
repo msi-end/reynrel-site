@@ -1,5 +1,5 @@
 import React from 'react';
-import LegalPageLayout from './components/LegalPageLayout';
+import LegalPageLayout, { ContactEmail, ContactPhone, ContactAddress } from './components/LegalPageLayout';
 
 const TermsOfService = () => {
   return (
@@ -7,20 +7,20 @@ const TermsOfService = () => {
       icon="FileText"
       title="Terms of Service"
       lastUpdated="August 5, 2026"
-      description="The terms governing your use of Reynrel Infotech's website and software development services."
+      description="The terms governing your use of Reyven Technologies’ website and software development services."
       path="/terms-of-service"
     >
       <p>
-        These Terms of Service ("Terms") govern your access to and use of the website reynrel.in
+        These Terms of Service ("Terms") govern your access to and use of the website of Reyven Technologies
         and the software development, web development, consultation, and product services
-        (together, the "Services") provided by Reynrel Infotech ("Reynrel Infotech", "we", "us",
+        (together, the "Services") provided by Reyven Technologies ("we", "us",
         or "our"). By accessing our website, requesting a quote, or engaging our Services, you
         agree to be bound by these Terms.
       </p>
 
       <h2>1. Our Services</h2>
       <p>
-        Reynrel Infotech provides custom software development, website development, mobile/Android
+        Reyven Technologies provides custom software development, website development, mobile/Android
         application development, technology consultation, and related digital products. The exact
         scope, deliverables, timelines, and fees for any engagement are set out separately in a
         proposal, quote, or service agreement agreed with you before work begins.
@@ -45,10 +45,10 @@ const TermsOfService = () => {
       <h2>4. Intellectual Property</h2>
       <p>
         Unless otherwise agreed in writing, ownership of custom deliverables (source code,
-        designs) transfers to the client upon full payment. Reynrel Infotech retains the right to
+        designs) transfers to the client upon full payment. Reyven Technologies retains the right to
         reuse general know-how, pre-existing tools, frameworks, and components that are not
         specific to your project. Our own website content, branding, and product software (such
-        as our standard product offerings) remain the property of Reynrel Infotech.
+        as our standard product offerings) remain the property of Reyven Technologies.
       </p>
 
       <h2>5. Acceptable Use</h2>
@@ -70,7 +70,7 @@ const TermsOfService = () => {
 
       <h2>7. Limitation of Liability</h2>
       <p>
-        To the maximum extent permitted by law, Reynrel Infotech shall not be liable for any
+        To the maximum extent permitted by law, Reyven Technologies shall not be liable for any
         indirect, incidental, special, or consequential damages arising out of or related to your
         use of our Services. Our total liability for any claim shall not exceed the amount you
         paid us for the Services giving rise to the claim.
@@ -104,9 +104,9 @@ const TermsOfService = () => {
 
       <h2>12. Contact Us</h2>
       <ul>
-        <li>Email: <a href="mailto:info.reynrel@gmail.com">info.reynrel@gmail.com</a></li>
-        <li>Phone: +91 94010 69337</li>
-        <li>Address: House No. 46, LKRB Path, Nabin Nagar, Guwahati, Assam 781024, India</li>
+        <li>Email: <ContactEmail /></li>
+        <li>Phone: <ContactPhone /></li>
+        <li>Address: <ContactAddress /></li>
       </ul>
     </LegalPageLayout>
   );

@@ -16,7 +16,7 @@ export default function Catalogue() {
   const { user: me } = PartnerAuth.useAuth();
   const [active, setActive] = useState(null);
   if (!data) return <Loading rows={6} />;
-  if (!data.length) return (<><PageHeader title="Software & pricing" /><Card><Empty icon={AppWindow} title="No products assigned yet">Reynrel will assign products to your account.</Empty></Card></>);
+  if (!data.length) return (<><PageHeader title="Software & pricing" /><Card><Empty icon={AppWindow} title="No products assigned yet">Reyven will assign products to your account.</Empty></Card></>);
   const p = data.find((x) => x.id === active) || data[0];
   const groups = p.features.reduce((m, f) => { (m[f.group_name || 'Features'] ||= []).push(f); return m; }, {});
   return (
@@ -85,7 +85,7 @@ export default function Catalogue() {
               <div className="rounded-lg bg-emerald-50 p-3"><div className="text-xs text-emerald-700">New sale</div><div className="text-2xl font-semibold text-emerald-800">{pct(p.commissionPct)}</div></div>
               <div className="rounded-lg bg-violet-50 p-3"><div className="text-xs text-violet-700">Renewal</div><div className="text-2xl font-semibold text-violet-800">{pct(p.renewalPct)}</div></div>
             </div>
-            <p className="mt-3 text-xs text-slate-500">On the amount received, excluding GST. Credited when Reynrel approves the order.</p>
+            <p className="mt-3 text-xs text-slate-500">On the amount received, excluding GST. Credited when Reyven approves the order.</p>
             {me.permissions.addCustomers && <Link to={`/portal/customers/new?product=${p.id}`}><Button icon={UserPlus} className="w-full mt-4">Add a customer for {p.name}</Button></Link>}
           </Card>
           {p.services.length > 0 && (

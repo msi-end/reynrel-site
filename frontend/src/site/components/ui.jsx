@@ -1,22 +1,42 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useInRouterContext } from 'react-router-dom';
 import {
   ArrowRight, Briefcase, Building2, CakeSlice, Check, Coffee, FileText, Gauge, HardHat, Package, Pill, Receipt, Ruler,
   Scissors, Store, Truck, Users, UtensilsCrossed, Wrench, Layers, Settings2, LifeBuoy, RefreshCw, Workflow, Boxes,
-  BarChart3, FolderOpen, ShieldCheck, Code2, Database, LayoutDashboard, ClipboardList, Eye, Target, Handshake, Clock
+  BarChart3, FolderOpen, ShieldCheck, Code2, Database, LayoutDashboard, ClipboardList, Eye, Target, Handshake, Clock,
+  Globe, Smartphone, Lock, Cloud, Zap, Printer, Wallet, Calculator, GraduationCap, Stethoscope, ShoppingCart, Factory,
+  Sparkles, MessageSquare, Bell, CalendarDays, MapPin, Rocket, Lightbulb, Search, Headphones, Plug, BookOpen, Cpu
 } from 'lucide-react';
 
 const ICONS = {
   ArrowRight, Briefcase, Building2, CakeSlice, Check, Coffee, FileText, Gauge, HardHat, Package, Pill, Receipt, Ruler,
   Scissors, Store, Truck, Users, UtensilsCrossed, Wrench, Layers, Settings2, LifeBuoy, RefreshCw, Workflow, Boxes,
-  BarChart3, FolderOpen, ShieldCheck, Code2, Database, LayoutDashboard, ClipboardList, Eye, Target, Handshake, Clock
+  BarChart3, FolderOpen, ShieldCheck, Code2, Database, LayoutDashboard, ClipboardList, Eye, Target, Handshake, Clock,
+  Globe, Smartphone, Lock, Cloud, Zap, Printer, Wallet, Calculator, GraduationCap, Stethoscope, ShoppingCart, Factory,
+  Sparkles, MessageSquare, Bell, CalendarDays, MapPin, Rocket, Lightbulb, Search, Headphones, Plug, BookOpen, Cpu
 };
+export const ICON_NAMES = Object.keys(ICONS).filter((n) => n !== 'ArrowRight' && n !== 'Check').sort();
 
 export const cx = (...c) => c.filter(Boolean).join(' ');
 
 export function Icon({ name, size = 20, className, strokeWidth = 1.75 }) {
   const C = ICONS[name] || Boxes;
   return <C size={size} strokeWidth={strokeWidth} className={className} aria-hidden="true" />;
+}
+
+/**
+ * Link that works everywhere: router links inside the app, plain links for external URLs,
+ * pages that need a full load (custom HTML products) and outside a router (shared header/footer
+ * on custom HTML pages).
+ */
+export function SmartLink({ href = '/', hard, newTab, children, ...props }) {
+  const inRouter = useInRouterContext();
+  const external = /^(https?:|mailto:|tel:)/i.test(href);
+  if (external || hard || !inRouter) {
+    const nt = newTab && /^https?:/i.test(href) ? { target: '_blank', rel: 'noopener noreferrer' } : {};
+    return <a href={href} {...nt} {...props}>{children}</a>;
+  }
+  return <Link to={href} {...props}>{children}</Link>;
 }
 
 export const Container = ({ className, children }) => (
@@ -60,7 +80,7 @@ const SIZE = { sm: 'h-9 px-3.5 text-sm', md: 'h-11 px-5 text-[15px]', lg: 'h-12 
 export function Button({ to, href, variant = 'primary', size = 'md', className, children, arrow, ...props }) {
   const cls = cx('inline-flex items-center justify-center gap-2 rounded-lg font-medium whitespace-nowrap transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rv-blue/40 focus-visible:ring-offset-2 disabled:opacity-60 disabled:cursor-not-allowed', BTN[variant], SIZE[size], className);
   const inner = <>{children}{arrow && <ArrowRight size={16} strokeWidth={2} aria-hidden="true" />}</>;
-  if (to) return <Link to={to} className={cls} {...props}>{inner}</Link>;
+  if (to) return <SmartLink href={to} className={cls} {...props}>{inner}</SmartLink>;
   if (href) return <a href={href} className={cls} {...props}>{inner}</a>;
   return <button type="button" className={cls} {...props}>{inner}</button>;
 }
@@ -130,7 +150,7 @@ export function Reveal({ children, className, delay = 0, as: As = 'div' }) {
 export function FAQ({ items }) {
   return (
     <div className="mx-auto max-w-[820px] divide-y divide-rv-line border-y border-rv-line">
-      {items.map(([q, a]) => (
+      {items.map((it) => { const [q, a] = Array.isArray(it) ? it : [it.q, it.a]; return (
         <details key={q} className="group py-1 [&_summary::-webkit-details-marker]:hidden">
           <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-5 text-left text-[17px] font-medium text-rv-ink">
             {q}
@@ -139,9 +159,55 @@ export function FAQ({ items }) {
               <span className="absolute left-1/2 top-0 h-4 w-[1.5px] -translate-x-1/2 bg-current transition-transform duration-200 group-open:scale-y-0" />
             </span>
           </summary>
-          <p className="pb-6 pr-10 text-[15px] leading-relaxed text-rv-slate">{a}</p>
+          <p className="whitespace-pre-line pb-6 pr-10 text-[15px] leading-relaxed text-rv-slate">{a}</p>
         </details>
-      ))}
+      ); })}
     </div>
   );
+}
+
+export function Breadcrumbs({ items }) {
+  return (
+    <nav aria-label="Breadcrumb" className="text-[13px] text-rv-muted">
+      <ol className="flex flex-wrap items-center gap-1.5">
+        {items.map((it, i) => (
+          <li key={it.href || it.label} className="flex items-center gap-1.5">
+            {i > 0 && <span aria-hidden="true">/</span>}
+            {it.href && i < items.length - 1 ? <SmartLink href={it.href} className="hover:text-rv-ink">{it.label}</SmartLink> : <span aria-current="page" className="text-rv-slate">{it.label}</span>}
+          </li>
+        ))}
+      </ol>
+    </nav>
+  );
+}
+
+export const breadcrumbLd = (base, items) => ({
+  '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+  itemListElement: items.map((it, i) => ({ '@type': 'ListItem', position: i + 1, name: it.label, item: `${base}${it.href === '/' ? '/' : it.href}` }))
+});
+
+export const faqLd = (items) => (items?.length ? {
+  '@context': 'https://schema.org', '@type': 'FAQPage',
+  mainEntity: items.map((it) => { const [q, a] = Array.isArray(it) ? it : [it.q, it.a]; return { '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } }; })
+} : null);
+
+export function Skeleton({ className }) {
+  return <div className={cx('animate-pulse rounded-xl bg-rv-soft', className)} />;
+}
+
+export function PageLoading() {
+  return (
+    <div className="mx-auto max-w-[1200px] px-5 py-24" aria-busy="true" aria-live="polite">
+      <Skeleton className="h-6 w-40" />
+      <Skeleton className="mt-6 h-12 w-3/4" />
+      <Skeleton className="mt-4 h-6 w-1/2" />
+      <div className="mt-12 grid gap-6 md:grid-cols-3"><Skeleton className="h-48" /><Skeleton className="h-48" /><Skeleton className="h-48" /></div>
+    </div>
+  );
+}
+
+/** Image from the media library or a URL, with lazy loading and no layout shift when sized. */
+export function Img({ src, alt = '', className, eager, width, height, sizes }) {
+  if (!src) return null;
+  return <img src={src} alt={alt} className={className} loading={eager ? 'eager' : 'lazy'} decoding="async" width={width} height={height} sizes={sizes} {...(eager ? { fetchpriority: 'high' } : {})} />;
 }

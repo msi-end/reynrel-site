@@ -1,0 +1,88 @@
+# Migrating to the Reyven Technologies website
+
+This release replaces the public website, the admin panel and the content model. Existing data —
+leads, clients, subscriptions, renewal requests, admin accounts and contact settings — is kept.
+
+## What happens on first start
+
+`backend/db/migrations.js` runs automatically when the backend starts and the database is older than
+schema version 2:
+
+1. **Backup first.** The current `db.json` is copied to `backend/backups/db-<time>-pre-v2.json`
+   (or `BACKUP_DIR`) before anything changes. If the backup fails, the migration does not run.
+2. **Settings.** The old flat settings (address, email, phone, WhatsApp number, business hours,
+   social links) move into the new `contact` and `social` sections. New sections get defaults:
+   company, branding, header, footer, popup, SEO, customer proof, partner program, consent text.
+3. **Products.** All existing products are kept but **archived** (marked "Archived from the old
+   website", not shown publicly). If an old product's slug clashes with a new one, `-legacy` is
+   added. Four products are added from `backend/db/seed/products.json`: General Billing Software
+   and Consumption Management Software (primary), DocGen, and Construction Management Software
+   (under "Other products").
+4. **Services.** Old services are kept as inactive archived records; eight services are added
+   (Lead Generation & Digital Marketing starts inactive).
+5. **Android apps.** Existing apps are kept, hidden from the website, and their rating/download
+   figures removed (those belong to Google Play).
+6. **Leads.** Every lead gets `notes`, `assignedTo`, `type` and `company` fields. The old status
+   "closed" becomes **Converted** with a note recording the change.
+7. **Admin accounts.** Existing accounts become Administrators. If an account still uses the
+   default password it is flagged to change it at next sign-in.
+8. **Insights.** 13 categories and 10 draft articles are added (drafts only — nothing is published).
+9. **Redirects.** Old URLs are added to Admin → Redirects (all 301):
+
+| Old URL | New URL |
+| --- | --- |
+| /homepage | / |
+| /why-choose-us, /client-success | /about |
+| /contact-us | /contact |
+| /products/billing-os, /products/inventory-management | /products/billing-software |
+| /custom-development | /services/custom-software-development |
+| /book-a-demo | /book-a-consultation |
+| /solutions | /products |
+| /solutions/billing-software-for-* | /products/billing-software |
+| /solutions/consumption-management-for-* | /products/consumption-management |
+| /blog | /insights |
+| /roi-calculator | /products |
+| /product-intro/* | /products/billing-software (built into the server) |
+
+Ad landing pages keep their URLs: `/lp/product-development`, `/lp/software-development` and
+`/lp/web-development` now show the matching service with a working lead form (they are `noindex`).
+
+## Removed
+
+- **ROI calculator** — the product calculator depended on public prices that no longer exist and the
+  others relied on assumed uplift figures. The URL redirects to /products.
+- **Old landing page content** — the previous `/lp/*` pages displayed unverified figures
+  (e.g. "$50M+ funding raised by clients", "75+ products launched") and their forms did not save
+  enquiries. They were replaced (see above).
+- `public/robots.txt` and the build-time prerenderer — robots.txt and the sitemap are now generated
+  by the backend from published content.
+
+## Deployment checklist
+
+```bash
+# on the server, in the repository
+git pull
+cd backend && npm ci && cd ..
+cd frontend && npm ci && npm run build && cd ..
+# restart the backend (pm2, systemd…) so it loads the new build and runs the migration
+```
+
+1. Set `JWT_SECRET` (16+ random characters) in `backend/.env` — the backend refuses to start in
+   production without it.
+2. Start the backend and check the log for `Backed up db.json to backups/…` and `Migrated database to v2: …`.
+3. Sign in at `/admin`, change the password when asked.
+4. Admin → **SEO**: confirm the *Website address* (currently `https://reynrel.in`). When the site moves
+   to a new domain, change it here **and** add a domain-level 301 redirect from the old domain in
+   nginx so search rankings carry over.
+5. Admin → **General settings**: review company, contact email and social links (carried over from the
+   old site and still using the old name).
+6. Admin → **Customer proof**: confirm you have permission to show each customer name listed.
+7. Admin → **Products**: review the four products, add real screenshots. Set DocGen's destination to
+   *External URL* once its own site is live.
+8. Admin → **Insights**: fact-check and complete drafts before publishing (see editorial-plan.md).
+9. Submit `/sitemap.xml` in Google Search Console and Bing Webmaster Tools.
+
+## Rolling back
+
+Stop the backend, copy the `pre-v2` backup over `backend/db.json`, check out the previous release and
+rebuild. Admin → Backups also lists and downloads every backup.

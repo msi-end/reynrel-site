@@ -1,8 +1,9 @@
 import axios from 'axios';
 
-export const BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:4000/api';
-export const ADMIN_TOKEN_KEY = 'reynrel_admin_token';
-export const CLIENT_TOKEN_KEY = 'reynrel_client_token';
+// Same origin by default: the backend serves the site and the API. In development Vite proxies /api.
+export const BASE_URL = import.meta.env.VITE_API_URL || '/api';
+export const ADMIN_TOKEN_KEY = 'rv_admin_token';
+export const CLIENT_TOKEN_KEY = 'rv_client_token';
 
 export const publicApi = axios.create({ baseURL: BASE_URL });
 

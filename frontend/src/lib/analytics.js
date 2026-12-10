@@ -1,30 +1,38 @@
-const GA_ID = import.meta.env.VITE_GA_MEASUREMENT_ID;
-
+// Google Analytics 4. The measurement ID comes from Admin → SEO (or VITE_GA_MEASUREMENT_ID).
+// Nothing loads until the visitor accepts analytics cookies in the cookie banner.
+const ENV_ID = import.meta.env.VITE_GA_MEASUREMENT_ID;
+export const CONSENT_KEY = 'rv_cookie_consent';
 let initialized = false;
 
-export function initAnalytics() {
-  if (!GA_ID || initialized || typeof window === 'undefined') return;
-  initialized = true;
+function gaId() {
+  if (typeof window === 'undefined') return '';
+  return window.__RV_DATA__?.site?.settings?.seo?.gaMeasurementId || window.__RV_GA_ID__ || ENV_ID || '';
+}
+function consented() {
+  try { return localStorage.getItem(CONSENT_KEY) === 'accepted'; } catch { return false; }
+}
 
+export function initAnalytics() {
+  const id = gaId();
+  if (!id || initialized || !consented() || !/^G-[A-Z0-9]+$/i.test(id)) return;
+  initialized = true;
   const script = document.createElement('script');
   script.async = true;
-  script.src = `https://www.googletagmanager.com/gtag/js?id=${GA_ID}`;
+  script.src = `https://www.googletagmanager.com/gtag/js?id=${id}`;
   document.head.appendChild(script);
-
   window.dataLayer = window.dataLayer || [];
-  window.gtag = function gtag(...args) {
-    window.dataLayer.push(args);
-  };
+  window.gtag = function gtag() { window.dataLayer.push(arguments); }; // eslint-disable-line prefer-rest-params
   window.gtag('js', new Date());
-  window.gtag('config', GA_ID, { send_page_view: false });
+  window.gtag('config', id, { send_page_view: false, anonymize_ip: true });
+  trackPageview(window.location.pathname);
 }
 
 export function trackPageview(path) {
-  if (!GA_ID || typeof window.gtag !== 'function') return;
+  if (typeof window === 'undefined' || typeof window.gtag !== 'function') return;
   window.gtag('event', 'page_view', { page_path: path });
 }
 
 export function trackEvent(name, params = {}) {
-  if (!GA_ID || typeof window.gtag !== 'function') return;
+  if (typeof window === 'undefined' || typeof window.gtag !== 'function') return;
   window.gtag('event', name, params);
 }
