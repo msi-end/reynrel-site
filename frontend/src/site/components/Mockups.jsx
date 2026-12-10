@@ -35,7 +35,7 @@ function Sidebar({ items, active }) {
   );
 }
 
-const Kpi = ({ label, value, sub, tone = 'text-emerald-600' }) => (
+const Kpi = ({ label, value, sub, tone = 'text-emerald-700' }) => (
   <div className="rounded-lg border border-rv-line p-2.5">
     <div className="text-[10px] text-rv-muted">{label}</div>
     <div className="mt-1 text-[15px] font-semibold tracking-tight text-rv-ink">{value}</div>
@@ -63,7 +63,7 @@ export function BillingDashboard({ className }) {
           <div className="mt-3 grid grid-cols-2 gap-2 md:grid-cols-4">
             <Kpi label="Sales today" value={inr(48250)} sub="↑ 12% vs yesterday" />
             <Kpi label="Bills" value="63" sub="POS 51 · Invoice 12" tone="text-rv-muted" />
-            <Kpi label="Payments due" value={inr(112400)} sub="9 customers" tone="text-amber-600" />
+            <Kpi label="Payments due" value={inr(112400)} sub="9 customers" tone="text-amber-700" />
             <Kpi label="Low stock" value="7 items" sub="2 warehouses" tone="text-rv-muted" />
           </div>
           <div className="mt-2.5 grid gap-2.5 md:grid-cols-[1.1fr_1fr]">

@@ -37,7 +37,7 @@ export default function CustomerDetail() {
                       {o.services.map((l) => <li key={l.id} className="flex justify-between gap-2"><span>{l.name}{l.negotiated && <span className="text-xs text-violet-700"> · special price</span>}</span><span className="tabular">{inr(l.amount)}</span></li>)}
                       <li className="flex justify-between gap-2 pt-1 border-t border-slate-100 font-medium"><span>Total excl. GST</span><span className="tabular">{inr(o.sale_amount)}</span></li>
                     </ul>
-                    {o.review_note && <p className={`mt-3 text-sm ${o.status === 'rejected' ? 'text-red-700' : 'text-slate-600'}`}>Note from Reynrel: {o.review_note}</p>}
+                    {o.review_note && <p className={`mt-3 text-sm ${o.status === 'rejected' ? 'text-red-700' : 'text-slate-600'}`}>Note from Reyven: {o.review_note}</p>}
                     {o.subscription_status && <p className="mt-3 text-sm text-slate-600">Subscription <Badge status={o.subscription_status} /> {date(o.start_date)} → {date(o.end_date)}</p>}
                   </div>
                   <div>

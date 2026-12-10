@@ -1,107 +1,81 @@
+// Public lead capture: POST /api/leads. Used by the global popup, contact, consultation,
+// product demo, service and partner forms.
 import { Router } from 'express';
 import { nanoid } from 'nanoid';
 import { db } from '../db/lowdb.js';
-import { requireAdmin } from '../middleware/auth.js';
+import { rateLimiter } from '../lib/rateLimit.js';
+import { LEAD_TYPES } from '../../shared/cms-schema.js';
 
 const router = Router();
-
-// Basic abuse protection for the public form (single process, in memory).
-const hits = new Map();
+const tooMany = rateLimiter({ windowMs: 10 * 60 * 1000, max: 8 });
 const WINDOW_MS = 10 * 60 * 1000;
-const MAX_PER_WINDOW = 8;
-function tooMany(ip) {
-  const t = Date.now();
-  const e = hits.get(ip);
-  if (!e || e.reset < t) {
-    hits.set(ip, { n: 1, reset: t + WINDOW_MS });
-    if (hits.size > 5000) for (const [k, v] of hits) if (v.reset < t) hits.delete(k);
-    return false;
-  }
-  return ++e.n > MAX_PER_WINDOW;
-}
+const TYPES = new Set(LEAD_TYPES.map(([k]) => k));
 
 const clean = (v, max) => (typeof v === 'string' ? v.trim().replace(/\s+/g, ' ').slice(0, max) : '');
+const text = (v, max) => (typeof v === 'string' ? v.trim().replace(/\r\n/g, '\n').replace(/\n{3,}/g, '\n\n').slice(0, max) : '');
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+const path = (v) => { const s = clean(v, 300); return /^\/[^\s]*$/.test(s) ? s : ''; };
 
 router.post('/', async (req, res) => {
   const b = req.body || {};
-  // Honeypot: real visitors never see this field.
+  // Honeypot: real visitors never see this field. Pretend success.
   if (b.website) return res.status(201).json({ ok: true });
+  // Submissions faster than 2 seconds after the form appeared are bots.
+  if (typeof b.elapsedMs === 'number' && b.elapsedMs < 2000) return res.status(201).json({ ok: true });
   if (tooMany(req.ip)) return res.status(429).json({ error: 'Too many requests. Please try again in a few minutes.' });
 
+  const errors = {};
+  const country = (clean(b.country, 2) || 'IN').toUpperCase();
   const name = clean(b.name, 100);
-  const digits = String(b.phone || '').replace(/\D/g, '');
-  const phone = digits.length === 12 && digits.startsWith('91') ? digits.slice(2) : digits.length === 11 && digits.startsWith('0') ? digits.slice(1) : digits;
+  let phone = String(b.phone || '').replace(/[^\d]/g, '');
+  if (country === 'IN') {
+    if (phone.length === 12 && phone.startsWith('91')) phone = phone.slice(2);
+    else if (phone.length === 11 && phone.startsWith('0')) phone = phone.slice(1);
+    if (!/^[6-9]\d{9}$/.test(phone)) errors.phone = 'Enter a valid 10-digit mobile number.';
+  } else if (phone.length < 6 || phone.length > 15) errors.phone = 'Enter a valid phone number with area code.';
   const email = clean(b.email, 150).toLowerCase();
+  if (name.length < 2) errors.name = 'Please enter your name.';
+  if (email && !EMAIL_RE.test(email)) errors.email = 'Enter a valid email address.';
+  if (b.requireEmail && !email) errors.email = 'Please enter your email.';
+  if (b.consent !== true) errors.consent = 'Please confirm that we may contact you.';
+  if (Object.keys(errors).length) return res.status(400).json({ error: Object.values(errors)[0], errors, field: Object.keys(errors)[0] });
 
-  if (!name || !phone) return res.status(400).json({ error: 'Name and phone number are required' });
-  if (phone.length < 10 || phone.length > 13) return res.status(400).json({ error: 'Please enter a valid phone number', field: 'phone' });
-  if (email && !EMAIL_RE.test(email)) return res.status(400).json({ error: 'Please enter a valid email address', field: 'email' });
-
-  await db.read();
-  db.data.leads ||= [];
   const source = clean(b.source, 80) || 'unknown';
-
-  // Double submit (or popup + page form) within 10 minutes: update the existing lead instead of adding another.
-  const recent = db.data.leads.find((l) => l.phone === phone && l.source === source && Date.now() - new Date(l.createdAt).getTime() < WINDOW_MS);
+  const type = TYPES.has(b.type) ? b.type : 'general';
+  const productId = clean(b.productId, 40);
+  const product = productId ? db.data.products.find((p) => p.id === productId) : null;
+  const utm = b.utm && typeof b.utm === 'object'
+    ? Object.fromEntries(['source', 'medium', 'campaign', 'term', 'content'].map((k) => [k, clean(b.utm[k], 100)]).filter(([, v]) => v))
+    : {};
   const fields = {
-    name,
-    email,
-    phone,
+    name, email, phone, country, type, source,
     company: clean(b.company, 150),
-    service: clean(b.service, 150),
-    message: clean(b.message, 1000),
+    service: clean(b.service, 150) || product?.name || '',
+    productId: product?.id || '',
+    message: text(b.message, 2000),
     businessType: clean(b.businessType, 80),
     city: clean(b.city, 80),
-    page: clean(b.page, 200),
-    utm: b.utm && typeof b.utm === 'object'
-      ? Object.fromEntries(['source', 'medium', 'campaign'].map((k) => [k, clean(b.utm[k], 80)]).filter(([, v]) => v))
-      : undefined,
-    source
+    page: path(b.page),
+    landingPage: path(b.landingPage),
+    referrer: clean(b.referrer, 300),
+    utm,
+    consent: true,
+    consentVersion: clean(b.consentVersion, 20),
+    consentAt: new Date().toISOString()
   };
+
+  // Double submit within 10 minutes: update the existing lead instead of adding another.
+  const recent = db.data.leads.find((l) => l.phone === phone && l.source === source && Date.now() - new Date(l.createdAt).getTime() < WINDOW_MS);
   if (recent) {
-    Object.assign(recent, Object.fromEntries(Object.entries(fields).filter(([, v]) => v)), { updatedAt: new Date().toISOString() });
+    Object.assign(recent, Object.fromEntries(Object.entries(fields).filter(([, v]) => v && !(typeof v === 'object' && !Object.keys(v).length))), { updatedAt: new Date().toISOString() });
     await db.write();
     return res.status(201).json({ ok: true, id: recent.id });
   }
 
-  const lead = { id: nanoid(), ...fields, status: 'new', createdAt: new Date().toISOString() };
+  const lead = { id: nanoid(), ...fields, status: 'new', notes: [], assignedTo: '', createdAt: new Date().toISOString() };
   db.data.leads.push(lead);
   await db.write();
   res.status(201).json({ ok: true, id: lead.id });
-});
-
-router.get('/', requireAdmin, async (req, res) => {
-  await db.read();
-  db.data.leads ||= [];
-  res.json(db.data.leads);
-});
-
-router.put('/:id/status', requireAdmin, async (req, res) => {
-  await db.read();
-  db.data.leads ||= [];
-  const lead = db.data.leads.find((l) => l.id === req.params.id);
-  if (!lead) return res.status(404).json({ error: 'Lead not found' });
-
-  const { status } = req.body || {};
-  if (!['new', 'contacted', 'closed'].includes(status)) {
-    return res.status(400).json({ error: 'Invalid status' });
-  }
-
-  lead.status = status;
-  lead.updatedAt = new Date().toISOString();
-  await db.write();
-  res.json(lead);
-});
-
-router.delete('/:id', requireAdmin, async (req, res) => {
-  await db.read();
-  db.data.leads ||= [];
-  const idx = db.data.leads.findIndex((l) => l.id === req.params.id);
-  if (idx === -1) return res.status(404).json({ error: 'Not found' });
-  db.data.leads.splice(idx, 1);
-  await db.write();
-  res.status(204).end();
 });
 
 export default router;

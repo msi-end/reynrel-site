@@ -63,5 +63,5 @@ export function requirePartner({ allowInactive = false } = {}) {
 }
 
 export function requirePermission(key) {
-  return (req, res, next) => (req.partner?.permissions?.[key] ? next() : res.status(403).json({ error: 'This action is not enabled for your account. Contact Reynrel.' }));
+  return (req, res, next) => (req.partner?.permissions?.[key] ? next() : res.status(403).json({ error: 'This action is not enabled for your account. Contact Reyven.' }));
 }

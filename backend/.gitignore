@@ -3,3 +3,5 @@ node_modules
 db.json
 uploads/screenshots/*
 !uploads/screenshots/.gitkeep
+backups/
+uploads/media/

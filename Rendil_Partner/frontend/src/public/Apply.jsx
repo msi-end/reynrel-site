@@ -7,7 +7,7 @@ import { Button, Field, Input, Select, Textarea, Alert, Checkbox, Modal, useForm
 import { PublicHeader, PublicFooter, usePublicConfig, useSeo } from './PublicLayout';
 
 export default function Apply() {
-  useSeo('Apply to become a Reynrel software partner', 'Apply in two minutes to join the Reynrel Partner Program. Free to join, commission on every sale and renewal.');
+  useSeo('Apply to become a Reyven software partner', 'Apply in two minutes to join the Reyven Partner Program. Free to join, commission on every sale and renewal.');
   const { data: cfg } = usePublicConfig();
   const [run, busy] = useAction();
   const [done, setDone] = useState(null);
@@ -42,7 +42,7 @@ export default function Apply() {
     <Frame>
       <div className="grid lg:grid-cols-5 gap-10 items-start">
         <aside className="lg:col-span-2 lg:sticky lg:top-24">
-          <h1 className="text-3xl font-bold tracking-tight">Become a Reynrel partner</h1>
+          <h1 className="text-3xl font-bold tracking-tight">Become a Reyven partner</h1>
           <p className="mt-3 text-slate-600">Takes about two minutes. No documents needed to apply.</p>
           <ul className="mt-6 space-y-3 text-sm text-slate-700">
             {['Free to join, no targets', 'Commission on every sale and renewal', 'We install and support the software', 'Withdraw your earnings to your bank'].map((t) => (

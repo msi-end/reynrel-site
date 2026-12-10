@@ -1,5 +1,5 @@
 import React from 'react';
-import LegalPageLayout from './components/LegalPageLayout';
+import LegalPageLayout, { ContactEmail, ContactPhone, ContactAddress } from './components/LegalPageLayout';
 
 const RefundCancellation = () => {
   return (
@@ -7,13 +7,13 @@ const RefundCancellation = () => {
       icon="RotateCcw"
       title="Cancellation & Refund Policy"
       lastUpdated="August 6, 2026"
-      description="Reynrel Infotech's policy on cancelling engagements and requesting refunds for our services and products."
+      description="Reyven Technologies’ policy on cancelling engagements and requesting refunds for our services and products."
       path="/refund-cancellation"
     >
       <p>
         This Cancellation & Refund Policy applies to services, products, and subscriptions
-        purchased from Reynrel Infotech ("Reynrel Infotech", "we", "us", or "our") through
-        reynrel.in or any proposal, quote, or invoice issued by us. By making a payment to us, you
+        purchased from Reyven Technologies ("we", "us", or "our") through
+        our website or any proposal, quote, or invoice issued by us. By making a payment to us, you
         agree to the terms below.
       </p>
 
@@ -60,8 +60,8 @@ const RefundCancellation = () => {
         clear description of the reason for your request:
       </p>
       <ul>
-        <li>Email: <a href="mailto:info.reynrel@gmail.com">info.reynrel@gmail.com</a></li>
-        <li>Phone: +91 94010 69337</li>
+        <li>Email: <ContactEmail /></li>
+        <li>Phone: <ContactPhone /></li>
       </ul>
       <p>
         Requests should be raised within the timeframe stated in the applicable section above, or
@@ -83,9 +83,9 @@ const RefundCancellation = () => {
 
       <h2>7. Contact Us</h2>
       <ul>
-        <li>Email: <a href="mailto:info.reynrel@gmail.com">info.reynrel@gmail.com</a></li>
-        <li>Phone: +91 94010 69337</li>
-        <li>Address: House No. 46, LKRB Path, Nabin Nagar, Guwahati, Assam 781024, India</li>
+        <li>Email: <ContactEmail /></li>
+        <li>Phone: <ContactPhone /></li>
+        <li>Address: <ContactAddress /></li>
       </ul>
     </LegalPageLayout>
   );

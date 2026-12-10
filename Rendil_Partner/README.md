@@ -1,6 +1,6 @@
 # Rendil Partner Platform
 
-A separate application for Reynrel's partner programme. It has its own backend, database and React frontend,
+A separate application for Reyven's partner programme. It has its own backend, database and React frontend,
 and is independent of the main website in the repository root. Nothing in the main site imports from here.
 
 ```

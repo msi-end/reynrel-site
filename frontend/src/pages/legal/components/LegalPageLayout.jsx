@@ -1,35 +1,38 @@
-import React, { useEffect } from 'react';
+import React from 'react';
 import Seo from '../../../components/Seo';
-import Icon from '../../../components/AppIcon';
+import { useSettings } from '../../../site/lib/data';
+import { Breadcrumbs, Container } from '../../../site/components/ui';
 
-const LegalPageLayout = ({ icon, title, lastUpdated, description, path, children }) => {
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, []);
+/** The contact email from Admin → General settings. */
+export function ContactEmail() {
+  const email = useSettings().contact?.email;
+  return email ? <a href={`mailto:${email}`}>{email}</a> : <a href="/contact">our contact page</a>;
+}
 
+export default function LegalPageLayout({ title, lastUpdated, description, path, children }) {
   return (
-    <div className="min-h-screen bg-[var(--color-background)]">
+    <>
       {description && path && <Seo title={title} description={description} path={path} />}
-
-      <div>
-        <section className="bg-rv-night text-white">
-          <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16 text-center">
-            <div className="w-14 h-14 md:w-16 md:h-16 mx-auto mb-4 md:mb-6 rounded-xl bg-white/10 flex items-center justify-center">
-              <Icon name={icon} size={28} color="var(--color-brand-electric)" />
-            </div>
-            <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-3">{title}</h1>
-            <p className="text-sm md:text-base text-white/70">Last updated: {lastUpdated}</p>
-          </div>
-        </section>
-
-        <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16">
-          <div className="prose prose-slate max-w-none prose-headings:font-bold prose-headings:text-[var(--color-brand-navy)] prose-a:text-[var(--color-brand-electric)] prose-li:marker:text-[var(--color-brand-electric)]">
-            {children}
-          </div>
-        </section>
-      </div>
-    </div>
+      <section className="border-b border-rv-line bg-rv-soft">
+        <Container className="py-14 md:py-20"><div className="mx-auto max-w-3xl">
+          <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: title, href: path }]} />
+          <h1 className="mt-6 text-[34px] font-semibold tracking-[-0.03em] text-rv-ink md:text-[44px]">{title}</h1>
+          <p className="mt-3 text-sm text-rv-muted">Last updated: {lastUpdated}</p>
+        </div></Container>
+      </section>
+      <Container className="py-12 md:py-16">
+        <div className="rv-prose mx-auto max-w-3xl">{children}</div>
+      </Container>
+    </>
   );
-};
+}
 
-export default LegalPageLayout;
+/** The phone number from Admin → General settings. */
+export function ContactPhone() {
+  const phone = useSettings().contact?.phone;
+  return phone ? <a href={`tel:${phone.replace(/[^\d+]/g, '')}`}>{phone}</a> : <a href="/contact">our contact page</a>;
+}
+
+export function ContactAddress() {
+  return useSettings().contact?.address || 'Guwahati, Assam, India';
+}

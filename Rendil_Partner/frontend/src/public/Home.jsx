@@ -18,7 +18,7 @@ const BENEFITS = [
   { icon: Wallet, title: 'No joining fee', text: 'Apply free. No deposit, minimum target or stock to buy.' },
   { icon: BadgeIndianRupee, title: 'Commission on every sale', text: 'A fixed percentage of every customer you bring, shown upfront for each product.' },
   { icon: Repeat, title: 'Renewal income', text: 'Earn again every year your customers renew their licence.' },
-  { icon: Headset, title: 'We handle setup & support', text: 'Installation, training and technical support come from Reynrel, so you stay focused on selling.' },
+  { icon: Headset, title: 'We handle setup & support', text: 'Installation, training and technical support come from Reyven, so you stay focused on selling.' },
   { icon: Tag, title: 'Partner pricing', text: 'Active partners can get special prices to close bigger or price-sensitive deals.' },
   { icon: LayoutDashboard, title: 'Your own dashboard', text: 'Add customers, follow their approval and see every rupee you have earned.' },
   { icon: Landmark, title: 'Bank payouts', text: 'Withdraw to your bank account once you cross the minimum. TDS is deducted as per law.' },
@@ -41,8 +41,8 @@ const STEPS = [
 ];
 
 export default function Home() {
-  useSeo('Reynrel Partner Program — earn commission selling GST billing & inventory software',
-    'Become a Reynrel software partner. GST consultants, IT consultants and resellers earn commission and renewal income on inventory and billing software. Free to join.');
+  useSeo('Reyven Partner Program — earn commission selling GST billing & inventory software',
+    'Become a Reyven software partner. GST consultants, IT consultants and resellers earn commission and renewal income on inventory and billing software. Free to join.');
   const { data, isLoading } = usePublicProducts();
   const products = data?.products || [];
   const minWithdrawal = data?.minWithdrawal ?? 5000;
@@ -58,7 +58,7 @@ export default function Home() {
             <div>
               <span className="inline-flex items-center gap-2 rounded-full bg-white border border-brand-100 px-3 py-1 text-xs font-medium text-brand-700">Free to join · Commission + renewals</span>
               <h1 className="mt-5 text-4xl md:text-5xl font-bold leading-[1.1] tracking-tight">Earn by recommending software your clients already need</h1>
-              <p className="mt-5 text-lg text-slate-600 max-w-xl">Join the Reynrel Partner Program as a GST consultant, IT consultant or software reseller. Bring customers for our billing and inventory software. We install and support it, and you earn commission on every sale and renewal.</p>
+              <p className="mt-5 text-lg text-slate-600 max-w-xl">Join the Reyven Partner Program as a GST consultant, IT consultant or software reseller. Bring customers for our billing and inventory software. We install and support it, and you earn commission on every sale and renewal.</p>
               <div className="mt-8 flex flex-wrap gap-3">
                 <Link to="/apply" className="inline-flex h-12 px-6 items-center gap-2 rounded-lg bg-brand-600 text-white font-semibold hover:bg-brand-700">Apply now <ArrowRight size={18} /></Link>
                 <a href="#earnings" className="inline-flex h-12 px-6 items-center gap-2 rounded-lg border border-slate-300 bg-white font-semibold text-slate-700 hover:bg-slate-50"><Calculator size={18} />Estimate earnings</a>
@@ -88,7 +88,7 @@ export default function Home() {
         {/* Benefits */}
         <section id="benefits" className="bg-slate-50 scroll-mt-16">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 py-16">
-            <SectionHead eyebrow="Benefits" title="Why partner with Reynrel" text="A simple programme: clear commission, no hidden conditions, and a team that does the technical work for you." />
+            <SectionHead eyebrow="Benefits" title="Why partner with Reyven" text="A simple programme: clear commission, no hidden conditions, and a team that does the technical work for you." />
             <div className="mt-10 grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
               {BENEFITS.map((b) => (
                 <div key={b.title} className="rounded-xl bg-white border border-slate-200 p-5">
@@ -173,7 +173,7 @@ export default function Home() {
                 ['Does it cost anything to join?', 'No. There is no joining fee, deposit or minimum target.'],
                 ['What do I need to apply?', 'Only your name, mobile, email, city and what kind of work you do. After approval you add your PAN and bank account in your profile so we can pay you.'],
                 ['When do I get my commission?', 'When we approve and onboard the customer you added. The amount is credited to your dashboard straight away and can be withdrawn once your balance reaches the minimum.'],
-                ['Do I have to install or support the software?', 'No. Reynrel installs the software, trains the customer and provides support. You can help if you want to, but it is not required.'],
+                ['Do I have to install or support the software?', 'No. Reyven installs the software, trains the customer and provides support. You can help if you want to, but it is not required.'],
                 ['Do I need GST registration?', 'No. GST registration is optional. TDS is deducted from payouts as required by the Income Tax Act.'],
                 ['Can I earn on renewals?', 'Yes. Each product has a renewal commission that is credited every year the customer renews.'],
                 ['Can I get special prices for a customer?', 'Yes. Active partners can ask for negotiated pricing. Approved prices show in your dashboard.']
@@ -190,7 +190,7 @@ export default function Home() {
         {/* CTA */}
         <section className="max-w-6xl mx-auto px-4 sm:px-6 py-16">
           <div className="rounded-2xl bg-brand-600 text-white px-6 py-12 md:px-12 text-center">
-            <h2 className="text-3xl font-bold">Ready to become a Reynrel partner?</h2>
+            <h2 className="text-3xl font-bold">Ready to become a Reyven partner?</h2>
             <p className="mt-3 text-brand-100 max-w-xl mx-auto">Apply in two minutes. We will review your application and get in touch.</p>
             <Link to="/apply" className="mt-8 inline-flex h-12 px-7 items-center gap-2 rounded-lg bg-white text-brand-700 font-semibold hover:bg-brand-50">Apply now <ArrowRight size={18} /></Link>
           </div>

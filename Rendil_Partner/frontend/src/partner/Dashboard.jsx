@@ -54,7 +54,7 @@ export default function Dashboard() {
               )}
             </Card>
             <Card title="Recent commission" action={<Link to="/portal/earnings" className="text-sm text-brand-600">All</Link>}>
-              {d.recentCommissions.length === 0 ? <Empty title="No commission yet">Commission appears when Reynrel approves and onboards your customers. <Link to="/portal/products" className="text-brand-600">See your rates</Link></Empty> : (
+              {d.recentCommissions.length === 0 ? <Empty title="No commission yet">Commission appears when Reyven approves and onboards your customers. <Link to="/portal/products" className="text-brand-600">See your rates</Link></Empty> : (
                 <ul className="divide-y divide-slate-100 -my-2">
                   {d.recentCommissions.map((c) => (
                     <li key={c.id} className="py-3 flex items-center justify-between gap-3">

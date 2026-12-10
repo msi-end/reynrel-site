@@ -32,6 +32,7 @@ body {
   100% { transform: translate3d(85px,0,0); }
 }
 /* ---- Reyven site ---- */
+:root { --rv-blue: 47 107 222; --rv-blue-dark: 36 87 189; --rv-blue-soft: 238 243 253; --rv-violet: 123 63 228; --rv-violet-soft: 243 238 253; --rv-navy: 14 21 48; --rv-night: 10 16 36; }
 .rv-site { line-height: 1.6; color: #121833; -webkit-font-smoothing: antialiased; }
 :where(.rv-site *) { line-height: inherit; }
 .rv-grid-bg {
@@ -43,3 +44,23 @@ body {
 .rv-reveal.rv-in { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) { .rv-reveal { opacity: 1; transform: none; transition: none; } html { scroll-behavior: auto; } }
 .rv-scroll-x { scrollbar-width: none; } .rv-scroll-x::-webkit-scrollbar { display: none; }
+
+/* Rich text from the CMS (articles, descriptions) */
+.rv-prose { color: #2b3252; font-size: 17px; line-height: 1.75; }
+.rv-prose > * + * { margin-top: 1.1em; }
+.rv-prose h2 { margin-top: 2em; font-size: 26px; line-height: 1.25; font-weight: 650; letter-spacing: -0.02em; color: #121833; scroll-margin-top: 96px; }
+.rv-prose h3 { margin-top: 1.6em; font-size: 20px; line-height: 1.3; font-weight: 600; color: #121833; scroll-margin-top: 96px; }
+.rv-prose h4 { margin-top: 1.4em; font-size: 17px; font-weight: 600; color: #121833; }
+.rv-prose a { color: rgb(var(--rv-blue)); text-decoration: underline; text-underline-offset: 3px; }
+.rv-prose ul { list-style: disc; padding-left: 1.4em; } .rv-prose ol { list-style: decimal; padding-left: 1.4em; }
+.rv-prose li + li { margin-top: .4em; } .rv-prose li::marker { color: #8a91ad; }
+.rv-prose blockquote { border-left: 3px solid rgb(var(--rv-blue)); padding: .2em 0 .2em 1.1em; color: #4a5274; }
+.rv-prose code { background: #f1f3f8; border-radius: 6px; padding: .15em .4em; font-size: .9em; }
+.rv-prose pre { background: #0e1530; color: #e6e8f0; padding: 1em 1.2em; border-radius: 12px; overflow-x: auto; font-size: 14px; }
+.rv-prose pre code { background: none; padding: 0; }
+.rv-prose img { border-radius: 12px; border: 1px solid #e6e8f0; }
+.rv-prose table { width: 100%; border-collapse: collapse; font-size: 15px; display: block; overflow-x: auto; }
+.rv-prose th, .rv-prose td { border: 1px solid #e6e8f0; padding: .55em .8em; text-align: left; }
+.rv-prose th { background: #f6f7fb; font-weight: 600; }
+.rv-prose hr { border-color: #e6e8f0; }
+.rv-prose-sm { font-size: 16px; }

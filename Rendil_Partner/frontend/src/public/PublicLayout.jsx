@@ -32,7 +32,7 @@ export function PublicHeader({ home = false }) {
       <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
         <Link to="/" className="flex items-center gap-2.5 shrink-0">
           <img src="/logo.png" alt="" width="32" height="32" className="w-8 h-8" />
-          <span className="leading-tight"><span className="block font-bold text-slate-900">Reynrel</span><span className="block text-[11px] text-slate-500 -mt-0.5">Partner Program</span></span>
+          <span className="leading-tight"><span className="block font-bold text-slate-900">Reyven</span><span className="block text-[11px] text-slate-500 -mt-0.5">Partner Program</span></span>
         </Link>
         {home && (
           <nav className="hidden md:flex items-center gap-6 text-sm text-slate-600">
@@ -65,7 +65,7 @@ export function PublicFooter() {
     <footer className="bg-slate-950 text-slate-400 text-sm">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 py-10 grid gap-8 sm:grid-cols-3">
         <div>
-          <div className="flex items-center gap-2 text-white font-semibold"><img src="/logo.png" alt="" width="24" height="24" className="w-6 h-6" />Reynrel Partner Program</div>
+          <div className="flex items-center gap-2 text-white font-semibold"><img src="/logo.png" alt="" width="24" height="24" className="w-6 h-6" />Reyven Partner Program</div>
           <p className="mt-3 max-w-xs">Business software for Indian shops, distributors and service businesses — sold and supported with local partners.</p>
         </div>
         <div>
@@ -84,7 +84,7 @@ export function PublicFooter() {
           </ul>
         </div>
       </div>
-      <div className="border-t border-slate-800 py-4 text-center text-xs">© {new Date().getFullYear()} {c?.companyName || 'Reynrel Infotech'}. All rights reserved.</div>
+      <div className="border-t border-slate-800 py-4 text-center text-xs">© {new Date().getFullYear()} {c?.companyName || 'Reyven Technologies'}. All rights reserved.</div>
     </footer>
   );
 }

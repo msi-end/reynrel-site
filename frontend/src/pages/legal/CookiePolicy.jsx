@@ -1,5 +1,5 @@
 import React from 'react';
-import LegalPageLayout from './components/LegalPageLayout';
+import LegalPageLayout, { ContactEmail, ContactPhone, ContactAddress } from './components/LegalPageLayout';
 
 const CookiePolicy = () => {
   return (
@@ -7,12 +7,12 @@ const CookiePolicy = () => {
       icon="Cookie"
       title="Cookie Policy"
       lastUpdated="August 5, 2026"
-      description="How Reynrel Infotech uses cookies and similar technologies on reynrel.in."
+      description="How Reyven Technologies uses cookies and similar technologies on our website."
       path="/cookie-policy"
     >
       <p>
-        This Cookie Policy explains how Reynrel Infotech ("we", "us", or "our") uses cookies and
-        similar technologies on reynrel.in and our client portal. It should be read alongside our{' '}
+        This Cookie Policy explains how Reyven Technologies ("we", "us", or "our") uses cookies and
+        similar technologies on our website and our client portal. It should be read alongside our{' '}
         <a href="/privacy-policy">Privacy Policy</a>.
       </p>
 
@@ -71,9 +71,9 @@ const CookiePolicy = () => {
       <h2>6. Contact Us</h2>
       <p>If you have questions about our use of cookies, contact us at:</p>
       <ul>
-        <li>Email: <a href="mailto:info.reynrel@gmail.com">info.reynrel@gmail.com</a></li>
-        <li>Phone: +91 94010 69337</li>
-        <li>Address: House No. 46, LKRB Path, Nabin Nagar, Guwahati, Assam 781024, India</li>
+        <li>Email: <ContactEmail /></li>
+        <li>Phone: <ContactPhone /></li>
+        <li>Address: <ContactAddress /></li>
       </ul>
     </LegalPageLayout>
   );

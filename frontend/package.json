@@ -1,14 +1,14 @@
 {
-  "name": "my-restored-site",
+  "name": "reyven-frontend",
   "private": true,
   "version": "0.0.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build && vite build --ssr src/site/entry-server.jsx --outDir dist-ssr --emptyOutDir && node scripts/prerender.mjs",
+    "build": "vite build && vite build --ssr src/site/entry-server.jsx --outDir dist-ssr --emptyOutDir",
     "lint": "eslint .",
     "preview": "vite preview",
-    "build:spa": "vite build"
+    "create:product": "node scripts/create-product.mjs"
   },
   "dependencies": {
     "@dhiwise/component-tagger": "^1.0.14",

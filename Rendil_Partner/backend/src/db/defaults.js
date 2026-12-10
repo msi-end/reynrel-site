@@ -1,6 +1,6 @@
 // Default settings. All of these are editable in Admin > Settings; nothing here is hardcoded at runtime.
 export const DEFAULT_PROGRAM = {
-  companyName: 'Reynrel Infotech',
+  companyName: 'Reyven Technologies',
   supportPhone: '+91 98647 73099',
   supportEmail: 'info.reynrel@gmail.com',
   mainSiteUrl: 'https://reynrel.in',
@@ -42,15 +42,15 @@ export const DEFAULT_PERMISSIONS = {
 
 export const DEFAULT_TERMS = `RENDIL PARTNER PROGRAM — TERMS & CONDITIONS
 
-1. Relationship. You join as an independent, non-exclusive partner of Reynrel Infotech ("Reynrel"). Nothing here creates employment, agency, franchise or joint venture. You may not bind Reynrel to any contract.
+1. Relationship. You join as an independent, non-exclusive partner of Reyven Technologies ("Reyven"). Nothing here creates employment, agency, franchise or joint venture. You may not bind Reyven to any contract.
 
-2. Verification. Reynrel verifies your details, PAN, bank account and documents before approval, and may approve, reject, suspend or terminate any partner account, including for incorrect information.
+2. Verification. Reyven verifies your details, PAN, bank account and documents before approval, and may approve, reject, suspend or terminate any partner account, including for incorrect information.
 
-3. Customers. A sale is credited to you only if you register the customer in the Partner Portal before purchase and Reynrel approves it. Customers already in Reynrel's records, self-purchases and customers obtained through misleading claims are not eligible.
+3. Customers. A sale is credited to you only if you register the customer in the Partner Portal before purchase and Reyven approves it. Customers already in Reyven's records, self-purchases and customers obtained through misleading claims are not eligible.
 
 4. Pricing. You will quote the prices shown in your Partner Portal, including any special prices agreed with you. You will not offer unauthorised discounts.
 
-5. Commission. Commission is calculated on the amount actually received by Reynrel, excluding GST, at the rates shown in your Partner Portal for each product and service. Rates may change prospectively; changes are shown in the portal.
+5. Commission. Commission is calculated on the amount actually received by Reyven, excluding GST, at the rates shown in your Partner Portal for each product and service. Rates may change prospectively; changes are shown in the portal.
 
 6. Refunds. If a sale is refunded, cancelled or charged back, the related commission is reversed.
 
@@ -58,13 +58,13 @@ export const DEFAULT_TERMS = `RENDIL PARTNER PROGRAM — TERMS & CONDITIONS
 
 8. Taxes. You are responsible for your own income tax and, where applicable, GST registration and invoicing.
 
-9. No guarantees. Reynrel does not guarantee any number of customers, sales or income.
+9. No guarantees. Reyven does not guarantee any number of customers, sales or income.
 
-10. Conduct and data. Describe products accurately, use Reynrel trademarks only as permitted, keep customer and pricing information confidential, and share customer details only with their consent.
+10. Conduct and data. Describe products accurately, use Reyven trademarks only as permitted, keep customer and pricing information confidential, and share customer details only with their consent.
 
 11. Termination. Either party may end the partnership with 30 days' email notice. Approved commission earned up to termination is payable unless termination is for fraud or breach.
 
-12. Changes. Reynrel may update these terms; each version you accept is recorded.
+12. Changes. Reyven may update these terms; each version you accept is recorded.
 
 13. Governing law. Laws of India; courts at Guwahati, Assam.`;
 
@@ -96,14 +96,14 @@ export const SEED_PRODUCTS = [
     tagline: 'Offline-first POS & inventory for kirana, FMCG and pharmacy stores',
     description:
       'Desktop POS and inventory system for Indian retail. Fast GST billing, batch and expiry tracking, purchases, vendor ledger and customer udhar (khatabook). Works offline with a local or cloud MySQL database.',
-    website_url: 'https://reynrel.in/products/inventory-management',
+    website_url: 'https://reynrel.in/products/billing-software',
     default_commission_pct: 20,
     renewal_commission_pct: 10,
     plans: [
       { name: 'Standard', billing_cycle: 'yearly', price: 4999, renewal_price: 4999, description: '1 store license, all modules', inclusions: ['1 store license', 'All modules', 'Thermal printing (2"/3")', 'GSTR-1/3B exports', 'Email support', 'Free updates for 1 year'] },
       { name: 'Business', billing_cycle: 'yearly', price: 12999, renewal_price: 12999, description: 'Multiple billing counters', inclusions: ['Everything in Standard', 'Multiple billing counters', 'Priority phone support', 'Data migration assistance', 'Staff training session', 'Dedicated account manager'] }
     ],
-    services: [{ name: 'Remote installation & setup', description: 'Installed remotely by Reynrel support', price: 0 }],
+    services: [{ name: 'Remote installation & setup', description: 'Installed remotely by Reyven support', price: 0 }],
     features: [
       ['Billing', 'POS / Fast Billing', 'Keyboard-driven billing (F1 search, F2 pay, F10 print), barcode auto-add, hold cart, Cash / UPI / Card / Udhar'],
       ['Billing', 'GST invoicing', 'GST invoices with HSN and tax slabs; thermal and A4 printing'],
@@ -124,7 +124,7 @@ export const SEED_PRODUCTS = [
     tagline: 'Offline GST billing, POS and B2B invoicing for Indian businesses',
     description:
       'Offline-first billing software for retail and small businesses: a fast POS counter and formal GST invoicing in one app, with B2B documents, customer ledger and GSTR-1 / GSTR-3B reports. Inventory, warehouses, purchases and barcode labels are optional modules.',
-    website_url: 'https://reynrel.in/products/billing-os',
+    website_url: 'https://reynrel.in/products/billing-software',
     default_commission_pct: 20,
     renewal_commission_pct: 10,
     plans: [],
