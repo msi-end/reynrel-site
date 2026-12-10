@@ -53,7 +53,7 @@ const ClientDashboard = () => {
     <div className="min-h-screen bg-[var(--color-background)]">
       <header className="bg-[var(--color-card)] border-b border-[var(--color-border)]">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-          <span className="font-bold text-[var(--color-foreground)]">Reynrel Client Panel</span>
+          <span className="font-bold text-[var(--color-foreground)]">Reyven Client Panel</span>
           <Button size="sm" variant="outline" iconName="LogOut" onClick={handleLogout}>
             Log Out
           </Button>

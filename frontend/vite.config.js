@@ -1,27 +1,13 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import path from "path";
-import fs from "fs";
-
-// Dev-server parity with the backend: serve public/products/<slug>/index.html at /products/<slug>.
-const productPages = () => ({
-  name: "product-pages",
-  configureServer(server) {
-    server.middlewares.use((req, res, next) => {
-      const m = /^\/products\/([a-z0-9-]+)\/?$/.exec((req.url || "").split("?")[0]);
-      if (m && fs.existsSync(path.resolve(__dirname, "public/products", m[1], "index.html"))) {
-        req.url = `/products/${m[1]}/index.html`;
-      }
-      next();
-    });
-  },
-});
 
 export default defineConfig({
   plugins: [
     react(),
-    productPages(),
   ],
+  // The prerenderer (scripts/prerender.mjs) bundles the router so its ESM/CJS mix loads in Node.
+  ssr: { noExternal: ['react-router-dom', 'react-router'] },
   build: {
     rollupOptions: {
       output: {

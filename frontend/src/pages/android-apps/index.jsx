@@ -1,7 +1,5 @@
 import React, { useEffect, useState } from 'react';
 import Seo from '../../components/Seo';
-import Header from '../../components/ui/Header';
-import Footer from '../homepage/components/Footer';
 import AppHero from './components/AppHero';
 import AppCard from './components/AppCard';
 import AppDetailModal from './components/AppDetailModal';
@@ -37,11 +35,10 @@ const AndroidApps = () => {
     <div className="min-h-screen bg-[var(--color-background)]">
       <Seo
         title="Android Apps"
-        description="Companion Android apps from Reynrel Infotech for Clinic Management, CRM, and Billing Software — manage your business on the go."
+        description="Companion Android apps from Reyven Technologies for Clinic Management, CRM, and Billing Software — manage your business on the go."
         path="/android-apps"
       />
-      <Header />
-      <main className="pt-16 lg:pt-20">
+      <div>
         <AppHero />
 
         <section className="py-12 md:py-16 lg:py-20">
@@ -70,8 +67,7 @@ const AndroidApps = () => {
             )}
           </div>
         </section>
-      </main>
-      <Footer />
+      </div>
 
       {selectedApp && (
         <AppDetailModal app={selectedApp} onClose={() => setSelectedApp(null)} />

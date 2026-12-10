@@ -38,7 +38,7 @@ const ClientSignup = () => {
             <Icon name="UserPlus" size={28} color="white" />
           </div>
           <h1 className="text-2xl font-bold text-[var(--color-foreground)]">Create Your Account</h1>
-          <p className="text-sm text-[var(--color-muted-foreground)] mt-1">Track your Reynrel services in one place</p>
+          <p className="text-sm text-[var(--color-muted-foreground)] mt-1">Track your Reyven services in one place</p>
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-4">

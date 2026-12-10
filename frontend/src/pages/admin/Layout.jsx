@@ -27,7 +27,7 @@ const AdminLayout = () => {
     <div className="min-h-screen flex bg-[var(--color-background)]">
       <aside className="w-64 flex-shrink-0 bg-[var(--color-brand-navy)] text-white flex flex-col">
         <div className="px-6 py-6 border-b border-white/10">
-          <span className="text-lg font-bold">Reynrel Admin</span>
+          <span className="text-lg font-bold">Reyven Admin</span>
         </div>
         <nav className="flex-1 px-3 py-4 space-y-1">
           {navItems.map((item) => (
