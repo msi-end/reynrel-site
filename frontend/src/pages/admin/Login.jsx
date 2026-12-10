@@ -38,7 +38,7 @@ const AdminLogin = () => {
             <Icon name="ShieldCheck" size={28} color="white" />
           </div>
           <h1 className="text-2xl font-bold text-[var(--color-foreground)]">Admin Login</h1>
-          <p className="text-sm text-[var(--color-muted-foreground)] mt-1">Reynrel Infotech Admin Panel</p>
+          <p className="text-sm text-[var(--color-muted-foreground)] mt-1">Reyven Technologies Admin Panel</p>
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-4">

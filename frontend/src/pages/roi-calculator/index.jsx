@@ -1,8 +1,6 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import Seo from '../../components/Seo';
-import Header from '../../components/ui/Header';
-import Footer from '../homepage/components/Footer';
 import Icon from '../../components/AppIcon';
 import HeroBackground, { HeroWaveDivider, HERO_GRADIENT_CLASS } from '../../components/ui/HeroBackground';
 import AutomationROICalculator from './components/AutomationROICalculator';
@@ -20,7 +18,7 @@ const METHODS = [
     id: 'product',
     label: 'Product ROI',
     icon: 'Package',
-    description: 'Payback and ROI for a specific Reynrel product'
+    description: 'Payback and ROI for a specific Reyven product'
   },
   {
     id: 'website',
@@ -40,12 +38,11 @@ const RoiCalculatorPage = () => {
     <div className="min-h-screen bg-[var(--color-background)]">
       <Seo
         title="ROI Calculator"
-        description="Estimate the return on investment of automating your business, buying a Reynrel product, or rebuilding your website — with three quick, free calculators."
+        description="Estimate the return on investment of automating your business, buying a Reyven product, or rebuilding your website — with three quick, free calculators."
         path="/roi-calculator"
       />
-      <Header />
 
-      <main className="pt-16 lg:pt-20">
+      <div>
         {/* Hero */}
         <section className={`relative ${HERO_GRADIENT_CLASS} text-white overflow-hidden`}>
           <HeroBackground />
@@ -109,9 +106,7 @@ const RoiCalculatorPage = () => {
             </div>
           </div>
         </section>
-      </main>
-
-      <Footer />
+      </div>
     </div>
   );
 };

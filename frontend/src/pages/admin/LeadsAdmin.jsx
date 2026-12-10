@@ -12,6 +12,9 @@ const statusStyles = {
 const sourceLabels = {
   homepage: 'Homepage',
   'contact-page': 'Contact Page',
+  'demo-modal': 'Book a Demo (popup)',
+  'book-a-demo': 'Book a Demo page',
+  'custom-development': 'Custom Development',
   'product-inventory-management': 'Inventory page',
   'product-inventory-management-popup': 'Inventory page (popup)',
   'product-billing-os': 'Billing OS page',

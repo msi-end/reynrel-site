@@ -5,37 +5,37 @@
 @layer base {
   :root {
     /* Primary Colors - Enterprise Authority */
-    --color-primary: #ff7a3d; /* vibrant orange - brand primary */
+    --color-primary: #2f6bde; /* Reyven blue */
     --color-primary-foreground: #ffffff; /* white - WCAG AA contrast */
 
     /* Secondary Colors - Professional Hierarchy */
-    --color-secondary: #e6a44f; /* dark navy - supporting content */
+    --color-secondary: #4a5274; /* slate */
     --color-secondary-foreground: #ffffff; /* white - WCAG AA contrast */
 
     /* Accent Colors - Strategic Focus */
-    --color-accent: #b85e23; /* indigo purple - action moments */
+    --color-accent: #7b3fe4; /* Reyven violet */
     --color-accent-foreground: #ffffff; /* white - WCAG AA contrast */
 
     /* Background System */
     --color-background: #ffffff; /* white - clean canvas */
-    --color-foreground: #2d3748; /* gray-800 - high contrast text */
-    --color-hero-primary: #5f2104; /* vibrant orange - brand primary */
+    --color-foreground: #121833; /* ink */
+    --color-hero-primary: #0e1530; /* navy */
 
 
     /* Surface & Elevation */
     --color-card: #ffffff; /* white - elevated surfaces */
-    --color-card-foreground: #2d3748; /* gray-800 - card text */
+    --color-card-foreground: #121833;
     --color-popover: #ffffff; /* white - overlay surfaces */
-    --color-popover-foreground: #2d3748; /* gray-800 - overlay text */
+    --color-popover-foreground: #121833;
 
     /* Muted Elements */
-    --color-muted: #f7fafc; /* gray-50 - subtle backgrounds */
-    --color-muted-foreground: #718096; /* gray-500 - secondary text */
+    --color-muted: #f6f7fb;
+    --color-muted-foreground: #6b7391;
 
     /* Interactive Elements */
-    --color-border: #e2e8f0; /* gray-200 - subtle separation */
+    --color-border: #e6e8f0;
     --color-input: #ffffff; /* white - form backgrounds */
-    --color-ring: #dd8500; /* indigo - focus indicators */
+    --color-ring: #2f6bde;
 
     /* Status Colors */
     --color-success: #38a169; /* green-600 - positive actions */
@@ -48,20 +48,20 @@
     --color-destructive-foreground: #ffffff; /* white - WCAG AA contrast */
 
     /* Brand Specific Colors */
-    --color-brand-navy: #2d3748; /* dark navy - brand secondary */
-    --color-brand-slate: #64748b; /* slate grey - brand tertiary */
-    --color-brand-electric: #ee7a37; /* indigo purple - brand accent */
-    --color-brand-orange: #ff7a3d; /* vibrant orange - primary CTA */
+    --color-brand-navy: #0e1530; /* navy */
+    --color-brand-slate: #4a5274;
+    --color-brand-electric: #5b8def; /* light blue accent */
+    --color-brand-orange: #2f6bde; /* primary CTA (Reyven blue) */
     --color-brand-success: #10b981; /* success green - trust builder */
-    --color-brand-charcoal: #1e293b; /* charcoal - text primary */
-    --color-brand-medium-grey: #475569; /* medium grey - text secondary */
-    --color-brand-soft-white: #f8fafc; /* soft white - background canvas */
+    --color-brand-charcoal: #121833;
+    --color-brand-medium-grey: #4a5274;
+    --color-brand-soft-white: #f6f7fb;
 
     /* Typography Scale */
-    --font-headline: "Outfit", sans-serif;
-    --font-body: "Source Sans 3", sans-serif;
-    --font-cta: "Outfit", sans-serif;
-    --font-accent: "JetBrains Mono", monospace;
+    --font-headline: "Inter", system-ui, sans-serif;
+    --font-body: "Inter", system-ui, sans-serif;
+    --font-cta: "Inter", system-ui, sans-serif;
+    --font-accent: ui-monospace, SFMono-Regular, Menlo, monospace;
     --font-brand-headline: "Inter", sans-serif;
     --font-brand-value: "Montserrat", sans-serif;
 

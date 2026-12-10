@@ -5,6 +5,7 @@ module.exports = {
     "./src/pages/**/*.{js,jsx}",
     "./src/components/**/*.{js,jsx}",
     "./src/layouts/**/*.{js,jsx}",
+    "./src/site/**/*.{js,jsx}",
     "./index.html",
   ],
   theme: {
@@ -62,6 +63,23 @@ module.exports = {
           DEFAULT: "var(--color-error)", // red-600
           foreground: "var(--color-error-foreground)", // white
         },
+        // Reyven Technologies brand palette (from the logo)
+        rv: {
+          ink: "#121833",
+          navy: "#0E1530",
+          night: "#0A1024",
+          slate: "#4A5274",
+          muted: "#6B7391",
+          line: "#E6E8F0",
+          soft: "#F6F7FB",
+          blue: "#2F6BDE",
+          "blue-dark": "#2457BD",
+          "blue-soft": "#EEF3FD",
+          cyan: "#29ABE2",
+          violet: "#7B3FE4",
+          "violet-soft": "#F3EEFD",
+          purple: "#6F1DB8",
+        },
         brand: {
           navy: "var(--color-brand-navy)", // deep navy
           slate: "var(--color-brand-slate)", // slate grey
@@ -80,6 +98,8 @@ module.exports = {
         accent: ["var(--font-accent)"],
         "brand-headline": ["var(--font-brand-headline)"],
         "brand-value": ["var(--font-brand-value)"],
+        sans: ["Inter", "system-ui", "-apple-system", "Segoe UI", "Roboto", "sans-serif"],
+        wordmark: ["Montserrat", "Inter", "sans-serif"],
       },
       borderRadius: {
         lg: "var(--radius-lg)", // 12px
