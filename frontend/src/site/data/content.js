@@ -11,6 +11,21 @@ export const PROBLEMS = [
   { icon: 'Eye', title: 'No clear view of the business', text: 'Dashboards that show what is selling, what is owed and where money goes.' }
 ];
 
+// Short, verifiable points under the homepage hero (each is backed by WHY / FAQS below).
+export const HERO_POINTS = [
+  { icon: 'Receipt', text: 'GST-ready invoices' },
+  { icon: 'WifiOff', text: 'Billing that works offline' },
+  { icon: 'Handshake', text: 'Setup and training by our team' }
+];
+
+// How a new customer gets started (homepage, "Why Reyven" section).
+export const STEPS = [
+  { title: 'Tell us how you work', text: 'A short consultation about how you bill, keep stock and report today, so we suggest only what you need.' },
+  { title: 'We set it up', text: 'Installation, your items, rates, taxes and document formats — and your existing data imported where possible.' },
+  { title: 'Your team learns it', text: 'Hands-on training for the people who will use the software every day, including printers and devices.' },
+  { title: 'We stay with you', text: 'Support by phone, WhatsApp and email, and regular updates as the products improve.' }
+];
+
 export const WHY = [
   { icon: 'Briefcase', title: 'Practical business software', text: 'Built around how shops, distributors, salons, restaurants and contractors actually work.' },
   { icon: 'Layers', title: 'Flexible architecture', text: 'Run on one PC, on your shop network or on a server — whatever suits the business.' },
@@ -37,3 +52,6 @@ export const FAQS = [
   ['Where are you based?', 'We are based in Guwahati, Assam, and work with businesses across India.'],
   ['How do I get pricing?', 'Pricing depends on the product, modules, number of users and installation. Book a consultation and we will share a quote for your business.']
 ];
+
+// The questions shown on the homepage (the full list is on /faqs).
+export const HOME_FAQS = [1, 3, 2, 4, 5, 7].map((i) => FAQS[i]);
