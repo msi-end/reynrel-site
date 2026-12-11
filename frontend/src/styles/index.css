@@ -64,3 +64,34 @@ body {
 .rv-prose th { background: #f6f7fb; font-weight: 600; }
 .rv-prose hr { border-color: #e6e8f0; }
 .rv-prose-sm { font-size: 16px; }
+
+/* ---- Homepage atmosphere & motion (all disabled for prefers-reduced-motion) ---- */
+.rv-brand-text { background: linear-gradient(92deg, #29abe2 0%, #2f6bde 38%, #7b3fe4 72%, #6f1db8 100%); background-size: 200% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: rv-pan 9s ease-in-out infinite alternate; }
+.rv-brand-bg { background: linear-gradient(120deg, #29abe2, #2f6bde 45%, #7b3fe4); }
+.rv-glow { position: absolute; border-radius: 9999px; filter: blur(64px); pointer-events: none; will-change: transform; }
+.rv-glow-a { animation: rv-drift-a 18s ease-in-out infinite alternate; }
+.rv-glow-b { animation: rv-drift-b 22s ease-in-out infinite alternate; }
+.rv-float { animation: rv-float 7s ease-in-out infinite; }
+.rv-float-slow { animation: rv-float 9s ease-in-out infinite; animation-delay: -3s; }
+.rv-float-late { animation: rv-float 8s ease-in-out infinite; animation-delay: -5s; }
+.rv-tilt { transform: perspective(1600px) rotateX(calc(var(--rv-tilt, 1) * 9deg)) scale(calc(1 - var(--rv-tilt, 1) * .03)); transform-origin: 50% 0; transition: transform .2s linear; }
+.rv-line-flow { background: linear-gradient(90deg, transparent, rgb(var(--rv-blue)) 40%, rgb(var(--rv-violet)) 60%, transparent); background-size: 200% 100%; animation: rv-flow 3.5s linear infinite; }
+.rv-pulse-dot { animation: rv-pulse 2.4s ease-out infinite; }
+.rv-noise { background-image: radial-gradient(rgba(255,255,255,.06) 1px, transparent 1px); background-size: 22px 22px; }
+.rv-gborder { position: relative; isolation: isolate; }
+.rv-gborder::before { content: ''; position: absolute; inset: 0; padding: 1px; border-radius: inherit; background: linear-gradient(135deg, rgba(41,171,226,.55), rgba(47,107,222,.25) 40%, rgba(123,63,228,.55)); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; pointer-events: none; z-index: -1; }
+.rv-lift { transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease; }
+.rv-lift:hover { transform: translateY(-3px); box-shadow: 0 24px 48px -28px rgba(18,24,51,.35); }
+.rv-fade-panel { animation: rv-fade-up .45s ease both; }
+@keyframes rv-pan { from { background-position: 0% 50%; } to { background-position: 100% 50%; } }
+@keyframes rv-drift-a { from { transform: translate3d(0,0,0) scale(1); } to { transform: translate3d(60px,30px,0) scale(1.12); } }
+@keyframes rv-drift-b { from { transform: translate3d(0,0,0) scale(1.05); } to { transform: translate3d(-50px,40px,0) scale(.95); } }
+@keyframes rv-float { 0%, 100% { transform: translate3d(0,0,0); } 50% { transform: translate3d(0,-10px,0); } }
+@keyframes rv-flow { from { background-position: 100% 0; } to { background-position: -100% 0; } }
+@keyframes rv-pulse { 0% { box-shadow: 0 0 0 0 rgba(47,107,222,.45); } 70%, 100% { box-shadow: 0 0 0 10px rgba(47,107,222,0); } }
+@keyframes rv-fade-up { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .rv-brand-text, .rv-glow-a, .rv-glow-b, .rv-float, .rv-float-slow, .rv-float-late, .rv-line-flow, .rv-pulse-dot, .rv-fade-panel { animation: none; }
+  .rv-tilt { transform: none; transition: none; }
+  .rv-lift, .rv-lift:hover { transform: none; transition: none; }
+}

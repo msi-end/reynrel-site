@@ -7,7 +7,7 @@ import { FAQS, APPROACH } from '../data/content';
 import LeadForm from '../components/LeadForm';
 import { CtaBand, PageHero, ProductMini, ServiceCard } from '../components/blocks';
 import { Breadcrumbs, Button, CheckItem, Container, FAQ, IconBox, Reveal, Section, SectionHeading, breadcrumbLd, faqLd } from '../components/ui';
-import { organizationLd } from './Home';
+import { organizationLd } from '../lib/schema';
 
 const PRINCIPLES = [
   { icon: 'Target', title: 'Practical first', text: 'We build for the counter, the warehouse and the site office — not for slide decks.' },

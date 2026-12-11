@@ -226,7 +226,10 @@ export function can(role, perm) {
 // ---------- Site settings (Admin → Settings pages) ----------
 const link = [t('label', 'Label', { required: true, max: 60 }), url('href', 'Link', { required: true })];
 export const SETTINGS_SCHEMAS = {
-  company: { label: 'Company', fields: [t('name', 'Company name', { required: true }), t('legalName', 'Legal name'), t('tagline', 'Tagline'), ta('description', 'Short description', { max: 400 }), t('foundingYear', 'Founding year', { max: 4 })] },
+  company: { label: 'Company', fields: [t('name', 'Company name', { required: true }), t('legalName', 'Legal name'), t('tagline', 'Tagline'), ta('description', 'Short description', { max: 400 }), t('foundingYear', 'Founding year', { max: 4 }),
+    ta('mission', 'Mission (homepage)', { max: 300 }), ta('vision', 'Vision (homepage)', { max: 300 }),
+    t('founderName', 'Founder name', { max: 80, help: 'Shown on the homepage philosophy section. Leave empty to hide.' }), t('founderRole', 'Founder title', { max: 80 }),
+    img('founderPhoto', 'Founder photo (a real photograph only)'), ta('founderMessage', 'Founder message (homepage)', { max: 600 })] },
   contact: {
     label: 'Contact details',
     fields: [ta('address', 'Address', { max: 300 }), t('city', 'City'), t('region', 'State / region'), t('postalCode', 'PIN code', { max: 12 }), t('country', 'Country code', { max: 2, help: 'e.g. IN' }),

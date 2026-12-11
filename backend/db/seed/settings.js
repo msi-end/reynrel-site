@@ -5,7 +5,10 @@ export const DEFAULT_SETTINGS = {
     legalName: 'Reyven Technologies',
     tagline: 'Smart software for growing businesses',
     description: 'Reyven Technologies builds practical business software — billing, consumption management and document generation — and provides website, application and custom software development.',
-    foundingYear: ''
+    foundingYear: '',
+    mission: 'To make powerful business technology more accessible, practical and useful for growing businesses.',
+    vision: 'To build software products that help businesses operate more efficiently, make informed decisions and grow with confidence.',
+    founderName: '', founderRole: '', founderPhoto: '', founderMessage: ''
   },
   contact: {
     address: 'House No. 46, LKRB Path, Nabin Nagar, Guwahati, Assam 781024, India',
