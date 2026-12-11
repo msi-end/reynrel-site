@@ -1,0 +1,18 @@
+{
+  "name": "reyven-site",
+  "private": true,
+  "description": "Reyven Technologies website, admin panel and API. One command, one port.",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "postinstall": "npm --prefix backend install && npm --prefix frontend install && node scripts/setup.mjs --quiet",
+    "setup": "node scripts/setup.mjs",
+    "dev": "node scripts/setup.mjs --quiet && npm --prefix backend run dev",
+    "build": "npm --prefix frontend run build",
+    "start": "node scripts/setup.mjs --quiet && node scripts/start.mjs",
+    "create:product": "npm --prefix frontend run create:product",
+    "lint": "npm --prefix frontend run lint"
+  }
+}

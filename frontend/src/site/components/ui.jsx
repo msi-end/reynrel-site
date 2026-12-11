@@ -5,7 +5,7 @@ import {
   Scissors, Store, Truck, Users, UtensilsCrossed, Wrench, Layers, Settings2, LifeBuoy, RefreshCw, Workflow, Boxes,
   BarChart3, FolderOpen, ShieldCheck, Code2, Database, LayoutDashboard, ClipboardList, Eye, Target, Handshake, Clock,
   Globe, Smartphone, Lock, Cloud, Zap, Printer, Wallet, Calculator, GraduationCap, Stethoscope, ShoppingCart, Factory,
-  Sparkles, MessageSquare, Bell, CalendarDays, MapPin, Rocket, Lightbulb, Search, Headphones, Plug, BookOpen, Cpu
+  Sparkles, MessageSquare, Bell, CalendarDays, MapPin, Rocket, Lightbulb, Search, Headphones, Plug, BookOpen, Cpu, WifiOff
 } from 'lucide-react';
 
 const ICONS = {
@@ -13,7 +13,7 @@ const ICONS = {
   Scissors, Store, Truck, Users, UtensilsCrossed, Wrench, Layers, Settings2, LifeBuoy, RefreshCw, Workflow, Boxes,
   BarChart3, FolderOpen, ShieldCheck, Code2, Database, LayoutDashboard, ClipboardList, Eye, Target, Handshake, Clock,
   Globe, Smartphone, Lock, Cloud, Zap, Printer, Wallet, Calculator, GraduationCap, Stethoscope, ShoppingCart, Factory,
-  Sparkles, MessageSquare, Bell, CalendarDays, MapPin, Rocket, Lightbulb, Search, Headphones, Plug, BookOpen, Cpu
+  Sparkles, MessageSquare, Bell, CalendarDays, MapPin, Rocket, Lightbulb, Search, Headphones, Plug, BookOpen, Cpu, WifiOff
 };
 export const ICON_NAMES = Object.keys(ICONS).filter((n) => n !== 'ArrowRight' && n !== 'Check').sort();
 

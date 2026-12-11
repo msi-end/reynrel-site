@@ -8,6 +8,7 @@ import { fileURLToPath } from 'url';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 export const PRODUCTS_SRC = path.join(__dirname, '../../frontend/src/products');
 export const PRODUCTS_DIST = path.join(__dirname, '../../frontend/dist/products');
+const DEV = () => process.env.RV_DEV === '1'; // `npm run dev`: pages are read from the source folder
 
 let cache = null;
 let cachedAt = 0;
@@ -22,7 +23,7 @@ export function listCustomPages() {
       try {
         const m = JSON.parse(fs.readFileSync(mf, 'utf8'));
         const type = m.type === 'html' ? 'html' : 'react';
-        const built = type === 'html' ? fs.existsSync(path.join(PRODUCTS_DIST, dir.name, 'index.html')) : true;
+        const built = type === 'html' ? (DEV() || fs.existsSync(path.join(PRODUCTS_DIST, dir.name, 'index.html'))) : true;
         out.push({ page: dir.name, name: m.name || dir.name, type, primaryColor: /^#[0-9a-f]{6}$/i.test(m.primaryColor || '') ? m.primaryColor : '', built });
       } catch { /* ignore malformed manifest */ }
     }
@@ -37,7 +38,7 @@ export const customPage = (page) => listCustomPages().find((p) => p.page === pag
 export function customHtmlFile(page) {
   if (!/^[a-z0-9-]+$/.test(page || '')) return null;
   const built = path.join(PRODUCTS_DIST, page, 'index.html');
-  if (fs.existsSync(built)) return built;
+  if (!DEV() && fs.existsSync(built)) return built;
   const src = path.join(PRODUCTS_SRC, page, 'index.html');
   return fs.existsSync(src) ? src : null;
 }

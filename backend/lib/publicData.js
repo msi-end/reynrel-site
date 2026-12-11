@@ -33,7 +33,8 @@ export function productSummary(p) {
   return {
     id: p.id, name: p.name, slug: p.slug, tagline: p.tagline || '', shortDescription: p.shortDescription || '', category: p.category || '',
     tier: p.tier || 'standard', icon: p.icon || 'Boxes', logo: p.logo || '', thumbnail: p.thumbnail || '', visual: p.visual || '',
-    benefits: (p.benefits || []).slice(0, 4), features: (p.features || []).slice(0, 6), useCases: (p.useCases || []).map((u) => ({ title: u.title })), order: p.order ?? 999,
+    benefits: (p.benefits || []).slice(0, 4), features: (p.features || []).slice(0, 6), useCases: (p.useCases || []).map((u) => ({ title: u.title })),
+    industries: (p.industries || []).slice(0, 6).map((u) => ({ icon: u.icon || '', title: u.title })), order: p.order ?? 999,
     href: productHref(p), external: d.type === 'external' && !!d.url, newTab: !!d.newTab, hard: d.type === 'html',
     cta: p.cta || {}
   };

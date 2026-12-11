@@ -93,9 +93,15 @@ Deleting leads, users, settings, audit log and backups are administrator-only.
 ## Local development
 
 ```bash
-cd backend && npm install && JWT_SECRET=dev-secret-123456 npm start      # API on :4000 (or PORT)
-cd frontend && npm install && npm run dev                                 # Vite on :5173, proxies /api
+npm install     # installs backend + frontend, creates backend/.env
+npm run dev     # everything on http://localhost:4000
 ```
 
-The Vite dev server renders in the browser only. To check server rendering, run `npm run build` and
-open the backend's port.
+`npm run dev` starts the backend with `--dev`: Express runs Vite in middleware mode
+(`backend/lib/devServer.js`), so the API, server-rendered pages, the admin panel and live reload
+(over the same port's websocket) share one port. Pages are server-rendered from the source files on
+every request, exactly as in production. Backend files restart the server automatically
+(`node --watch`).
+
+`npm start` builds when the source is newer than the last build (`scripts/start.mjs`) and runs the
+backend in production mode, serving `frontend/dist` and rendering with `frontend/dist-ssr`.

@@ -2,6 +2,9 @@ import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import path from 'path';
 import fs from 'fs';
+import { fileURLToPath } from 'url';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 const PRODUCTS_DIR = path.resolve(__dirname, 'src/products');
 
@@ -32,8 +35,9 @@ export default defineConfig({
   ssr: { noExternal: ['react-router-dom', 'react-router'] },
   server: {
     fs: { allow: ['..'] },
-    proxy: {
-      // `npm run dev` here + the backend on :4000. Page HTML is rendered by the backend in production.
+    // `npm run dev` in the project root runs Vite inside the backend (one port, no proxy needed).
+    // Running Vite on its own here instead proxies API calls to a backend on :4000.
+    proxy: process.env.RV_SINGLE_PORT ? undefined : {
       '/api': 'http://localhost:4000',
       '/uploads': 'http://localhost:4000',
       '/sitemap.xml': 'http://localhost:4000',

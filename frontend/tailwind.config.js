@@ -1,7 +1,8 @@
 /** @type {import('tailwindcss').Config} */
 module.exports = {
   darkMode: "class",
-  content: [
+  // Paths are relative to this file, so the build works from any folder (the backend runs Vite in dev).
+  content: { relative: true, files: [
     "./src/pages/**/*.{js,jsx}",
     "./src/components/**/*.{js,jsx}",
     "./src/layouts/**/*.{js,jsx}",
@@ -9,7 +10,7 @@ module.exports = {
     "./src/admin/**/*.{js,jsx}",
     "./src/products/**/*.{js,jsx,html}",
     "./index.html",
-  ],
+  ] },
   theme: {
     container: {
       center: true,

@@ -72,7 +72,7 @@ ${list}
 
 Next steps
   1. Build the page:      edit src/products/${folder}/${type === 'react' ? 'index.jsx' : 'index.html'}
-  2. Preview locally:     npm run build, start the backend, then open the product URL
+  2. Preview locally:     npm run dev (project root), then open the product URL
   3. Deploy:              commit, push and deploy as usual (npm run build on the server)
   4. Connect it:          Admin → Products → (choose or create the product) → Destination
                           → Page type "${type === 'react' ? 'Custom React page' : 'Custom HTML page'}" → Custom page "${folder}" → Save
