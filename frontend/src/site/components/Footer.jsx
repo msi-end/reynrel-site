@@ -1,5 +1,5 @@
 import React from 'react';
-import { Mail, MapPin, Phone } from 'lucide-react';
+import { ArrowRight, Mail, MapPin, Phone } from 'lucide-react';
 import { useSite, whatsappLink } from '../lib/data';
 import Logo from './Logo';
 import { Container, SmartLink, cx } from './ui';
@@ -47,51 +47,74 @@ export default function Footer({ theme: themeOverride }) {
   }
   const socials = Object.entries(SOCIAL).filter(([k]) => s.social?.[k]);
 
+  const iconLinks = (
+    <>
+      {socials.map(([k, [label, path]]) => (
+        <a key={k} href={s.social[k]} target="_blank" rel="noopener noreferrer" aria-label={label} className={cx('flex h-11 w-11 items-center justify-center rounded-xl border transition-colors', t.icon)}>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">{path}</svg>
+        </a>
+      ))}
+      {wa && (
+        <a href={wa} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" className={cx('flex h-11 w-11 items-center justify-center rounded-xl border transition-colors', t.icon)}>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">{WA_PATH}</svg>
+        </a>
+      )}
+    </>
+  );
+  const colWidths = { 1: 'lg:grid-cols-1', 2: 'lg:grid-cols-2', 3: 'lg:grid-cols-[1.2fr_1.3fr_1fr]', 4: 'lg:grid-cols-[1.2fr_1.35fr_1fr_0.8fr]' }[Math.min(cols.length, 4)];
+
   return (
-    <footer className={t.bg}>
-      <Container className="py-16 md:py-20">
-        <div className="grid gap-12 lg:grid-cols-[1.3fr_2.7fr]">
-          <div className="max-w-sm">
-            <Logo dark={dark} />
-            {f.about && <p className={cx('mt-5 text-[14.5px] leading-relaxed', t.muted)}>{f.about}</p>}
-            {(socials.length > 0 || wa) && (
-              <div className="mt-6 flex gap-2">
-                {socials.map(([k, [label, path]]) => (
-                  <a key={k} href={s.social[k]} target="_blank" rel="noopener noreferrer" aria-label={label} className={cx('flex h-9 w-9 items-center justify-center rounded-lg border', t.icon)}>
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">{path}</svg>
-                  </a>
-                ))}
-                {wa && (
-                  <a href={wa} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" className={cx('flex h-9 w-9 items-center justify-center rounded-lg border', t.icon)}>
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.18-1.41-.08-.13-.27-.2-.57-.35M12.05 21.79a9.9 9.9 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.9 9.9 0 1 1 8.37 4.63m8.42-18.3A11.8 11.8 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.9 11.9 0 0 0 5.69 1.45c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.16-3.48-8.41" /></svg>
-                  </a>
-                )}
-              </div>
-            )}
+    <footer className={cx('relative overflow-hidden', t.bg)}>
+      {dark && (
+        <>
+          <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#2F6BDE]/60 to-transparent" aria-hidden="true" />
+          <div className="pointer-events-none absolute -top-40 left-1/2 h-[320px] w-[900px] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(47,107,222,.16),transparent)]" aria-hidden="true" />
+        </>
+      )}
+      <Container className="relative pb-28 pt-16 md:pt-20 xl:pb-10">
+        {/* Brand and contact call to action */}
+        <div className={cx('flex flex-col gap-8 border-b pb-12 lg:flex-row lg:items-end lg:justify-between', t.line)}>
+          <div className="max-w-[460px]">
+            <Logo dark={dark} size="lg" />
+            {f.about && <p className={cx('mt-6 text-[15px] leading-relaxed', t.muted)}>{f.about}</p>}
           </div>
-          <div className={cx('grid gap-10 sm:grid-cols-2', cols.length >= 4 ? 'lg:grid-cols-4' : cols.length === 3 ? 'lg:grid-cols-3' : 'lg:grid-cols-2')}>
-            {cols.map((col) => (
-              <div key={col.key}>
-                <h2 className={cx('text-sm font-semibold', t.h)}>{col.title}</h2>
-                <ul className="mt-4 space-y-3 text-[14.5px]">{col.body}</ul>
-              </div>
-            ))}
+          <div className="flex flex-wrap items-center gap-3">
+            <a href="/book-a-consultation" className={cx('inline-flex h-11 items-center gap-2 rounded-xl px-5 text-[15px] font-medium transition-colors', dark ? 'bg-white text-rv-ink hover:bg-white/90' : 'bg-rv-blue text-white hover:bg-rv-blue-dark')}>
+              Book a Consultation <ArrowRight size={16} aria-hidden="true" />
+            </a>
+            {iconLinks}
           </div>
         </div>
 
-        {(contact.address || contact.email || contact.phone) && (
-          <div className={cx('mt-14 grid gap-6 border-t pt-10 text-[14.5px] md:grid-cols-3', t.line, t.muted)}>
-            {contact.address && <p className="flex gap-3"><MapPin size={18} className="mt-0.5 flex-none opacity-60" /><span>{contact.address}</span></p>}
-            {contact.email && <p className="flex gap-3"><Mail size={18} className="mt-0.5 flex-none opacity-60" /><a href={`mailto:${contact.email}`} className="break-all hover:underline">{contact.email}</a></p>}
-            {contact.phone && <p className="flex gap-3"><Phone size={18} className="mt-0.5 flex-none opacity-60" /><a href={`tel:${String(contact.phone).replace(/\s+/g, '')}`} className="hover:underline">{contact.phone}</a>{contact.businessHours && <span className="hidden opacity-70 xl:inline"> · {contact.businessHours}</span>}</p>}
+        {/* Link columns */}
+        {cols.length > 0 && (
+          <div className={cx('mt-12 grid gap-x-8 gap-y-10 sm:grid-cols-2', colWidths)}>
+            {cols.map((col) => (
+              <div key={col.key}>
+                <h2 className={cx('text-[13px] font-semibold uppercase tracking-[0.1em]', t.h)}>{col.title}</h2>
+                <ul className="mt-5 space-y-3 text-[14.5px] leading-snug">{col.body}</ul>
+              </div>
+            ))}
           </div>
         )}
 
-        <div className={cx('mt-10 flex flex-col gap-4 border-t pt-8 text-[13px] md:flex-row md:items-center md:justify-between', t.line, t.faint)}>
+        {(contact.address || contact.email || contact.phone) && (
+          <div className={cx('mt-14 grid gap-6 border-t pt-10 text-[14.5px] leading-relaxed sm:grid-cols-2 lg:grid-cols-3', t.line, t.muted)}>
+            {contact.address && <p className="flex gap-3 sm:col-span-2 lg:col-span-1"><MapPin size={18} className="mt-0.5 flex-none opacity-60" aria-hidden="true" /><span>{contact.address}</span></p>}
+            {contact.email && <p className="flex gap-3"><Mail size={18} className="mt-0.5 flex-none opacity-60" aria-hidden="true" /><a href={`mailto:${contact.email}`} className="break-all hover:underline">{contact.email}</a></p>}
+            {contact.phone && (
+              <p className="flex gap-3"><Phone size={18} className="mt-0.5 flex-none opacity-60" aria-hidden="true" />
+                <span><a href={`tel:${String(contact.phone).replace(/\s+/g, '')}`} className="hover:underline">{contact.phone}</a>{contact.businessHours && <span className={cx('block text-[13.5px]', t.faint)}>{contact.businessHours}</span>}</span>
+              </p>
+            )}
+          </div>
+        )}
+
+        <div className={cx('mt-10 flex flex-col gap-4 border-t pt-8 text-[13px] lg:flex-row lg:items-center lg:justify-between', t.line, t.faint)}>
           <p>© {year} {name}. All rights reserved.</p>
           {f.legalLinks?.length > 0 && (
             <nav className="flex flex-wrap gap-x-6 gap-y-2" aria-label="Legal">
-              {f.legalLinks.map((l) => <SmartLink key={l.href} href={l.href} className="hover:underline">{l.label}</SmartLink>)}
+              {f.legalLinks.map((l) => <SmartLink key={l.href} href={l.href} className="transition-colors hover:text-current hover:underline">{l.label}</SmartLink>)}
             </nav>
           )}
         </div>
@@ -99,5 +122,7 @@ export default function Footer({ theme: themeOverride }) {
     </footer>
   );
 }
+
+const WA_PATH = <path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.18-1.41-.08-.13-.27-.2-.57-.35M12.05 21.79a9.9 9.9 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.9 9.9 0 1 1 8.37 4.63m8.42-18.3A11.8 11.8 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.9 11.9 0 0 0 5.69 1.45c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.16-3.48-8.41" />;
 
 const FLink = ({ href, hard, cls, children }) => <li><SmartLink href={href} hard={hard} className={cx('transition-colors', cls)}>{children}</SmartLink></li>;
