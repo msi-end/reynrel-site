@@ -1,268 +1,488 @@
-import React from 'react';
-import { ArrowRight, Quote } from 'lucide-react';
+import React, { useState } from 'react';
+import { ArrowRight, Quote, X } from 'lucide-react';
 import Seo from '../../components/Seo';
 import { useSite } from '../lib/data';
-import { PROBLEMS, WHY, APPROACH, HERO_POINTS, STEPS, HOME_FAQS } from '../data/content';
-import { HeroComposition, Mockup } from '../components/Mockups';
+import { organizationLd } from '../lib/schema';
+import {
+  HERO_POINTS, HOME_FAQS, HOME_FOCUS, DEFAULT_MISSION, DEFAULT_VISION, PRINCIPLES, PRIMARY_COPY, BILLING_TABS,
+  CONSUMPTION_EXAMPLES, PROBLEM_SOLUTIONS, STAGES, AI_AREAS, WHY
+} from '../data/content';
+import { Mockup } from '../components/Mockups';
+import { HeroStage, ConsumptionFlow, IntelligenceOrb } from '../components/HomeVisuals';
 import { useConsult } from '../components/ConsultModal';
-import { CtaBand, PostCard, ServiceCard } from '../components/blocks';
-import { Badge, Button, CheckItem, Container, FAQ, Icon, IconBox, Img, Reveal, Section, SectionHeading, SmartLink, cx } from '../components/ui';
+import { PostCard, ServiceCard } from '../components/blocks';
+import { Badge, Button, CheckItem, Container, Eyebrow, FAQ, Icon, Img, Reveal, Section, SectionHeading, SmartLink, cx } from '../components/ui';
 
-export function organizationLd(settings) {
-  const base = settings.seo?.siteUrl || '';
-  const c = settings.contact || {};
-  return {
-    '@context': 'https://schema.org', '@type': 'Organization', '@id': `${base}/#organization`,
-    name: settings.company?.name, legalName: settings.company?.legalName || undefined, url: `${base}/`, logo: `${base}/assets/brand/reyven-logo.png`,
-    description: settings.company?.description || undefined, email: c.email || undefined, telephone: c.phone || undefined,
-    address: c.address ? { '@type': 'PostalAddress', streetAddress: c.address, addressLocality: c.city || undefined, addressRegion: c.region || undefined, postalCode: c.postalCode || undefined, addressCountry: c.country || 'IN' } : undefined,
-    areaServed: (settings.seo?.serviceAreas || []).length ? settings.seo.serviceAreas : undefined,
-    sameAs: [...Object.values(settings.social || {}).filter(Boolean), ...(settings.seo?.sameAs || [])]
-  };
+const shortName = (p) => p.name.replace(/ Software$/, '');
+const productLabel = (p, label) => (p.external ? `Visit ${p.name}` : label || `Explore ${shortName(p)}`);
+
+/** Soft coloured light behind a section. */
+const Glow = ({ className }) => <span aria-hidden="true" className={cx('rv-glow', className)} />;
+
+function Chips({ items, dark }) {
+  if (!items?.length) return null;
+  return (
+    <ul className="mt-3 flex flex-wrap gap-2">
+      {items.map((u) => (
+        <li key={u.title} className={cx('inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[13px]', dark ? 'bg-white/[0.06] text-white/80 ring-1 ring-white/10' : 'border border-rv-line bg-white text-rv-slate')}>
+          {u.icon && <Icon name={u.icon} size={14} className={dark ? 'text-[#B79CF5]' : 'text-rv-blue'} />}{u.title}
+        </li>
+      ))}
+    </ul>
+  );
 }
 
-// Built-in illustrations for the homepage showcase: a main screen and a smaller one layered on
-// top, chosen so the hero's billing dashboard is not repeated. Uploaded screenshots replace them.
-const SHOWCASE = { billing: ['stock', 'gst'], consumption: ['consumption', 'customer'], docgen: ['docgen', 'documents'], construction: ['construction', 'project-expenses'] };
+const Label = ({ children, dark }) => <p className={cx('text-[12.5px] font-semibold uppercase tracking-[0.1em]', dark ? 'text-white/50' : 'text-rv-muted')}>{children}</p>;
 
-function ShowcaseVisual({ p }) {
-  if (p.thumbnail) {
-    return <Img src={p.thumbnail} alt={`${p.name} screenshot`} className="h-full w-full rounded-xl border border-rv-line object-cover object-top shadow-[0_24px_48px_-24px_rgba(18,24,51,.3)]" />;
-  }
-  if (!p.visual) return <div className="flex h-full items-center justify-center text-rv-blue/60"><Icon name={p.icon} size={72} strokeWidth={1.1} /></div>;
-  const [main, extra] = SHOWCASE[p.visual] || [p.visual];
+/** Feature list straight from the product record: available features first, then those in development. */
+function FeatureList({ features, dark }) {
+  const live = features.filter((f) => f.status !== 'planned');
+  const planned = features.filter((f) => f.status === 'planned');
   return (
-    <div className="absolute inset-0" aria-hidden="true">
-      <div className="absolute left-5 top-6 w-[640px] origin-top-left scale-[0.5] sm:left-8 sm:top-8 sm:scale-[0.72] lg:scale-[0.78]"><Mockup name={main} /></div>
-      {extra && <div className="absolute bottom-6 right-6 hidden w-[520px] origin-bottom-right scale-[0.56] sm:block lg:scale-[0.6]"><Mockup name={extra} className="shadow-[0_32px_64px_-24px_rgba(18,24,51,.35)]" /></div>}
+    <div className="grid gap-6 sm:grid-cols-2">
+      {live.length > 0 && (
+        <div>
+          <Label dark={dark}>Available today</Label>
+          <ul className={cx('mt-3 space-y-2.5 text-[15px]', dark ? 'text-white/90' : 'text-rv-ink')}>{live.map((f) => <CheckItem key={f.title} dark={dark}>{f.title}</CheckItem>)}</ul>
+        </div>
+      )}
+      {planned.length > 0 && (
+        <div>
+          <Label dark={dark}>In development</Label>
+          <ul className={cx('mt-3 space-y-2.5 text-[15px]', dark ? 'text-white/60' : 'text-rv-muted')}>
+            {planned.map((f) => <li key={f.title} className="flex gap-3"><span className="mt-[7px] h-[7px] w-[7px] flex-none rounded-full border border-amber-400" aria-hidden="true" />{f.title}</li>)}
+          </ul>
+        </div>
+      )}
     </div>
   );
 }
 
-function ProductShowcase({ p, i }) {
+/* ---------- Primary product 1: General billing ---------- */
+function BillingFeature({ p }) {
   const consult = useConsult();
-  const planned = (p.features || []).filter((f) => f.status === 'planned');
-  const industries = p.industries?.length ? p.industries : (p.useCases || []).map((u) => ({ title: u.title }));
+  const copy = PRIMARY_COPY.billing;
+  const tabs = [...(p.thumbnail ? [{ key: 'shot', label: 'Screenshot' }] : []), ...BILLING_TABS];
+  const [tab, setTab] = useState(tabs[0].key);
   return (
-    <Reveal className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
-      <div className={cx('relative h-[230px] overflow-hidden rounded-3xl border border-rv-line bg-gradient-to-br sm:h-[420px] lg:h-[460px]', i % 2 ? 'from-rv-violet-soft to-white lg:order-2' : 'from-rv-blue-soft to-white')}>
-        <div className="rv-grid-bg pointer-events-none absolute inset-0 opacity-60 [mask-image:linear-gradient(to_bottom,black,transparent)]" />
-        <ShowcaseVisual p={p} />
-      </div>
-      <div>
-        <Badge tone={i % 2 ? 'violet' : 'blue'}>{p.category}</Badge>
-        <h3 className="mt-4 text-[28px] font-semibold leading-[1.15] tracking-[-0.025em] text-rv-ink md:text-[34px]">{p.name}</h3>
-        {p.tagline && <p className="mt-2 text-[17px] font-medium text-rv-slate">{p.tagline}</p>}
-        <p className="mt-4 text-[16px] leading-relaxed text-rv-slate">{p.shortDescription}</p>
-        {p.benefits?.length > 0 && (
-          <ul className="mt-7 grid gap-x-6 gap-y-4 sm:grid-cols-2">
-            {p.benefits.slice(0, 4).map((b) => (
-              <CheckItem key={b.title}>
-                <span className="block text-[15px] font-semibold text-rv-ink">{b.title}</span>
-                {b.description && <span className="mt-0.5 block text-[14px] leading-relaxed text-rv-slate">{b.description}</span>}
-              </CheckItem>
-            ))}
-          </ul>
-        )}
-        {planned.length > 0 && (
-          <p className="mt-5 text-[13.5px] text-rv-muted"><Badge tone="amber" className="mr-1.5">In development</Badge>{planned.map((f) => f.title).join(' · ')}</p>
-        )}
-        {industries.length > 0 && (
-          <div className="mt-6">
-            <p className="text-[12.5px] font-semibold uppercase tracking-[0.1em] text-rv-muted">Built for</p>
-            <ul className="mt-2.5 flex flex-wrap gap-2">
-              {industries.slice(0, 4).map((u) => (
-                <li key={u.title} className="inline-flex items-center gap-1.5 rounded-full border border-rv-line bg-white px-3 py-1 text-[13px] text-rv-slate">
-                  {u.icon && <Icon name={u.icon} size={14} className="text-rv-blue" />}{u.title}
-                </li>
+    <section id="billing" className="relative scroll-mt-20 overflow-hidden bg-gradient-to-b from-white via-rv-blue-soft/60 to-white py-20 md:py-28">
+      <Glow className="-left-40 top-40 h-[420px] w-[420px] bg-[#29ABE2]/15" />
+      <Container className="relative">
+        <div className="grid items-start gap-12 lg:grid-cols-[1fr_1.2fr] lg:gap-14">
+          <Reveal className="min-w-0">
+            <Eyebrow>{copy.eyebrow}</Eyebrow>
+            <h2 className="mt-3 text-[30px] font-semibold leading-[1.1] tracking-[-0.03em] text-rv-ink md:text-[42px]">{copy.title}</h2>
+            <p className="mt-5 text-[17px] leading-relaxed text-rv-slate">{copy.text}</p>
+            <div className="mt-8 rounded-2xl border border-rv-line bg-white/80 p-5 backdrop-blur">
+              <Label>Problems it addresses</Label>
+              <ul className="mt-3 space-y-2 text-[15px] text-rv-slate">
+                {copy.problems.map((t) => <li key={t} className="flex gap-3"><X size={16} className="mt-[3px] flex-none text-rose-400" aria-hidden="true" />{t}</li>)}
+              </ul>
+            </div>
+            <div className="mt-8"><FeatureList features={p.features || []} /></div>
+            {p.industries?.length > 0 && <div className="mt-8"><Label>Built for</Label><Chips items={p.industries} /></div>}
+            <div className="mt-9 flex flex-wrap gap-3">
+              <Button to={p.href} hard={p.hard} size="lg" arrow>{productLabel(p, copy.cta)}</Button>
+              <Button size="lg" variant="outline" onClick={() => consult.open({ productId: p.id, productName: p.name, source: 'home-billing' })}>Book a demo</Button>
+            </div>
+          </Reveal>
+
+          <Reveal delay={120} className="min-w-0 lg:sticky lg:top-24">
+            <div role="tablist" aria-label={`${p.name} screens`} className="rv-scroll-x -mx-1 flex gap-1 overflow-x-auto px-1 pb-1">
+              {tabs.map((t) => (
+                <button key={t.key} type="button" role="tab" aria-selected={tab === t.key} aria-controls="rv-billing-panel" onClick={() => setTab(t.key)}
+                  className={cx('whitespace-nowrap rounded-full px-4 py-2 text-[14px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rv-blue/40', tab === t.key ? 'bg-rv-ink text-white' : 'text-rv-slate hover:bg-white hover:text-rv-ink')}>
+                  {t.label}
+                </button>
               ))}
-            </ul>
-          </div>
-        )}
-        <div className="mt-8 flex flex-wrap gap-3">
-          <Button to={p.href} hard={p.hard} arrow>{p.external ? `Visit ${p.name}` : `Explore ${p.name.replace(/ Software$/, '')}`}</Button>
-          <Button variant="outline" onClick={() => consult.open({ productId: p.id, productName: p.name, source: 'home-showcase' })}>Book a demo</Button>
+            </div>
+            <div id="rv-billing-panel" role="tabpanel" className="rv-gborder mt-4 rounded-[22px] bg-white/60 p-2 shadow-[0_40px_80px_-40px_rgba(18,24,51,.4)] backdrop-blur">
+              <div key={tab} className="rv-fade-panel min-h-[280px] sm:min-h-[400px]">
+                {tab === 'shot' ? <Img src={p.thumbnail} alt={`${p.name} screenshot`} className="w-full rounded-xl border border-rv-line" /> : <Mockup name={tab} />}
+              </div>
+            </div>
+            {tab !== 'shot' && <p className="mt-3 text-center text-[12.5px] text-rv-muted">Interface illustration with sample data.</p>}
+          </Reveal>
         </div>
+      </Container>
+    </section>
+  );
+}
+
+/* ---------- Primary product 2: Consumption-based billing ---------- */
+function ConsumptionFeature({ p }) {
+  const consult = useConsult();
+  const copy = PRIMARY_COPY.consumption;
+  return (
+    <section id="consumption" className="relative scroll-mt-20 overflow-hidden bg-[#0E0B24] py-20 text-white md:py-28">
+      <Glow className="rv-glow-a -right-32 -top-24 h-[520px] w-[520px] bg-[#7B3FE4]/35" />
+      <Glow className="rv-glow-b -left-40 bottom-0 h-[420px] w-[420px] bg-[#2F6BDE]/25" />
+      <div className="rv-noise pointer-events-none absolute inset-0 [mask-image:radial-gradient(ellipse_at_center,black,transparent_75%)]" aria-hidden="true" />
+      <Container className="relative">
+        <div className="grid items-center gap-12 lg:grid-cols-[1fr_1fr] lg:gap-16">
+          <Reveal className="min-w-0">
+            <p className="text-[13px] font-semibold uppercase tracking-[0.12em] text-[#B79CF5]">{copy.eyebrow}</p>
+            <h2 className="mt-3 text-[30px] font-semibold leading-[1.1] tracking-[-0.03em] md:text-[42px]">{copy.title}</h2>
+            <p className="mt-5 text-[17px] leading-relaxed text-white/70">{copy.text}</p>
+            <p className="mt-4 text-[15.5px] leading-relaxed text-white/60">This is not another general billing product. It is built for restaurants, cafés, food outlets, salons and other businesses where what you sell is connected to what you use up — so billing, materials and costs can be seen together.</p>
+            <div className="mt-8"><FeatureList features={p.features || []} dark /></div>
+            {p.industries?.length > 0 && <div className="mt-8"><Label dark>Built for</Label><Chips items={p.industries} dark /></div>}
+            <div className="mt-9 flex flex-wrap gap-3">
+              <Button to={p.href} hard={p.hard} size="lg" variant="light" arrow>{productLabel(p, copy.cta)}</Button>
+              <Button size="lg" variant="outline-dark" onClick={() => consult.open({ productId: p.id, productName: p.name, source: 'home-consumption' })}>Book a demo</Button>
+            </div>
+          </Reveal>
+          <Reveal delay={120} className="min-w-0"><ConsumptionFlow examples={CONSUMPTION_EXAMPLES} /></Reveal>
+        </div>
+      </Container>
+    </section>
+  );
+}
+
+/* ---------- Any other primary product added in the admin ---------- */
+function GenericShowcase({ p, i }) {
+  const consult = useConsult();
+  return (
+    <Section tone={i % 2 ? 'soft' : 'white'}>
+      <Reveal className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
+        <div className="rv-gborder overflow-hidden rounded-3xl bg-gradient-to-br from-rv-blue-soft to-white p-3">
+          {p.thumbnail ? <Img src={p.thumbnail} alt={`${p.name} screenshot`} className="w-full rounded-xl" /> : p.visual ? <Mockup name={p.visual} /> : <div className="flex h-[280px] items-center justify-center text-rv-blue/60"><Icon name={p.icon} size={72} strokeWidth={1.1} /></div>}
+        </div>
+        <div>
+          <Badge>{p.category}</Badge>
+          <h2 className="mt-4 text-[28px] font-semibold tracking-[-0.025em] text-rv-ink md:text-[36px]">{p.name}</h2>
+          <p className="mt-4 text-[16px] leading-relaxed text-rv-slate">{p.shortDescription}</p>
+          <div className="mt-7"><FeatureList features={p.features || []} /></div>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <Button to={p.href} hard={p.hard} arrow>{productLabel(p)}</Button>
+            <Button variant="outline" onClick={() => consult.open({ productId: p.id, productName: p.name, source: 'home-showcase' })}>Book a demo</Button>
+          </div>
+        </div>
+      </Reveal>
+    </Section>
+  );
+}
+
+function SolutionTile({ p, wide }) {
+  return (
+    <SmartLink href={p.href} hard={p.hard} newTab={p.newTab} className={cx('rv-lift group flex h-full rounded-2xl border border-rv-line bg-white p-6', wide ? 'flex-col gap-5 sm:flex-row sm:items-center' : 'flex-col')}>
+      <span className="flex h-11 w-11 flex-none items-center justify-center rounded-xl border border-rv-line bg-rv-soft text-rv-blue">
+        {p.logo ? <img src={p.logo} alt="" className="h-6 w-6 object-contain" /> : <Icon name={p.icon} size={21} />}
+      </span>
+      <span className={cx('block flex-1', !wide && 'mt-5')}>
+        <span className="block text-[12.5px] font-medium text-rv-muted">{p.category}</span>
+        <span className="mt-1 block text-[18px] font-semibold leading-snug text-rv-ink">{p.name}</span>
+        <span className="mt-2 block text-[14.5px] leading-relaxed text-rv-slate">{p.shortDescription}</span>
+      </span>
+      <span className={cx('mt-5 inline-flex items-center gap-1 text-sm font-medium text-rv-blue', wide && 'flex-none sm:mt-0')}>{p.external ? 'Visit' : 'Explore'} <ArrowRight size={14} className="transition-transform group-hover:translate-x-0.5" /></span>
+    </SmartLink>
+  );
+}
+
+function FeaturedSolution({ p }) {
+  const live = (p.features || []).filter((f) => f.status !== 'planned');
+  return (
+    <Reveal className="rv-gborder group grid overflow-hidden rounded-3xl bg-white lg:grid-cols-[1fr_1.15fr]">
+      <div className="p-7 md:p-10">
+        <Badge tone="gray">{p.category}</Badge>
+        <h3 className="mt-4 text-[24px] font-semibold tracking-[-0.02em] text-rv-ink md:text-[28px]">{p.name}</h3>
+        <p className="mt-3 text-[16px] leading-relaxed text-rv-slate">{p.shortDescription}</p>
+        {live.length > 0 && <ul className="mt-6 grid gap-2.5 text-[15px] text-rv-ink sm:grid-cols-2">{live.map((f) => <CheckItem key={f.title}>{f.title}</CheckItem>)}</ul>}
+        <div className="mt-8"><Button to={p.href} hard={p.hard} variant="dark" arrow>{productLabel(p)}</Button></div>
+      </div>
+      <div className="relative min-h-[260px] overflow-hidden bg-gradient-to-br from-rv-soft via-rv-blue-soft to-rv-violet-soft sm:min-h-[340px]">
+        <div className="rv-grid-bg absolute inset-0 opacity-70 [mask-image:linear-gradient(to_bottom,black,transparent)]" aria-hidden="true" />
+        {p.thumbnail ? <Img src={p.thumbnail} alt={`${p.name} screenshot`} className="absolute inset-6 h-[calc(100%-3rem)] w-[calc(100%-3rem)] rounded-xl border border-rv-line object-cover object-top" />
+          : p.visual ? <div className="absolute left-6 top-8 w-[640px] origin-top-left scale-[0.5] transition-transform duration-500 group-hover:-translate-y-1 sm:left-10 sm:top-10 sm:scale-[0.86]" aria-hidden="true"><Mockup name={p.visual} /></div>
+            : <div className="flex h-full items-center justify-center text-rv-blue/60"><Icon name={p.icon} size={72} strokeWidth={1.1} /></div>}
       </div>
     </Reveal>
   );
 }
 
-const COLS = { 1: 'lg:grid-cols-1', 2: 'lg:grid-cols-2', 3: 'lg:grid-cols-3', 4: 'lg:grid-cols-4' };
-
-function SuiteTile({ p }) {
+function HomeCta() {
   return (
-    <SmartLink href={p.href} hard={p.hard} newTab={p.newTab} className="group flex h-full flex-col rounded-2xl border border-rv-line bg-white p-6 transition-shadow hover:shadow-[0_20px_40px_-24px_rgba(18,24,51,.3)]">
-      <div className="flex items-center justify-between gap-3">
-        <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-rv-line bg-rv-soft text-rv-blue">
-          {p.logo ? <img src={p.logo} alt="" className="h-6 w-6 object-contain" /> : <Icon name={p.icon} size={21} />}
-        </span>
-        {p.tier === 'other' && <Badge tone="gray">Other product</Badge>}
-      </div>
-      <p className="mt-5 text-[12.5px] font-medium text-rv-muted">{p.category}</p>
-      <h3 className="mt-1 text-[18px] font-semibold leading-snug text-rv-ink">{p.name}</h3>
-      <p className="mt-2 flex-1 text-[14.5px] leading-relaxed text-rv-slate">{p.shortDescription}</p>
-      <span className="mt-5 inline-flex items-center gap-1 text-sm font-medium text-rv-blue">{p.external ? 'Visit' : 'Explore'} <ArrowRight size={14} className="transition-transform group-hover:translate-x-0.5" /></span>
-    </SmartLink>
+    <section className="bg-white px-0 py-20 md:py-24">
+      <Container>
+        <div className="relative overflow-hidden rounded-[32px] bg-[#0B1030] px-6 py-16 text-center md:px-16 md:py-24">
+          <Glow className="rv-glow-a -left-24 -top-24 h-[380px] w-[380px] bg-[#29ABE2]/35" />
+          <Glow className="rv-glow-b -bottom-32 -right-20 h-[420px] w-[420px] bg-[#7B3FE4]/45" />
+          <div className="rv-noise pointer-events-none absolute inset-0 [mask-image:radial-gradient(ellipse_at_center,black,transparent_70%)]" aria-hidden="true" />
+          <div className="relative mx-auto max-w-[680px]">
+            <img src="/assets/brand/reyven-mark-256.webp" alt="" width="72" height="40" loading="lazy" className="mx-auto w-[72px] drop-shadow-[0_8px_24px_rgba(123,63,228,.5)]" />
+            <h2 className="mt-7 text-[32px] font-semibold leading-[1.1] tracking-[-0.03em] text-white md:text-[48px]">Let’s build better business operations together.</h2>
+            <p className="mx-auto mt-5 max-w-[560px] text-[17px] leading-relaxed text-white/70 md:text-lg">Discover how Reyven Technologies can help your business work smarter through practical software solutions.</p>
+            <div className="mt-9 flex flex-col justify-center gap-3 sm:flex-row">
+              <Button to="/products" size="lg" variant="light" arrow>Explore Products</Button>
+              <Button to="/contact" size="lg" variant="outline-dark">Contact Our Team</Button>
+            </div>
+          </div>
+        </div>
+      </Container>
+    </section>
   );
-}
-
-/** "Which software fits my business?" — every target industry from the published products. */
-function industryLinks(products) {
-  const seen = new Set();
-  const out = [];
-  for (const p of products) {
-    for (const u of p.industries || []) {
-      const k = u.title.toLowerCase();
-      if (seen.has(k)) continue;
-      seen.add(k);
-      out.push({ ...u, product: p });
-    }
-  }
-  return out.slice(0, 15);
 }
 
 export default function Home() {
   const site = useSite();
   const { settings, products, services, latestPosts } = site;
-  const primary = products.filter((p) => p.tier === 'primary');
-  const suite = [...products.filter((p) => p.tier !== 'other'), ...products.filter((p) => p.tier === 'other')];
-  const industries = industryLinks(products);
-  const trust = settings.trust || {};
-  const screens = products.filter((p) => p.thumbnail).slice(0, 3); // genuine screenshots only
+  const company = settings.company || {};
+  const name = company.name || 'Reyven Technologies';
   const base = settings.seo?.siteUrl || '';
+  const trust = settings.trust || {};
+
+  // Product hierarchy: General Billing, then Consumption-Based Billing, then everything else.
+  const primary = products.filter((p) => p.tier === 'primary');
+  const billing = primary.find((p) => p.visual === 'billing');
+  const consumption = primary.find((p) => p.visual === 'consumption');
+  const otherPrimary = primary.filter((p) => p !== billing && p !== consumption);
+  const secondary = products.filter((p) => p.tier !== 'primary');
+  const featured = secondary.find((p) => p.visual === 'construction' || /construction/i.test(p.slug)) || secondary[0];
+  const rest = secondary.filter((p) => p !== featured);
+  const screens = products.filter((p) => p.thumbnail).slice(0, 3); // genuine screenshots only
+  const hasProof = screens.length || trust.testimonials?.length || trust.caseStudies?.length || trust.clientNames?.length;
 
   return (
     <>
       <Seo page="home" path="/" fullTitle={settings.seo?.defaultTitle}
         jsonLd={[
           organizationLd(settings),
-          { '@context': 'https://schema.org', '@type': 'WebSite', '@id': `${base}/#website`, url: `${base}/`, name: settings.company?.name, publisher: { '@id': `${base}/#organization` }, inLanguage: 'en-IN' }
+          { '@context': 'https://schema.org', '@type': 'WebSite', '@id': `${base}/#website`, url: `${base}/`, name, publisher: { '@id': `${base}/#organization` }, inLanguage: 'en-IN' }
         ]} />
 
       {/* 1. Hero */}
-      <section className="relative overflow-hidden border-b border-rv-line bg-white">
-        <div className="rv-grid-bg pointer-events-none absolute inset-0 [mask-image:radial-gradient(ellipse_at_top,black_30%,transparent_75%)]" />
-        <div className="pointer-events-none absolute -top-40 left-1/2 h-[480px] w-[900px] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgb(var(--rv-blue)/.12),transparent)]" />
-        <Container className="relative pb-24 pt-16 md:pb-32 md:pt-24">
-          <div className="mx-auto max-w-[860px] text-center">
-            <SmartLink href="/products" className="inline-flex items-center gap-2 rounded-full border border-rv-line bg-white px-3 py-1 text-[13px] font-medium text-rv-slate shadow-[0_1px_2px_rgba(18,24,51,.04)] hover:text-rv-ink">
-              <span className="h-1.5 w-1.5 rounded-full bg-rv-blue" />Billing · Consumption · Documents<ArrowRight size={14} />
-            </SmartLink>
-            <h1 className="mt-6 text-[40px] font-semibold leading-[1.05] tracking-[-0.035em] text-rv-ink sm:text-[56px] md:text-[68px]">
-              Smarter software.<br className="hidden sm:block" /> <span className="text-rv-muted">Better business operations.</span>
+      <section className="relative overflow-hidden bg-white">
+        <div className="rv-grid-bg pointer-events-none absolute inset-0 [mask-image:radial-gradient(ellipse_at_top,black_25%,transparent_70%)]" aria-hidden="true" />
+        <Glow className="rv-glow-a -left-40 -top-32 h-[520px] w-[520px] bg-[#29ABE2]/20" />
+        <Glow className="rv-glow-b -right-40 top-10 h-[560px] w-[560px] bg-[#7B3FE4]/[0.18]" />
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-white" aria-hidden="true" />
+        <Container className="relative pb-28 pt-14 md:pb-40 md:pt-24">
+          <div className="mx-auto max-w-[900px] text-center">
+            <p className="inline-flex items-center gap-2 rounded-full border border-rv-line bg-white/80 px-3 py-1.5 text-[10.5px] font-semibold uppercase tracking-[0.06em] sm:px-3.5 sm:text-[12px] sm:tracking-[0.12em] text-rv-slate shadow-[0_1px_2px_rgba(18,24,51,.04)] backdrop-blur">
+              <span className="rv-pulse-dot h-1.5 w-1.5 rounded-full bg-rv-blue" />Business software &amp; technology solutions
+            </p>
+            <h1 className="mt-7 text-[40px] font-semibold leading-[1.04] tracking-[-0.04em] text-rv-ink sm:text-[58px] md:text-[72px]">
+              Smarter software.<br /><span className="rv-brand-text">Better business operations.</span>
             </h1>
-            <p className="mx-auto mt-6 max-w-[640px] text-[18px] leading-relaxed text-rv-slate md:text-[20px]">
-              Powerful business software designed to simplify billing, manage operations and help growing businesses work smarter.
+            <p className="mx-auto mt-6 max-w-[660px] text-[18px] leading-relaxed text-rv-slate md:text-[20px]">
+              We build intelligent, practical software that helps businesses manage billing, control operations and simplify everyday workflows.
             </p>
             <div className="mt-9 flex flex-col justify-center gap-3 sm:flex-row">
-              <Button to="/products" size="lg" arrow>Explore Our Products</Button>
+              <Button to="/products" size="lg" arrow className="shadow-[0_12px_32px_-12px_rgba(47,107,222,.7)]">Explore Our Products</Button>
               <Button to="/contact" size="lg" variant="outline">Talk to Our Team</Button>
             </div>
             <ul className="mt-8 flex flex-wrap justify-center gap-x-6 gap-y-2 text-[14px] text-rv-slate">
               {HERO_POINTS.map((h) => <li key={h.text} className="inline-flex items-center gap-1.5"><Icon name={h.icon} size={16} className="text-rv-blue" />{h.text}</li>)}
             </ul>
           </div>
-          <div className="mx-auto mt-16 max-w-[980px] md:mt-20"><HeroComposition /></div>
+          <div className="mt-16 md:mt-20"><HeroStage /></div>
+          <p className="mt-14 text-center text-[12.5px] text-rv-muted md:mt-20">Interface illustrations with sample data.</p>
         </Container>
       </section>
 
-      {/* 2. Primary business solutions */}
-      {primary.length > 0 && (
-        <Section id="billing">
-          <SectionHeading eyebrow="Our core products" title="Billing software for how your business actually sells." text="Whether you sell products over a counter, invoice other businesses or use up materials as you deliver a service." />
-          <div className="mt-16 grid gap-20 md:mt-20 md:gap-28">
-            {primary.map((p, i) => <ProductShowcase key={p.id} p={p} i={i} />)}
-          </div>
-        </Section>
-      )}
-
-      {/* 3. Our products */}
-      {suite.length > 0 && (
-        <Section id="products" tone="soft">
-          <SectionHeading eyebrow="Our products" title="Software for the core of your business." text="Use one product or combine them as you grow." />
-          <div className={cx('mt-14 grid gap-5 sm:grid-cols-2', COLS[Math.min(suite.length, 4)])}>
-            {suite.map((p, i) => <Reveal key={p.id} delay={(i % 4) * 60} className="flex [&>*]:w-full"><SuiteTile p={p} /></Reveal>)}
-          </div>
-          {industries.length > 0 && (
-            <div className="mt-16 rounded-3xl border border-rv-line bg-white p-6 md:p-10">
-              <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
-                <div>
-                  <h3 className="text-[22px] font-semibold tracking-[-0.02em] text-rv-ink">Which software fits your business?</h3>
-                  <p className="mt-2 text-[15px] text-rv-slate">Pick the closest match. Not listed? <SmartLink href="/book-a-consultation" className="font-medium text-rv-blue hover:underline">Ask us</SmartLink> — we’ll tell you honestly if one of our products fits.</p>
+      {/* 2. Who we are */}
+      <section id="about-us" className="scroll-mt-20 bg-white pb-20 md:pb-28">
+        <Container>
+          <div className="grid gap-12 lg:grid-cols-[1.1fr_1fr] lg:gap-16">
+            <Reveal>
+              <Eyebrow>Who we are</Eyebrow>
+              <h2 className="mt-3 text-[30px] font-semibold leading-[1.1] tracking-[-0.03em] text-rv-ink md:text-[44px]">We build technology around real business needs.</h2>
+              <p className="mt-6 text-[17px] leading-relaxed text-rv-slate">{name} is a software company focused on business-oriented digital products and technology solutions. We aim to simplify complex business workflows through practical, reliable and scalable software.</p>
+              <p className="mt-4 text-[17px] leading-relaxed text-rv-slate">We build our own products, support the businesses that use them, and develop websites, applications and custom software when a business needs something of its own.</p>
+              <div className="mt-8">
+                <Label>Our focus</Label>
+                <ul className="mt-4 grid gap-3 sm:grid-cols-2">
+                  {HOME_FOCUS.map((f, i) => (
+                    <li key={f.title} className={cx('flex items-center gap-3 rounded-xl border border-rv-line bg-white px-4 py-3 text-[15px] font-medium text-rv-ink', i === HOME_FOCUS.length - 1 && 'sm:col-span-2')}>
+                      <span className="flex h-9 w-9 flex-none items-center justify-center rounded-lg bg-gradient-to-br from-rv-blue-soft to-rv-violet-soft text-rv-blue"><Icon name={f.icon} size={18} /></span>{f.title}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </Reveal>
+            <Reveal delay={120} className="relative">
+              <div className="relative h-full overflow-hidden rounded-[28px] bg-gradient-to-br from-[#EAF4FC] via-rv-blue-soft to-rv-violet-soft p-6 md:p-8">
+                <div className="rv-grid-bg absolute inset-0 opacity-60 [mask-image:radial-gradient(ellipse_at_top_right,black,transparent_70%)]" aria-hidden="true" />
+                <div className="relative grid gap-4">
+                  <div className="rounded-2xl bg-white p-6 shadow-[0_20px_40px_-28px_rgba(18,24,51,.35)]">
+                    <p className="flex items-center gap-2 text-[12.5px] font-semibold uppercase tracking-[0.1em] text-rv-blue"><Icon name="Target" size={15} />Our mission</p>
+                    <p className="mt-3 text-[18px] font-medium leading-snug text-rv-ink">{company.mission || DEFAULT_MISSION}</p>
+                  </div>
+                  <div className="rounded-2xl bg-white p-6 shadow-[0_20px_40px_-28px_rgba(18,24,51,.35)]">
+                    <p className="flex items-center gap-2 text-[12.5px] font-semibold uppercase tracking-[0.1em] text-rv-violet"><Icon name="Eye" size={15} />Our vision</p>
+                    <p className="mt-3 text-[18px] font-medium leading-snug text-rv-ink">{company.vision || DEFAULT_VISION}</p>
+                  </div>
+                  {products.length > 0 && (
+                    <div className="rounded-2xl border border-white/80 bg-white/60 p-5 backdrop-blur">
+                      <Label>What we build</Label>
+                      <ul className="mt-3 grid gap-2">
+                        {products.slice(0, 5).map((p) => (
+                          <li key={p.id}>
+                            <SmartLink href={p.href} hard={p.hard} newTab={p.newTab} className="group flex items-center gap-3 rounded-lg px-2 py-1.5 text-[14.5px] text-rv-ink hover:bg-white">
+                              <span className="flex h-8 w-8 flex-none items-center justify-center rounded-lg bg-white text-rv-blue ring-1 ring-rv-line">{p.logo ? <img src={p.logo} alt="" className="h-4 w-4 object-contain" /> : <Icon name={p.icon} size={16} />}</span>
+                              <span className="flex-1 font-medium">{p.name}</span>
+                              <ArrowRight size={14} className="text-rv-muted transition-transform group-hover:translate-x-0.5 group-hover:text-rv-blue" />
+                            </SmartLink>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
                 </div>
               </div>
-              <ul className="mt-7 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-                {industries.map((u, i) => (
-                  <li key={u.title} className={i >= 8 ? 'max-sm:hidden' : undefined}>
-                    <SmartLink href={u.product.href} hard={u.product.hard} newTab={u.product.newTab} className="group flex items-center gap-3 rounded-xl border border-rv-line px-4 py-3 transition-colors hover:border-rv-blue/40 hover:bg-rv-blue-soft">
-                      <span className="flex h-9 w-9 flex-none items-center justify-center rounded-lg bg-rv-soft text-rv-blue"><Icon name={u.icon || u.product.icon} size={18} /></span>
-                      <span className="min-w-0 flex-1">
-                        <span className="block text-[15px] font-medium text-rv-ink">{u.title}</span>
-                        <span className="block truncate text-[13px] text-rv-muted">{u.product.name}</span>
-                      </span>
-                      <ArrowRight size={15} className="flex-none text-rv-muted transition-transform group-hover:translate-x-0.5 group-hover:text-rv-blue" />
-                    </SmartLink>
-                  </li>
-                ))}
-              </ul>
+            </Reveal>
+          </div>
+
+          {/* Founder-led philosophy */}
+          <Reveal className="mt-20 grid gap-10 rounded-[28px] border border-rv-line bg-rv-soft p-7 md:mt-24 md:p-12 lg:grid-cols-[0.95fr_1.2fr] lg:gap-14">
+            <div className="lg:sticky lg:top-28 lg:self-start">
+              <Eyebrow>Our philosophy</Eyebrow>
+              <h3 className="mt-3 text-[26px] font-semibold leading-[1.15] tracking-[-0.025em] text-rv-ink md:text-[34px]">Built with a simple belief: software should solve real problems.</h3>
+              <p className="mt-5 text-[16.5px] leading-relaxed text-rv-slate">{name} is founder-led. Products are shaped by spending time with the people who run businesses and use the software every day, and by fixing what gets in their way.</p>
+              {company.founderMessage && (
+                <blockquote className="mt-7 border-l-2 border-rv-blue pl-5 text-[16.5px] leading-relaxed text-rv-ink">
+                  <Quote size={18} className="mb-2 text-rv-blue/50" aria-hidden="true" />{company.founderMessage}
+                </blockquote>
+              )}
+              {company.founderName && (
+                <div className="mt-6 flex items-center gap-3">
+                  {company.founderPhoto && <Img src={company.founderPhoto} alt={company.founderName} className="h-12 w-12 rounded-full object-cover ring-2 ring-white" />}
+                  <span className="text-[14.5px]"><span className="block font-semibold text-rv-ink">{company.founderName}</span>{company.founderRole && <span className="text-rv-muted">{company.founderRole}, {name}</span>}</span>
+                </div>
+              )}
+            </div>
+            <ol className="grid gap-3">
+              {PRINCIPLES.map((pr, i) => (
+                <li key={pr.title} className="rv-lift flex gap-4 rounded-2xl border border-rv-line bg-white p-5">
+                  <span className="flex h-10 w-10 flex-none items-center justify-center rounded-xl bg-rv-ink text-white"><Icon name={pr.icon} size={18} /></span>
+                  <span>
+                    <span className="flex items-baseline gap-2 text-[16px] font-semibold text-rv-ink"><span className="text-[12px] font-medium tabular-nums text-rv-muted">0{i + 1}</span>{pr.title}</span>
+                    <span className="mt-1 block text-[14.5px] leading-relaxed text-rv-slate">{pr.text}</span>
+                  </span>
+                </li>
+              ))}
+            </ol>
+          </Reveal>
+        </Container>
+      </section>
+
+      {/* 3. Primary products */}
+      {billing && <BillingFeature p={billing} />}
+      {consumption && <ConsumptionFeature p={consumption} />}
+      {otherPrimary.map((p, i) => <GenericShowcase key={p.id} p={p} i={i} />)}
+
+      {/* 4. More solutions */}
+      {featured && (
+        <Section id="more-solutions" className="relative">
+          <SectionHeading eyebrow="Other products" title="More solutions for specialized business needs." text="Purpose-built software for industries with workflows of their own." />
+          <div className="mt-14"><FeaturedSolution p={featured} /></div>
+          {rest.length > 0 && (
+            <div className={cx('mt-6 grid gap-5', rest.length > 1 && 'sm:grid-cols-2', rest.length >= 3 && 'lg:grid-cols-3')}>
+              {rest.map((p, i) => <Reveal key={p.id} delay={(i % 3) * 80} className="flex [&>*]:w-full"><SolutionTile p={p} wide={rest.length === 1} /></Reveal>)}
             </div>
           )}
+          <div className="mt-10 text-center"><Button to="/products" variant="outline" arrow>View all products</Button></div>
         </Section>
       )}
 
-      {/* 4. Problems we solve */}
-      <Section>
-        <SectionHeading eyebrow="Business problems we solve" title="Less manual work. More control." text="What changes when daily operations move out of notebooks, spreadsheets and memory." />
-        <div className="mt-14 grid gap-px overflow-hidden rounded-2xl border border-rv-line bg-rv-line sm:grid-cols-2 lg:grid-cols-4">
-          {PROBLEMS.map((o) => (
-            <Reveal key={o.title} className="bg-white p-7">
-              <IconBox name={o.icon} />
-              <h3 className="mt-5 text-[17px] font-semibold text-rv-ink">{o.title}</h3>
-              <p className="mt-2 text-[15px] leading-relaxed text-rv-slate">{o.text}</p>
-            </Reveal>
-          ))}
-          <div className="flex flex-col justify-center bg-rv-soft p-7">
-            <p className="text-[17px] font-semibold text-rv-ink">Not sure where to start?</p>
-            <p className="mt-2 text-[15px] text-rv-slate">Tell us how you work today. We’ll suggest the right product — or tell you if you don’t need one.</p>
-            <SmartLink href="/book-a-consultation" className="mt-4 inline-flex items-center gap-1 text-sm font-medium text-rv-blue">Book a consultation <ArrowRight size={14} /></SmartLink>
-          </div>
-        </div>
-      </Section>
-
-      {/* 5. Why Reyven */}
-      <Section tone="dark">
-        <div className="grid gap-12 lg:grid-cols-[0.9fr_1.4fr] lg:gap-16">
-          <SectionHeading align="left" dark className="lg:sticky lg:top-28 lg:self-start" eyebrow={`Why ${settings.company?.name || 'Reyven Technologies'}?`} title="Software that fits the business, and people who stay with you." text="We build fewer things and make them work properly for the businesses that use them." />
-          <div className="grid gap-x-10 gap-y-9 sm:grid-cols-2">
-            {WHY.map((w) => (
-              <Reveal key={w.title}>
-                <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-white/[0.06] text-[#8FB2F5] ring-1 ring-white/10"><Icon name={w.icon} size={20} /></span>
-                <h3 className="mt-4 text-[16px] font-semibold text-white">{w.title}</h3>
-                <p className="mt-1.5 text-[15px] leading-relaxed text-white/65">{w.text}</p>
+      {/* 5. Problems we solve */}
+      <section className="relative overflow-hidden bg-rv-soft py-20 md:py-28">
+        <Glow className="-right-40 top-0 h-[380px] w-[380px] bg-[#7B3FE4]/10" />
+        <Container className="relative">
+          <SectionHeading eyebrow="What our software solves" title="Business problems deserve better technology." text="The everyday problems our products are built to take off your hands." />
+          <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {PROBLEM_SOLUTIONS.map((o, i) => (
+              <Reveal key={o.problem} delay={(i % 3) * 90} className="flex [&>*]:w-full">
+                <div className="rv-lift group flex h-full flex-col rounded-2xl border border-rv-line bg-white p-6 md:p-7">
+                  <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-[#29ABE2] via-rv-blue to-rv-violet text-white shadow-[0_10px_24px_-10px_rgba(47,107,222,.7)]"><Icon name={o.icon} size={20} /></span>
+                  <h3 className="mt-5 text-[18px] font-semibold text-rv-ink">{o.problem}</h3>
+                  <div className="mt-4 flex items-start gap-2.5 border-t border-dashed border-rv-line pt-4 text-[15px] leading-relaxed text-rv-slate">
+                    <ArrowRight size={16} className="mt-[3px] flex-none text-rv-blue transition-transform group-hover:translate-x-0.5" aria-hidden="true" />{o.solution}
+                  </div>
+                </div>
               </Reveal>
             ))}
           </div>
-        </div>
-        <div className="mt-20 border-t border-white/10 pt-14">
-          <h3 className="text-[22px] font-semibold tracking-[-0.02em] text-white md:text-[26px]">How getting started works</h3>
-          <ol className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-            {STEPS.map((st, i) => (
-              <li key={st.title} className="relative">
-                <span className="flex h-9 w-9 items-center justify-center rounded-full bg-rv-blue text-[15px] font-semibold text-white">{i + 1}</span>
-                {i < STEPS.length - 1 && <span className="absolute left-12 right-0 top-[18px] hidden h-px bg-white/15 lg:block" aria-hidden="true" />}
-                <h4 className="mt-5 text-[16px] font-semibold text-white">{st.title}</h4>
-                <p className="mt-1.5 text-[15px] leading-relaxed text-white/65">{st.text}</p>
-              </li>
-            ))}
-          </ol>
-          <div className="mt-10"><Button to="/book-a-consultation" variant="light" arrow>Book a consultation</Button></div>
+          <p className="mt-10 text-center text-[15px] text-rv-slate">Not sure which product fits? <SmartLink href="/book-a-consultation" className="font-medium text-rv-blue hover:underline">Book a consultation</SmartLink> — we’ll tell you honestly.</p>
+        </Container>
+      </section>
+
+      {/* 6. Our approach */}
+      <Section id="approach">
+        <SectionHeading eyebrow="Our approach" title="How we turn business problems into practical software." text="The same four steps behind every product we build — and every project we take on." />
+        <ol className="relative mt-16 grid gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
+          <span className="rv-line-flow absolute left-[12%] right-[12%] top-7 hidden h-[2px] rounded-full opacity-60 lg:block" aria-hidden="true" />
+          {STAGES.map((st, i) => (
+            <Reveal as="li" key={st.title} delay={i * 110} className="relative text-center">
+              <span className="relative mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-white text-rv-blue shadow-[0_12px_28px_-14px_rgba(47,107,222,.6)] ring-1 ring-rv-line"><Icon name={st.icon} size={22} /></span>
+              <p className="mt-6 text-[12.5px] font-semibold tabular-nums tracking-[0.12em] text-rv-muted">STEP 0{i + 1}</p>
+              <h3 className="mt-1.5 text-[20px] font-semibold text-rv-ink">{st.title}</h3>
+              <p className="mx-auto mt-2 max-w-[260px] text-[15px] leading-relaxed text-rv-slate">{st.text}</p>
+            </Reveal>
+          ))}
+        </ol>
+      </Section>
+
+      {/* 7. AI and future innovation */}
+      <section id="innovation" className="relative scroll-mt-20 overflow-hidden bg-rv-night py-20 text-white md:py-28">
+        <Glow className="rv-glow-b -left-32 top-1/3 h-[420px] w-[420px] bg-[#29ABE2]/20" />
+        <Glow className="rv-glow-a right-0 -top-40 h-[480px] w-[480px] bg-[#7B3FE4]/25" />
+        <Container className="relative">
+          <div className="grid items-center gap-12 lg:grid-cols-[1fr_1.25fr] lg:gap-16">
+            <Reveal>
+              <p className="text-[13px] font-semibold uppercase tracking-[0.12em] text-[#8FD3F2]">Where we are heading</p>
+              <h2 className="mt-3 text-[30px] font-semibold leading-[1.1] tracking-[-0.03em] md:text-[42px]">The next step in business software is <span className="rv-brand-text">intelligence.</span></h2>
+              <p className="mt-5 text-[17px] leading-relaxed text-white/70">We are working towards bringing AI into our business software — carefully, where it saves real time and helps owners make better decisions.</p>
+              <div className="mt-8 hidden lg:block"><IntelligenceOrb /></div>
+              <p className="mt-8 rounded-2xl border border-white/10 bg-white/[0.04] p-4 text-[14px] leading-relaxed text-white/65 lg:mt-4">
+                <span className="font-semibold text-white">Honest note:</span> these are areas of research and development. None of them is a live feature in our products today, and each will be clearly labelled when it becomes available.
+              </p>
+            </Reveal>
+            <ul className="grid gap-4 sm:grid-cols-2">
+              {AI_AREAS.map((a, i) => (
+                <Reveal as="li" key={a.title} delay={(i % 2) * 90}>
+                  <div className="h-full rounded-2xl border border-white/10 bg-white/[0.04] p-5 transition-colors hover:border-white/20 hover:bg-white/[0.07]">
+                    <div className="flex items-center justify-between">
+                      <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-[#29ABE2]/25 to-[#7B3FE4]/30 text-white ring-1 ring-white/10"><Icon name={a.icon} size={19} /></span>
+                      <span className="rounded-full px-2 py-0.5 text-[11px] font-medium text-white/55 ring-1 ring-white/15">Exploring</span>
+                    </div>
+                    <h3 className="mt-4 text-[16px] font-semibold">{a.title}</h3>
+                    <p className="mt-1.5 text-[14.5px] leading-relaxed text-white/60">{a.text}</p>
+                  </div>
+                </Reveal>
+              ))}
+            </ul>
+          </div>
+        </Container>
+      </section>
+
+      {/* 8. Why Reyven */}
+      <Section id="why">
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <Reveal className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#123A8F] via-rv-blue to-[#6F2FD6] p-8 text-white sm:col-span-2 md:p-10 lg:col-span-1 lg:row-span-3">
+            <Glow className="-bottom-24 -right-24 h-[320px] w-[320px] bg-[#29ABE2]/40" />
+            <div className="relative flex h-full flex-col">
+              <p className="text-[13px] font-semibold uppercase tracking-[0.12em] text-white/70">Why {name}?</p>
+              <h2 className="mt-3 text-[30px] font-semibold leading-[1.1] tracking-[-0.03em] md:text-[38px]">Practical technology. Purposeful innovation.</h2>
+              <p className="mt-5 text-[16.5px] leading-relaxed text-white/80">{WHY[0].text}</p>
+              <div className="mt-auto pt-10"><Button to="/about" variant="light" arrow>About us</Button></div>
+            </div>
+          </Reveal>
+          {WHY.slice(1).map((w, i) => (
+            <Reveal key={w.title} delay={(i % 2) * 80} className="flex [&>*]:w-full">
+              <div className="rv-lift rv-gborder group h-full rounded-2xl bg-white p-6">
+                <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-rv-soft text-rv-blue ring-1 ring-rv-line transition-colors group-hover:bg-rv-blue group-hover:text-white"><Icon name={w.icon} size={19} /></span>
+                <h3 className="mt-4 text-[17px] font-semibold text-rv-ink">{w.title}</h3>
+                <p className="mt-1.5 text-[15px] leading-relaxed text-rv-slate">{w.text}</p>
+              </div>
+            </Reveal>
+          ))}
         </div>
       </Section>
 
-      {/* 6. Services */}
+      {/* Services */}
       {services.length > 0 && (
-        <Section>
+        <Section tone="soft">
           <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
             <SectionHeading align="left" eyebrow="Our services" title="When you need something built for you." text="Websites, applications and custom software from the team that builds our products." />
             <Button to="/services" variant="outline" arrow>All services</Button>
@@ -273,72 +493,57 @@ export default function Home() {
         </Section>
       )}
 
-      {/* 7. Trust and credibility */}
-      <Section tone="soft">
-        <SectionHeading eyebrow="Why businesses trust us" title="Real workflows, shown honestly." text={screens.length ? 'Screens from our products, and the way we build them.' : 'How we build our products, and who we are.'} />
-        {screens.length > 0 && (
-          <div className="mt-14 grid gap-6 md:grid-cols-3">
-            {screens.map((p) => (
-              <figure key={p.id} className="overflow-hidden rounded-2xl border border-rv-line bg-white">
-                <div className="relative h-[220px] overflow-hidden bg-gradient-to-b from-rv-soft to-white"><Img src={p.thumbnail} alt={`${p.name} interface`} className="h-full w-full object-cover object-top" /></div>
-                <figcaption className="border-t border-rv-line px-5 py-4 text-sm font-medium text-rv-ink">{p.name}</figcaption>
-              </figure>
-            ))}
-          </div>
-        )}
-
-        {trust.testimonials?.length > 0 && (
-          <div className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {trust.testimonials.map((t) => (
-              <figure key={t.quote} className="flex flex-col rounded-2xl border border-rv-line bg-white p-7">
-                <Quote size={22} className="text-rv-blue/40" aria-hidden="true" />
-                <blockquote className="mt-3 flex-1 text-[16px] leading-relaxed text-rv-ink">{t.quote}</blockquote>
-                <figcaption className="mt-6 flex items-center gap-3 text-sm">
-                  {t.photo && <Img src={t.photo} alt="" className="h-10 w-10 rounded-full object-cover" />}
-                  <span><span className="block font-semibold text-rv-ink">{t.name}</span><span className="text-rv-muted">{[t.role, t.company].filter(Boolean).join(', ')}</span></span>
-                </figcaption>
-              </figure>
-            ))}
-          </div>
-        )}
-
-        {trust.caseStudies?.length > 0 && (
-          <div className="mt-10 grid gap-5 md:grid-cols-2">
-            {trust.caseStudies.map((c) => (
-              <div key={c.title} className="rounded-2xl border border-rv-line bg-white p-6">
-                {c.industry && <Badge tone="gray">{c.industry}</Badge>}
-                <h3 className="mt-3 text-[17px] font-semibold text-rv-ink">{c.title}</h3>
-                {c.summary && <p className="mt-2 text-[15px] text-rv-slate">{c.summary}</p>}
-                {c.url && <SmartLink href={c.url} className="mt-4 inline-flex items-center gap-1 text-sm font-medium text-rv-blue">Read the case study <ArrowRight size={14} /></SmartLink>}
-              </div>
-            ))}
-          </div>
-        )}
-
-        <div className="mt-14 grid gap-6 lg:grid-cols-[1.2fr_1fr]">
-          <div className="rounded-2xl border border-rv-line bg-white p-7 md:p-8">
-            <h3 className="text-[17px] font-semibold text-rv-ink">How we build our products</h3>
-            <div className="mt-5 grid gap-5 sm:grid-cols-3">
-              {APPROACH.map((a) => <div key={a.title} className="border-l-2 border-rv-blue pl-4"><div className="font-medium text-rv-ink">{a.title}</div><p className="mt-1 text-[14px] leading-relaxed text-rv-slate">{a.text}</p></div>)}
+      {/* Customer proof — only shown when real screenshots, testimonials or names exist */}
+      {hasProof ? (
+        <Section>
+          <SectionHeading eyebrow="Why businesses trust us" title="Real workflows, shown honestly." />
+          {screens.length > 0 && (
+            <div className="mt-14 grid gap-6 md:grid-cols-3">
+              {screens.map((p) => (
+                <figure key={p.id} className="overflow-hidden rounded-2xl border border-rv-line bg-white">
+                  <div className="relative h-[220px] overflow-hidden bg-gradient-to-b from-rv-soft to-white"><Img src={p.thumbnail} alt={`${p.name} interface`} className="h-full w-full object-cover object-top" /></div>
+                  <figcaption className="border-t border-rv-line px-5 py-4 text-sm font-medium text-rv-ink">{p.name}</figcaption>
+                </figure>
+              ))}
             </div>
-          </div>
-          <div className="rounded-2xl border border-rv-line bg-white p-7 md:p-8">
-            <h3 className="text-[17px] font-semibold text-rv-ink">{settings.company?.name}</h3>
-            <p className="mt-2 text-[15px] leading-relaxed text-rv-slate">{settings.company?.description}</p>
-            {settings.contact?.city && <p className="mt-3 text-[14.5px] text-rv-slate">Based in {settings.contact.city}{settings.contact.region ? `, ${settings.contact.region}` : ''}.</p>}
-            {trust.clientNames?.length > 0 && (
-              <>
-                <p className="mt-5 text-[13px] font-semibold uppercase tracking-[0.1em] text-rv-muted">Businesses we have worked with</p>
-                <ul className="mt-3 flex flex-wrap gap-2">{trust.clientNames.map((n) => <li key={n} className="rounded-full border border-rv-line bg-rv-soft px-3 py-1 text-[13px] text-rv-slate">{n}</li>)}</ul>
-              </>
-            )}
-            <SmartLink href="/about" className="mt-5 inline-flex items-center gap-1 text-sm font-medium text-rv-blue">About us <ArrowRight size={14} /></SmartLink>
-          </div>
-        </div>
-      </Section>
+          )}
+          {trust.testimonials?.length > 0 && (
+            <div className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+              {trust.testimonials.map((t) => (
+                <figure key={t.quote} className="flex flex-col rounded-2xl border border-rv-line bg-white p-7">
+                  <Quote size={22} className="text-rv-blue/40" aria-hidden="true" />
+                  <blockquote className="mt-3 flex-1 text-[16px] leading-relaxed text-rv-ink">{t.quote}</blockquote>
+                  <figcaption className="mt-6 flex items-center gap-3 text-sm">
+                    {t.photo && <Img src={t.photo} alt="" className="h-10 w-10 rounded-full object-cover" />}
+                    <span><span className="block font-semibold text-rv-ink">{t.name}</span><span className="text-rv-muted">{[t.role, t.company].filter(Boolean).join(', ')}</span></span>
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
+          )}
+          {trust.caseStudies?.length > 0 && (
+            <div className="mt-10 grid gap-5 md:grid-cols-2">
+              {trust.caseStudies.map((c) => (
+                <div key={c.title} className="rounded-2xl border border-rv-line bg-white p-6">
+                  {c.industry && <Badge tone="gray">{c.industry}</Badge>}
+                  <h3 className="mt-3 text-[17px] font-semibold text-rv-ink">{c.title}</h3>
+                  {c.summary && <p className="mt-2 text-[15px] text-rv-slate">{c.summary}</p>}
+                  {c.url && <SmartLink href={c.url} className="mt-4 inline-flex items-center gap-1 text-sm font-medium text-rv-blue">Read the case study <ArrowRight size={14} /></SmartLink>}
+                </div>
+              ))}
+            </div>
+          )}
+          {trust.clientNames?.length > 0 && (
+            <div className="mt-12 text-center">
+              <Label>Businesses we have worked with</Label>
+              <ul className="mt-4 flex flex-wrap justify-center gap-2">{trust.clientNames.map((n) => <li key={n} className="rounded-full border border-rv-line bg-rv-soft px-3 py-1 text-[13px] text-rv-slate">{n}</li>)}</ul>
+            </div>
+          )}
+        </Section>
+      ) : null}
 
-      {/* Questions business owners ask before buying */}
-      <Section>
+      {/* FAQs */}
+      <Section tone={hasProof ? 'soft' : 'white'}>
         <div className="grid gap-10 lg:grid-cols-[0.8fr_1.4fr] lg:gap-16">
           <div>
             <SectionHeading align="left" eyebrow="FAQs" title="Questions business owners ask us." text="Straight answers before you talk to anyone." />
@@ -351,9 +556,9 @@ export default function Home() {
         </div>
       </Section>
 
-      {/* 8. Latest insights */}
+      {/* Latest insights */}
       {latestPosts.length > 0 && (
-        <Section tone="soft">
+        <Section tone={hasProof ? 'white' : 'soft'}>
           <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
             <SectionHeading align="left" eyebrow="Latest insights" title="Practical guides for business owners." />
             <Button to="/insights" variant="outline" arrow>All articles</Button>
@@ -362,8 +567,8 @@ export default function Home() {
         </Section>
       )}
 
-      {/* 9. Final CTA */}
-      <CtaBand />
+      {/* 9. Final call to action */}
+      <HomeCta />
     </>
   );
 }

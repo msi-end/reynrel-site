@@ -1,39 +1,11 @@
 // Fixed website copy that is not managed in the admin panel. Products, services, articles,
 // testimonials, contact details and menus all come from the backend.
 
-export const PROBLEMS = [
-  { icon: 'Receipt', title: 'Billing that takes too long', text: 'Tax, totals, numbering and due dates worked out for you, with invoices your customers and accountant expect.' },
-  { icon: 'Boxes', title: 'Stock you are never sure about', text: 'Know what is in stock, where it is and what is running low before it costs you a sale.' },
-  { icon: 'Gauge', title: 'Materials used without a trail', text: 'Service businesses consume materials with every job. Consumption tracking links usage to sales.' },
-  { icon: 'Wallet', title: 'Costs that hide in the totals', text: 'Expenses, salaries and material costs next to sales, so profit means profit.' },
-  { icon: 'FolderOpen', title: 'Documents spread everywhere', text: 'Quotations, orders and receipts generated consistently and easy to find again.' },
-  { icon: 'Clock', title: 'Hours lost to manual work', text: 'Reminders, reports and repetitive entries handled by the software, not by hand.' },
-  { icon: 'Eye', title: 'No clear view of the business', text: 'Dashboards that show what is selling, what is owed and where money goes.' }
-];
-
 // Short, verifiable points under the homepage hero (each is backed by WHY / FAQS below).
 export const HERO_POINTS = [
   { icon: 'Receipt', text: 'GST-ready invoices' },
   { icon: 'WifiOff', text: 'Billing that works offline' },
   { icon: 'Handshake', text: 'Setup and training by our team' }
-];
-
-// How a new customer gets started (homepage, "Why Reyven" section).
-export const STEPS = [
-  { title: 'Tell us how you work', text: 'A short consultation about how you bill, keep stock and report today, so we suggest only what you need.' },
-  { title: 'We set it up', text: 'Installation, your items, rates, taxes and document formats — and your existing data imported where possible.' },
-  { title: 'Your team learns it', text: 'Hands-on training for the people who will use the software every day, including printers and devices.' },
-  { title: 'We stay with you', text: 'Support by phone, WhatsApp and email, and regular updates as the products improve.' }
-];
-
-export const WHY = [
-  { icon: 'Briefcase', title: 'Practical business software', text: 'Built around how shops, distributors, salons, restaurants and contractors actually work.' },
-  { icon: 'Layers', title: 'Flexible architecture', text: 'Run on one PC, on your shop network or on a server — whatever suits the business.' },
-  { icon: 'Workflow', title: 'Business-oriented workflows', text: 'Screens follow the job: billing a customer, receiving stock, serving a client.' },
-  { icon: 'Settings2', title: 'Modular capabilities', text: 'Start with what you need and switch on more modules when you are ready.' },
-  { icon: 'Handshake', title: 'Guided onboarding', text: 'We help with setup, data, printers and training so your team starts with confidence.' },
-  { icon: 'LifeBuoy', title: 'Customer support', text: 'Talk to people who know the product — by phone, WhatsApp or email.' },
-  { icon: 'RefreshCw', title: 'Continuous development', text: 'Our products are actively developed, and we say clearly what is available today and what is in development.' }
 ];
 
 export const APPROACH = [
@@ -55,3 +27,103 @@ export const FAQS = [
 
 // The questions shown on the homepage (the full list is on /faqs).
 export const HOME_FAQS = [1, 3, 2, 4, 5, 7].map((i) => FAQS[i]);
+
+// ---------- Homepage story ----------
+// Everything here describes what exists today; future work is marked as such where it appears.
+
+export const HOME_FOCUS = [
+  { icon: 'Receipt', title: 'Business billing systems' },
+  { icon: 'Boxes', title: 'Business and inventory management' },
+  { icon: 'Gauge', title: 'Consumption-based business operations' },
+  { icon: 'FileText', title: 'Document automation' },
+  { icon: 'HardHat', title: 'Industry-specific management solutions' }
+];
+
+export const DEFAULT_MISSION = 'To make powerful business technology more accessible, practical and useful for growing businesses.';
+export const DEFAULT_VISION = 'To build software products that help businesses operate more efficiently, make informed decisions and grow with confidence.';
+
+// How products are built — the founder's philosophy.
+export const PRINCIPLES = [
+  { icon: 'Search', title: 'Start from the real problem', text: 'We look at how a business works today — the counter, the godown, the notebook — before deciding what to build.' },
+  { icon: 'Wrench', title: 'Build the practical version', text: 'Software that fits the job and the people doing it, rather than a long list of features nobody uses.' },
+  { icon: 'Eye', title: 'Make it easy to use', text: 'Screens a cashier, a stylist or a site supervisor can learn quickly and use all day.' },
+  { icon: 'MessageSquare', title: 'Improve with real feedback', text: 'What businesses tell us after using the software shapes what we change next.' },
+  { icon: 'Target', title: 'Create long-term value', text: 'Products we keep developing and supporting, so they stay useful as the business grows.' }
+];
+
+// Homepage copy for the two primary products, keyed by the product's built-in visual.
+// Features themselves (and whether they are available or in development) come from the admin.
+export const PRIMARY_COPY = {
+  billing: {
+    eyebrow: 'Primary product · 01',
+    title: 'Take control of your business billing and inventory.',
+    text: 'One organised place for everyday billing, purchases, stock, customers, suppliers and payments — so you always know what was sold, what is in stock and what is owed.',
+    cta: 'Explore Billing Software',
+    problems: ['Billing spread across books, spreadsheets and memory', 'Stock counted by hand and rarely accurate', 'Sales and purchases hard to keep track of', 'No clear view of outstanding payments', 'Business records difficult to organise and find']
+  },
+  consumption: {
+    eyebrow: 'Primary product · 02',
+    title: 'Understand what your business consumes. Control what it costs.',
+    text: 'Designed for businesses where every sale, service or order uses up materials, ingredients or resources. Bring billing and consumption visibility closer together.',
+    cta: 'Explore Consumption-Based Billing'
+  }
+};
+
+// Billing preview tabs: built-in interface illustrations (sample data). The hero already shows the dashboard.
+export const BILLING_TABS = [
+  { key: 'stock', label: 'Inventory' },
+  { key: 'purchases', label: 'Purchases' },
+  { key: 'ledger', label: 'Payments' },
+  { key: 'gst', label: 'Reports' },
+  { key: 'billing', label: 'Dashboard' }
+];
+
+// How consumption-linked billing is meant to work, illustrated with two businesses.
+export const CONSUMPTION_EXAMPLES = {
+  restaurant: {
+    label: 'Restaurant', icon: 'UtensilsCrossed', sale: '2 × Paneer Butter Masala', saleNote: 'Order billed at the counter',
+    materials: [['Paneer', '300 g', '320 g'], ['Butter', '40 g', '40 g'], ['Fresh cream', '60 ml', '75 ml'], ['Tomato gravy', '400 ml', '400 ml']],
+    insight: 'Cream used was 15 ml above the expected quantity for this order.'
+  },
+  salon: {
+    label: 'Salon', icon: 'Scissors', sale: '1 × Global hair colour', saleNote: 'Service billed for a client',
+    materials: [['Hair colour', '60 ml', '60 ml'], ['Developer', '90 ml', '110 ml'], ['Gloves', '1 pair', '1 pair'], ['Colour-safe shampoo', '15 ml', '15 ml']],
+    insight: 'Developer used was 20 ml above the expected quantity for this service.'
+  }
+};
+
+export const PROBLEM_SOLUTIONS = [
+  { icon: 'Receipt', problem: 'Disorganised billing', solution: 'Bring sales and invoicing into one organised workflow.' },
+  { icon: 'Boxes', problem: 'Inventory uncertainty', solution: 'Better visibility into stock levels and stock movement.' },
+  { icon: 'Gauge', problem: 'Consumption without visibility', solution: 'Understand how materials and resources are used in daily operations.' },
+  { icon: 'Clock', problem: 'Manual business operations', solution: 'Less repetitive administrative work and fewer hand-written records.' },
+  { icon: 'BarChart3', problem: 'Limited business insights', solution: 'Business information that is easier to read and understand.' },
+  { icon: 'Workflow', problem: 'Complex operational workflows', solution: 'Important activities organised through purpose-built software.' }
+];
+
+export const STAGES = [
+  { icon: 'Search', title: 'Understand', text: 'Learn how the business works and where its real operational challenges are.' },
+  { icon: 'PenTool', title: 'Design', text: 'Plan a practical workflow and a user experience the team can learn quickly.' },
+  { icon: 'Code2', title: 'Build', text: 'Develop reliable, maintainable software on solid technical foundations.' },
+  { icon: 'RefreshCw', title: 'Improve', text: 'Use feedback and real-world usage to keep making the products better.' }
+];
+
+// Areas of research — none of these are live features today.
+export const AI_AREAS = [
+  { icon: 'LineChart', title: 'AI-assisted business insights', text: 'Plain-language explanations of what your sales and costs are telling you.' },
+  { icon: 'ScanText', title: 'Intelligent document processing', text: 'Reading supplier bills and documents so they need less manual entry.' },
+  { icon: 'Keyboard', title: 'Data entry assistance', text: 'Suggestions that make repetitive entries faster and more accurate.' },
+  { icon: 'FileText', title: 'Business performance summaries', text: 'Short periodic summaries of how the business is doing.' },
+  { icon: 'TrendingUp', title: 'Operational trend analysis', text: 'Spotting patterns in sales, stock and consumption over time.' },
+  { icon: 'BellRing', title: 'Smart alerts and recommendations', text: 'Timely nudges about stock, payments and unusual activity.' }
+];
+
+export const WHY = [
+  { icon: 'Briefcase', title: 'Business-focused product development', text: 'Every product starts from a job a business does every day — billing a customer, receiving stock, serving a client, running a site.' },
+  { icon: 'Workflow', title: 'Practical software workflows', text: 'Screens follow the work, not the other way round.' },
+  { icon: 'Layers', title: 'Modular architecture', text: 'Start with what you need and switch on more modules when you are ready.' },
+  { icon: 'Eye', title: 'Focus on usability', text: 'Built to be learned quickly by the people who use it all day.' },
+  { icon: 'RefreshCw', title: 'Continuous improvement', text: 'Actively developed, with clear labels on what is available and what is in development.' },
+  { icon: 'Headphones', title: 'Customer-oriented support', text: 'Setup, data import, training, and people who know the product by phone, WhatsApp and email.' },
+  { icon: 'Cpu', title: 'Scalable technology foundations', text: 'Run on one PC, on your shop network or on a server — whatever suits the business today and later.' }
+];
