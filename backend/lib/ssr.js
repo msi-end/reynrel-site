@@ -25,7 +25,19 @@ let shellMtime = 0;
 // The server bundle is imported once (no cache-busting query: custom page chunks import it by its
 // plain URL and must share its React contexts). Restart the backend after a new frontend build.
 let loading = null;
+
+// Development mode: pages are rendered from the source files through Vite (see devServer.js).
+let dev = null;
+const prepared = new WeakSet();
+export const useDevServer = (vite) => { dev = vite; };
+export const fixStack = (err) => { if (dev && err instanceof Error) dev.ssrFixStacktrace(err); };
+
 async function load() {
+  if (dev) {
+    const m = await dev.ssrLoadModule('/src/site/entry-server.jsx');
+    if (!prepared.has(m)) { await m.prepare?.(); prepared.add(m); }
+    return m;
+  }
   if (mod) return mod;
   if (!fs.existsSync(SSR_ENTRY)) return null;
   loading ||= (async () => {
@@ -37,23 +49,39 @@ async function load() {
   return loading;
 }
 
-function template() {
-  const file = path.join(FRONTEND_DIST, 'index.html');
-  const m = fs.statSync(file).mtimeMs;
-  if (!shell || m !== shellMtime) {
-    shell = fs.readFileSync(file, 'utf8')
+const stripHead = (html) => html
       .replace(/<title>[\s\S]*?<\/title>\s*/, '')
       .replace(/<meta name="description"[^>]*>\s*/, '')
       .replace(/<meta name="robots"[^>]*>\s*/, '')
       .replace(/<link rel="canonical"[^>]*>\s*/, '')
       .replace(/<meta property="og:[^"]+"[^>]*>\s*/g, '')
       .replace(/<meta name="twitter:[^"]+"[^>]*>\s*/g, '');
+
+// Development: stylesheets as <link>s so server-rendered pages are styled before scripts run.
+const DEV_CSS = '<link rel="stylesheet" href="/src/styles/tailwind.css" />\n    <link rel="stylesheet" href="/src/styles/index.css" />\n  </head>';
+
+async function template(url) {
+  if (dev) {
+    const raw = fs.readFileSync(path.join(dev.config.root, 'index.html'), 'utf8');
+    return dev.transformIndexHtml(url, stripHead(raw).replace('</head>', DEV_CSS));
+  }
+  const file = path.join(FRONTEND_DIST, 'index.html');
+  const m = fs.statSync(file).mtimeMs;
+  if (!shell || m !== shellMtime) {
+    shell = stripHead(fs.readFileSync(file, 'utf8'));
     shellMtime = m;
   }
   return shell;
 }
 
-export const ssrAvailable = () => fs.existsSync(SSR_ENTRY) && fs.existsSync(path.join(FRONTEND_DIST, 'index.html'));
+/** The browser-only app shell (admin panel, client portal, fallback when rendering fails). */
+export async function appShell(url) {
+  if (dev) return dev.transformIndexHtml(url, fs.readFileSync(path.join(dev.config.root, 'index.html'), 'utf8'));
+  const file = path.join(FRONTEND_DIST, 'index.html');
+  return fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : null;
+}
+
+export const ssrAvailable = () => !!dev || (fs.existsSync(SSR_ENTRY) && fs.existsSync(path.join(FRONTEND_DIST, 'index.html')));
 
 // ---- Colours from Admin → Theme & branding, as CSS variables used by Tailwind's rv-* colours.
 const rgb = (hex) => { const n = parseInt(hex.slice(1), 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; };
@@ -105,7 +133,7 @@ setInterval(() => cache.clear(), 60 * 1000).unref(); // scheduled articles go li
  * Render a public URL. Returns { status, html } or { status, redirect }.
  */
 export async function renderPage(url) {
-  const hit = cache.get(url);
+  const hit = !dev && cache.get(url);
   if (hit) return hit;
   const m = await load();
   if (!m) return null;
@@ -118,10 +146,11 @@ export async function renderPage(url) {
   const r = m.render(url, { site, resolve });
   if (r.redirect) return { status: r.status || 302, redirect: r.redirect };
   const data = { site, resources, v: 1 };
-  const html = template()
+  const html = (await template(url))
     .replace('</head>', `    ${headFor(r.seo || {}, site.settings)}\n  </head>`)
     .replace('<div id="root"></div>', `<div id="root">${r.html}</div><script>window.__RV_DATA__=${json(data)}</script>`);
   const out = { status: r.status || 200, html };
+  if (dev) return out;
   if (cache.size > 300) cache.clear();
   cache.set(url, out);
   return out;
@@ -129,11 +158,22 @@ export async function renderPage(url) {
 
 // ---- Shared header/footer for custom HTML product pages
 function chromeAssets() {
+  if (dev) return { js: '/src/site/chrome.jsx', css: ['/src/styles/tailwind.css', '/src/styles/index.css'] };
   if (!fs.existsSync(MANIFEST)) return { js: '', css: [] };
   const man = JSON.parse(fs.readFileSync(MANIFEST, 'utf8'));
   const entry = man['src/site/chrome.jsx'];
-  const main = Object.values(man).find((e) => e.isEntry && e.src === 'index.html');
-  const css = new Set([...(main?.css || []), ...(entry?.css || [])]);
+  // Stylesheets can sit in shared chunks, so collect them through each chunk's static imports.
+  const css = new Set();
+  const seen = new Set();
+  const walk = (key) => {
+    const c = man[key];
+    if (!c || seen.has(key)) return;
+    seen.add(key);
+    (c.css || []).forEach((f) => css.add(f));
+    (c.imports || []).forEach(walk);
+  };
+  walk('index.html');
+  walk('src/site/chrome.jsx');
   return { js: entry ? `/${entry.file}` : '', css: [...css].map((c) => `/${c}`) };
 }
 
@@ -188,7 +228,8 @@ export async function renderHtmlProduct(file, product) {
     if (wantFooter) html = html.includes('<!-- rv:footer -->') ? html.replace('<!-- rv:footer -->', `<div id="rv-chrome-footer">${footer}</div>`) : html.replace('</body>', `<div id="rv-chrome-footer">${footer}</div></body>`);
   }
   html = html.replace('<!-- rv:header -->', '').replace('<!-- rv:footer -->', '');
-  return html.replace('</head>', `    ${headTags.filter(Boolean).join('\n    ')}\n</head>`);
+  html = html.replace('</head>', `    ${headTags.filter(Boolean).join('\n    ')}\n</head>`);
+  return dev ? dev.transformIndexHtml(`/products/${product.slug}`, html) : html;
 }
 
 export const siteUrl = () => (db.data.settings?.seo?.siteUrl || process.env.SITE_URL || 'https://reynrel.in').replace(/\/+$/, '');

@@ -62,9 +62,11 @@ Ad landing pages keep their URLs: `/lp/product-development`, `/lp/software-devel
 ```bash
 # on the server, in the repository
 git pull
-cd backend && npm ci && cd ..
-cd frontend && npm ci && npm run build && cd ..
-# restart the backend (pm2, systemd…) so it loads the new build and runs the migration
+npm install          # backend + frontend dependencies
+npm run build
+# restart the backend (pm2, systemd…) so it loads the new build and runs the migration,
+# e.g. `pm2 restart reyven` for a process started with `pm2 start "npm --prefix backend start" --name reyven`.
+# Or simply run `npm start`, which builds when needed and starts the server.
 ```
 
 1. Set `JWT_SECRET` (16+ random characters) in `backend/.env` — the backend refuses to start in

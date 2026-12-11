@@ -4,11 +4,10 @@ Most product pages are built in the admin panel (Admin → Products, page type *
 When a product needs a page the CMS template cannot express, a developer creates a custom page here.
 
 ```bash
-cd frontend
 npm run create:product
 ```
 
-The generator asks for the product name, folder name, page type (React or HTML), whether to use the
+The generator asks for the product name, folder name, page type (React or HTML) and
 an optional primary colour (used when the product has none set in the admin). It creates:
 
 ```

@@ -1,10 +1,11 @@
 import 'dotenv/config';
+import { DEV } from './lib/mode.js';
 import './lib/asyncErrors.js';
+import http from 'http';
 import express from 'express';
 import cors from 'cors';
 import compression from 'compression';
 import path from 'path';
-import fs from 'fs';
 import { fileURLToPath } from 'url';
 import { db, initDb } from './db/lowdb.js';
 
@@ -16,14 +17,16 @@ import renewalsRoutes from './routes/renewals.routes.js';
 import clientAuthRoutes from './routes/clientAuth.routes.js';
 import clientRoutes from './routes/client.routes.js';
 import leadsRoutes from './routes/leads.routes.js';
-import { renderPage, renderHtmlProduct, ssrAvailable, FRONTEND_DIST } from './lib/ssr.js';
-import { customHtmlFile } from './lib/customPages.js';
+import { renderPage, renderHtmlProduct, ssrAvailable, appShell, useDevServer, fixStack, FRONTEND_DIST } from './lib/ssr.js';
+import { customHtmlFile, PRODUCTS_SRC } from './lib/customPages.js';
+import { createDevServer } from './lib/devServer.js';
 import { sitemapXml, robotsTxt } from './lib/sitemap.js';
 import { scheduleDailyBackup } from './lib/backup.js';
 import { publicSettings } from './lib/publicData.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const app = express();
+const server = http.createServer(app);
 app.disable('x-powered-by');
 // Real client IPs behind nginx on the same machine (used by rate limits).
 app.set('trust proxy', process.env.TRUST_PROXY || 'loopback');
@@ -83,8 +86,12 @@ app.get(/^\/product-intro(\/.*)?$/, (req, res) => res.redirect(301, '/products/b
 
 app.get(/\/index\.html$/, (req, res) => res.redirect(301, req.path.replace(/index\.html$/, '') || '/'));
 
+// ---- Development: Vite serves the source files with live reload (set up before listening).
+let vite = null;
+if (DEV) app.use((req, res, next) => (vite ? vite.middlewares(req, res, next) : next()));
+
 // ---- Built assets (hashed file names: cache for a year)
-app.use('/assets', express.static(path.join(FRONTEND_DIST, 'assets'), { maxAge: '1y', immutable: true, index: false, fallthrough: true }));
+if (!DEV) app.use('/assets', express.static(path.join(FRONTEND_DIST, 'assets'), { maxAge: '1y', immutable: true, index: false, fallthrough: true }));
 
 // ---- Products with their own destination: external URL or custom HTML page
 app.get(/^\/products\/([a-z0-9-]+)\/?$/, async (req, res, next) => {
@@ -96,24 +103,30 @@ app.get(/^\/products\/([a-z0-9-]+)\/?$/, async (req, res, next) => {
     const file = customHtmlFile(d.page);
     if (!file) return next();
     res.set('Cache-Control', 'no-cache');
-    return res.type('html').send(await renderHtmlProduct(file, p));
+    try {
+      return res.type('html').send(await renderHtmlProduct(file, p));
+    } catch (err) {
+      fixStack(err);
+      throw err;
+    }
   }
   next();
 });
 
 // ---- Other static files (favicon, images, custom product assets). index.html is never served
 // from here: pages are server-rendered below.
-app.use(express.static(FRONTEND_DIST, { index: false, redirect: false, maxAge: '1h' }));
+if (DEV) app.use('/products', express.static(PRODUCTS_SRC, { index: false, redirect: false }));
+else app.use(express.static(FRONTEND_DIST, { index: false, redirect: false, maxAge: '1h' }));
 
-// Routes that exist only in the browser app (admin, client portal, ad landing pages).
+// Routes that exist only in the browser app (admin, client portal).
 const SPA_ONLY = /^\/(admin|client)(\/|$)/;
-const shellHtml = () => path.join(FRONTEND_DIST, 'index.html');
 
 app.get(/^(?!\/api\/).*/, async (req, res, next) => {
-  if (!fs.existsSync(shellHtml())) return res.status(503).send('Website build not found. Run npm run build in frontend/.');
+  const shell = await appShell(req.originalUrl);
+  if (!shell) return res.status(503).send('Website build not found. Run `npm run build` in the project root (or `npm run dev` while developing).');
   if (SPA_ONLY.test(req.path) || !ssrAvailable()) {
     res.set('Cache-Control', 'no-cache');
-    return res.status(SPA_ONLY.test(req.path) ? 200 : 404).sendFile(shellHtml());
+    return res.status(SPA_ONLY.test(req.path) ? 200 : 404).type('html').send(shell);
   }
   if (req.path.length > 1 && req.path.endsWith('/')) {
     return res.redirect(301, req.path.replace(/\/+$/, '') + (req.originalUrl.slice(req.path.length) || ''));
@@ -125,9 +138,10 @@ app.get(/^(?!\/api\/).*/, async (req, res, next) => {
     res.set('Cache-Control', 'no-cache');
     res.status(out.status).type('html').send(out.html);
   } catch (err) {
+    fixStack(err);
     console.error('SSR failed for', req.path, err);
     res.set('Cache-Control', 'no-cache');
-    res.status(200).sendFile(shellHtml()); // the browser app still renders the page
+    res.status(200).type('html').send(shell); // the browser app still renders the page
   }
 });
 
@@ -141,8 +155,24 @@ app.use((err, req, res, next) => {
   res.status(err.status && err.status < 500 ? err.status : 500).json({ error: err.status && err.status < 500 ? err.message : 'Internal server error' });
 });
 
-const PORT = process.env.PORT || 4000;
-initDb().then(() => {
+const PORT = Number(process.env.PORT) || 4000;
+initDb().then(async () => {
   scheduleDailyBackup();
-  app.listen(PORT, () => console.log(`Reyven Technologies backend listening on http://localhost:${PORT}`));
+  if (DEV) {
+    vite = await createDevServer(server);
+    useDevServer(vite);
+  }
+  server.on('error', (err) => {
+    if (err.code === 'EADDRINUSE') console.error(`Port ${PORT} is already in use. Stop the other program or set PORT in backend/.env.`);
+    else console.error(err);
+    process.exit(1);
+  });
+  server.listen(PORT, () => {
+    console.log(`\n  Reyven Technologies ${DEV ? '(development, live reload)' : ''}`);
+    console.log(`  Website:      http://localhost:${PORT}`);
+    console.log(`  Admin panel:  http://localhost:${PORT}/admin\n`);
+  });
+}).catch((err) => {
+  console.error('Could not start the server:', err);
+  process.exit(1);
 });
