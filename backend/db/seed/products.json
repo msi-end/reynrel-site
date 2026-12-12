@@ -760,9 +760,9 @@
     "shortDescription": "Create professional business documents and invoices with a simple, organized document generation system.",
     "fullDescription": "DocGen keeps your products, services and templates in one place, so every invoice and sales order looks consistent, is calculated correctly and is ready as a PDF.",
     "category": "Document Management",
-    "tier": "standard",
+    "tier": "other",
     "status": "published",
-    "order": 3,
+    "order": 11,
     "icon": "FileText",
     "visual": "docgen",
     "benefits": [

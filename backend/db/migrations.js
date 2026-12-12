@@ -88,6 +88,18 @@ const steps = [
       }
       for (const r of SEED_REDIRECTS) if (!d.redirects.some((x) => x.from === r.from)) d.redirects.push({ id: nanoid(), ...r, hits: 0, createdAt: t, updatedAt: t });
     }
+  },
+  {
+    version: 3,
+    name: 'DocGen moves to Other products (after Construction Management)',
+    run(d) {
+      // Only touch DocGen if its placement was never changed in the admin.
+      const p = (d.products || []).find((x) => x.slug === 'docgen');
+      if (!p || (p.tier && p.tier !== 'standard')) return;
+      p.tier = 'other';
+      if (p.order === 3) p.order = 11;
+      p.updatedAt = now();
+    }
   }
 ];
 
