@@ -119,12 +119,6 @@ export function getCategory(slug) {
   return { category: { name: c.name, slug: c.slug, description: c.description || '' }, posts: listPosts({ category: slug }) };
 }
 
-// ---------- Android apps ----------
-export const listApps = () => db.data.androidApps.filter((a) => a.enabled && !a.legacy).sort(byOrder).map((a) => ({
-  id: a.id, name: a.name, shortDescription: a.shortDescription || '', fullDescriptionHtml: renderMarkdown(a.fullDescription), icon: a.icon || '',
-  featureGraphic: a.featureGraphic || '', screenshots: a.screenshots || [], playStoreUrl: a.playStoreUrl || '', category: a.category || '', version: a.version || '', product: a.product || ''
-}));
-
 // ---------- Everything the header, footer and popup need ----------
 export function siteData() {
   return { settings: publicSettings(), products: listProducts(), services: listServices(), latestPosts: listPosts({ limit: 3 }), categories: listCategories().filter((c) => c.count > 0) };
@@ -143,7 +137,6 @@ export function resolvePublic(rawPath) {
     case 'services': return b ? getService(b) : listServices();
     case 'posts': return b ? getPost(b) : listPosts({ category: q.category, tag: q.tag, limit: Number(q.limit) || undefined });
     case 'categories': return b ? getCategory(b) : listCategories();
-    case 'apps': return b ? null : listApps();
     default: return null;
   }
 }

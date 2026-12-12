@@ -31,7 +31,6 @@ export function sitemapXml() {
   add('/book-a-consultation', null, '0.5', 'consultation');
   add('/faqs', null, '0.5', 'faqs');
   if (s.partner?.enabled !== false) add('/partners', null, '0.5', 'partners');
-  if (db.data.androidApps.some((a) => a.enabled && !a.legacy)) add('/android-apps', null, '0.4', 'apps');
   for (const [p, key] of [['/privacy-policy', 'privacy'], ['/terms-of-service', 'terms'], ['/cookie-policy'], ['/refund-cancellation']]) add(p, null, '0.2', key);
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${esc(u.loc)}</loc><lastmod>${u.lastmod}</lastmod><priority>${u.priority}</priority></url>`).join('\n')}\n</urlset>\n`;
 }

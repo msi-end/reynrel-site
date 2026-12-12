@@ -56,7 +56,7 @@ const steps = [
       for (const s of SEED_SERVICES) if (!d.services.some((x) => x.slug === s.slug)) d.services.push({ id: nanoid(), ...s, createdAt: t, updatedAt: t });
 
       // Android apps: seeded examples had invented ratings and download counts. Hide them.
-      for (const a of d.androidApps) {
+      for (const a of d.androidApps || []) {
         if (a.enabled !== undefined) continue;
         Object.assign(a, { enabled: false, legacy: true, fullDescription: a.description || '', shortDescription: String(a.description || '').slice(0, 80) });
         delete a.rating; delete a.downloads;
@@ -99,6 +99,35 @@ const steps = [
       p.tier = 'other';
       if (p.order === 3) p.order = 11;
       p.updatedAt = now();
+    }
+  },
+  {
+    version: 4,
+    name: 'Customers module replaces the client portal; Android apps and renewal requests removed',
+    run(d) {
+      // Customers no longer sign in: drop password hashes and fold custom fields into notes.
+      for (const c of d.clients || []) {
+        delete c.passwordHash;
+        const extra = (c.customFields || []).filter((f) => f && f.label).map((f) => `${f.label}: ${f.value || ''}`);
+        if (extra.length) c.notes = [c.notes, ...extra].filter(Boolean).join('\n');
+        delete c.customFields;
+        c.updatedAt ||= c.createdAt || now();
+      }
+      // Old subscription fields → licence fields used by Admin → Customers.
+      for (const s of d.subscriptions || []) {
+        if (s.productName === undefined) s.productName = s.itemName || '';
+        if (s.productId === undefined) s.productId = s.itemType === 'product' && s.itemId ? s.itemId : '';
+        if (s.amount === undefined) s.amount = Number(s.planAmount) || 0;
+        if (s.startDate === undefined) s.startDate = String(s.planStartDate || '').slice(0, 10);
+        if (s.endDate === undefined) s.endDate = String(s.planEndDate || '').slice(0, 10);
+        for (const k of ['itemType', 'itemId', 'itemName', 'planAmount', 'planStartDate', 'planEndDate', 'status']) delete s[k];
+      }
+      // The pre-migration backup keeps these if they are ever needed.
+      delete d.renewalRequests;
+      delete d.androidApps;
+      if (Array.isArray(d.redirects) && !d.redirects.some((r) => r.from === '/android-apps')) {
+        d.redirects.push({ id: nanoid(), from: '/android-apps', to: '/services/android-app-development', code: '301', enabled: true, note: 'Removed Android apps page', hits: 0, createdAt: now(), updatedAt: now() });
+      }
     }
   }
 ];

@@ -103,7 +103,7 @@ export const DEFAULT_SETTINGS = {
 export const CORE_PAGES = [
   ['home', '/', 'Home'], ['products', '/products', 'Products'], ['services', '/services', 'Services'], ['insights', '/insights', 'Insights'],
   ['about', '/about', 'About Us'], ['contact', '/contact', 'Contact'], ['consultation', '/book-a-consultation', 'Book a Consultation'],
-  ['partners', '/partners', 'Partner Program'], ['faqs', '/faqs', 'FAQs'], ['apps', '/android-apps', 'Android Apps'],
+  ['partners', '/partners', 'Partner Program'], ['faqs', '/faqs', 'FAQs'],
   ['privacy', '/privacy-policy', 'Privacy Policy'], ['terms', '/terms-of-service', 'Terms and Conditions']
 ];
 

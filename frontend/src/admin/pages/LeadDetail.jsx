@@ -45,6 +45,9 @@ export default function LeadDetail() {
     ...(lead.history || []).map((h, i) => ({ id: `h${i}`, at: h.at, author: h.by, text: h.text, kind: 'history' }))
   ].sort((a, b) => new Date(b.at) - new Date(a.at));
   const whatsapp = wa(lead.phone, lead.country);
+  const toCustomer = async () => {
+    try { const r = await api.post(`/admin/customers/from-lead/${id}`); toast('Customer record ready'); nav(`/admin/customers/${r.data.id}`); } catch (e) { toast(apiError(e).message, 'error'); }
+  };
 
   return (
     <>
@@ -54,6 +57,7 @@ export default function LeadDetail() {
           {lead.phone && <Btn onClick={() => { window.location.href = `tel:${lead.phone}`; }}>Call</Btn>}
           {whatsapp && <Btn onClick={() => window.open(whatsapp, '_blank', 'noopener')}>WhatsApp</Btn>}
           {lead.email && <Btn onClick={() => { window.location.href = `mailto:${lead.email}`; }}>Email</Btn>}
+          {can('customers') && lead.type !== 'partner' && <Btn icon="UserPlus" variant={lead.status === 'converted' ? 'primary' : 'secondary'} onClick={toCustomer} title="Add this person to Customers to track licences and renewals">Create customer</Btn>}
           {can('*') && <Btn variant="danger-ghost" icon="Trash2" onClick={remove}>Delete</Btn>}
         </>} />
       <div className="grid gap-6 lg:grid-cols-[1.4fr_1fr]">

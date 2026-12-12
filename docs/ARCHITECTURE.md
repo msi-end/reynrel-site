@@ -1,7 +1,7 @@
 # Architecture
 
 ```
-frontend/   React 18 + Vite + Tailwind. Public website, admin panel, client portal.
+frontend/   React 18 + Vite + Tailwind. Public website and admin panel.
 backend/    Express + lowdb (db.json). API, server-side rendering, sitemap, uploads, backups.
 shared/     cms-schema.js — content schemas used by the admin forms AND the API validator.
 Rendil_Partner/  Separate partner platform (own backend, frontend and database).
@@ -42,7 +42,7 @@ build** so it loads the new renderer.
 ### Content model
 
 `shared/cms-schema.js` defines products (with 19 reorderable page section types), services, articles,
-categories, Android apps, redirects, site settings and page SEO. Adding a field there makes it
+categories, redirects, site settings and page SEO. Adding a field there makes it
 appear in the admin form and be accepted by the API. The validator (`backend/lib/validate.js`) drops
 unknown keys, trims and length-limits text, allows only http(s)/mailto/tel/site-relative links, and
 validates colours, numbers, dates and options.
@@ -68,8 +68,8 @@ created with `npm run create:product`, reviewed and deployed like any other code
 | Role | Permissions |
 | --- | --- |
 | Administrator | everything |
-| Content editor | dashboard, products, services, articles, categories/tags, media, Android apps, page SEO, redirects |
-| Sales | dashboard, leads and partner inquiries (view, update, notes, assign, export) |
+| Content editor | dashboard, products, services, articles, categories/tags, media, page SEO, redirects |
+| Sales | dashboard, leads and partner inquiries (view, update, notes, assign, export), customers and renewals |
 
 Tokens carry a version number: changing a user's role, status or password signs them out everywhere.
 Deleting leads, users, settings, audit log and backups are administrator-only.

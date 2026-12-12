@@ -74,7 +74,7 @@ async function template(url) {
   return shell;
 }
 
-/** The browser-only app shell (admin panel, client portal, fallback when rendering fails). */
+/** The browser-only app shell (admin panel, fallback when rendering fails). */
 export async function appShell(url) {
   if (dev) return dev.transformIndexHtml(url, fs.readFileSync(path.join(dev.config.root, 'index.html'), 'utf8'));
   const file = path.join(FRONTEND_DIST, 'index.html');

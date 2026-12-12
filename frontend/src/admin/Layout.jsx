@@ -4,13 +4,47 @@ import { useAuth } from './auth';
 import { Icon, cx } from './ui';
 import { useSettings } from '../site/lib/data';
 
+// Related pages share one sidebar entry and appear as tabs at the top of the page.
+const S = (k, label) => [`settings/${k}`, label, '*'];
+const AREAS = {
+  leads: { title: 'Leads', tabs: [['leads', 'All leads', 'leads'], ['partner-inquiries', 'Partner inquiries', 'leads']] },
+  taxonomy: { title: 'Categories & tags', tabs: [['categories', 'Categories', 'categories'], ['tags', 'Tags', 'categories']] },
+  website: {
+    title: 'Website settings',
+    tabs: [S('company', 'Company'), S('contact', 'Contact'), S('social', 'Social media'), S('header', 'Header & menu'), S('footer', 'Footer'),
+      S('branding', 'Theme'), S('popup', 'Lead popup'), S('trust', 'Customer proof'), S('partner', 'Partner program'), S('consent', 'Form consent')]
+  },
+  seo: { title: 'SEO', tabs: [S('seo', 'SEO settings'), ['pages', 'Pages', 'pages'], ['redirects', 'Redirects', 'redirects']] }
+};
+
+// [path, label, icon, permission] or [area, label, icon] for grouped pages.
 const NAV = [
   { group: 'Overview', items: [['', 'Dashboard', 'LayoutDashboard', 'dashboard']] },
-  { group: 'Sales', items: [['leads', 'Leads', 'Inbox', 'leads'], ['partner-inquiries', 'Partner inquiries', 'Handshake', 'leads'], ['clients', 'Clients', 'Building2', '*'], ['renewals', 'Renewals', 'RefreshCw', '*']] },
-  { group: 'Content', items: [['products', 'Products', 'Package', 'products'], ['services', 'Services', 'Briefcase', 'services'], ['posts', 'Insights', 'FileText', 'posts'], ['categories', 'Categories', 'Tags', 'categories'], ['tags', 'Tags', 'Tags', 'categories'], ['media', 'Media library', 'Image', 'media'], ['apps', 'Android apps', 'Smartphone', 'apps']] },
-  { group: 'Website', items: [['settings/header', 'Navigation & header', 'Navigation', '*'], ['settings/footer', 'Footer', 'PanelTop', '*'], ['settings/branding', 'Theme', 'Palette', '*'], ['settings/popup', 'Lead popup', 'MessageSquare', '*'], ['settings/seo', 'SEO', 'SearchIcon', '*'], ['pages', 'Pages', 'FileCode2', 'pages'], ['redirects', 'Redirects', 'ArrowRightLeft', 'redirects'], ['settings/trust', 'Customer proof', 'Star', '*'], ['settings/partner', 'Partner program', 'Handshake', '*']] },
-  { group: 'System', items: [['settings/company', 'General settings', 'Settings', '*'], ['users', 'Users & roles', 'Users', '*'], ['audit', 'Audit log', 'History', '*'], ['backups', 'Backups', 'DatabaseBackup', '*']] }
+  { group: 'Sales', items: [[AREAS.leads, 'Leads', 'Inbox'], ['customers', 'Customers', 'Building2', 'customers']] },
+  { group: 'Content', items: [['products', 'Products', 'Package', 'products'], ['services', 'Services', 'Briefcase', 'services'], ['posts', 'Insights', 'FileText', 'posts'], [AREAS.taxonomy, 'Categories & tags', 'Tags'], ['media', 'Media library', 'Image', 'media']] },
+  { group: 'Website', items: [[AREAS.website, 'Website settings', 'Settings'], [AREAS.seo, 'SEO', 'SearchIcon']] },
+  { group: 'System', items: [['users', 'Users & roles', 'Users', '*'], ['audit', 'Activity log', 'History', '*'], ['backups', 'Backups', 'DatabaseBackup', '*']] }
 ];
+
+const under = (pathname, path) => (path ? pathname === `/admin/${path}` || pathname.startsWith(`/admin/${path}/`) : pathname === '/admin' || pathname === '/admin/');
+
+function AreaTabs({ pathname, can }) {
+  const area = Object.values(AREAS).find((a) => a.tabs.some(([to]) => pathname === `/admin/${to}`));
+  if (!area) return null;
+  const tabs = area.tabs.filter(([, , perm]) => can(perm));
+  return (
+    <div className="mb-6">
+      <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">{area.title}</p>
+      {tabs.length > 1 && (
+        <nav aria-label={area.title} className="mt-2 flex gap-1 overflow-x-auto border-b border-slate-200">
+          {tabs.map(([to, label]) => (
+            <NavLink key={to} to={`/admin/${to}`} end className={({ isActive }) => cx('-mb-px whitespace-nowrap border-b-2 px-3 py-2 text-sm font-medium', isActive ? 'border-rv-blue text-rv-blue' : 'border-transparent text-slate-500 hover:text-slate-800')}>{label}</NavLink>
+          ))}
+        </nav>
+      )}
+    </div>
+  );
+}
 
 export default function Layout({ children }) {
   const { user, can, logout } = useAuth();
@@ -22,18 +56,22 @@ export default function Layout({ children }) {
   const nav = (
     <nav aria-label="Admin" className="space-y-6 px-3 py-5">
       {NAV.map((g) => {
-        const items = g.items.filter(([, , , perm]) => can(perm));
+        const items = g.items.map(([target, label, icon, perm]) => {
+          if (typeof target === 'string') return can(perm) ? { to: target, label, icon, active: under(pathname, target) } : null;
+          const tabs = target.tabs.filter(([, , p]) => can(p));
+          return tabs.length ? { to: tabs[0][0], label, icon, active: target.tabs.some(([t]) => under(pathname, t)) } : null;
+        }).filter(Boolean);
         if (!items.length) return null;
         return (
           <div key={g.group}>
             <p className="px-3 text-[11px] font-semibold uppercase tracking-wider text-slate-400">{g.group}</p>
             <ul className="mt-1.5 space-y-0.5">
-              {items.map(([to, label, icon]) => (
-                <li key={to + label}>
-                  <NavLink to={`/admin${to ? `/${to}` : ''}`} end={!to}
-                    className={({ isActive }) => cx('flex items-center gap-2.5 rounded-lg px-3 py-1.5 text-sm', isActive ? 'bg-white font-medium text-slate-900 shadow-sm ring-1 ring-slate-200' : 'text-slate-600 hover:bg-white/70 hover:text-slate-900')}>
-                    <Icon name={icon} size={16} className="shrink-0 text-slate-400" />{label}
-                  </NavLink>
+              {items.map(({ to, label, icon, active }) => (
+                <li key={label}>
+                  <Link to={`/admin${to ? `/${to}` : ''}`} aria-current={active ? 'page' : undefined}
+                    className={cx('flex items-center gap-2.5 rounded-lg px-3 py-1.5 text-sm', active ? 'bg-white font-medium text-slate-900 shadow-sm ring-1 ring-slate-200' : 'text-slate-600 hover:bg-white/70 hover:text-slate-900')}>
+                    <Icon name={icon} size={16} className={cx('shrink-0', active ? 'text-rv-blue' : 'text-slate-400')} />{label}
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -76,7 +114,7 @@ export default function Layout({ children }) {
             You are using a temporary or default password. <Link to="/admin/account" className="font-semibold underline">Change it now</Link>.
           </div>
         )}
-        <main className="mx-auto max-w-[1280px] px-4 py-6 sm:px-6 lg:py-8">{children}</main>
+        <main className="mx-auto max-w-[1280px] px-4 py-6 sm:px-6 lg:py-8"><AreaTabs pathname={pathname} can={can} />{children}</main>
       </div>
     </div>
   );

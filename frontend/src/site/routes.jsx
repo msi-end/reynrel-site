@@ -10,7 +10,6 @@ import PrivacyPolicy from '../pages/legal/PrivacyPolicy';
 import TermsOfService from '../pages/legal/TermsOfService';
 import CookiePolicy from '../pages/legal/CookiePolicy';
 import RefundCancellation from '../pages/legal/RefundCancellation';
-import AndroidApps from './pages/AndroidApps';
 import Landing from './pages/Landing';
 
 // Public website routes, shared by the browser router (Routes.jsx) and server rendering
@@ -38,7 +37,6 @@ export const siteRoutes = (
       <Route path="terms-of-service" element={<TermsOfService />} />
       <Route path="cookie-policy" element={<CookiePolicy />} />
       <Route path="refund-cancellation" element={<RefundCancellation />} />
-      <Route path="android-apps" element={<AndroidApps />} />
       <Route path="*" element={<SiteNotFound />} />
     </Route>
   </>

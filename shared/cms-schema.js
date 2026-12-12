@@ -178,25 +178,6 @@ export const CATEGORY_SCHEMA = {
   fields: [t('name', 'Name', { required: true, max: 60 }), { key: 'slug', type: 'slug', label: 'Slug', from: 'name', required: true }, ta('description', 'Description', { max: 300 }), num('order', 'Order', { min: 0, max: 999 })]
 };
 
-export const APP_SCHEMA = {
-  label: 'Android app',
-  fields: [
-    t('name', 'App name', { required: true, max: 50 }),
-    ta('shortDescription', 'Short description', { max: 80, help: 'Play Store limit: 80 characters.' }),
-    md('fullDescription', 'Full description', { max: 4000, help: 'Play Store limit: 4,000 characters.' }),
-    t('keywords', 'Keywords', { max: 300, help: 'For your ASO research; Google Play has no keyword field.' }),
-    img('icon', 'App icon (512×512)'),
-    img('featureGraphic', 'Feature graphic (1024×500)'),
-    list('screenshots', 'Screenshots', [img('src', 'Image', { required: true }), t('alt', 'Alt text')], { maxItems: 8 }),
-    url('playStoreUrl', 'Google Play URL'),
-    t('category', 'App category', { max: 60 }),
-    t('version', 'Version', { max: 30 }),
-    { key: 'product', type: 'refs', label: 'Related product', collection: 'products', single: true },
-    bool('enabled', 'Show on the website'),
-    num('order', 'Order', { min: 0, max: 999 })
-  ]
-};
-
 export const REDIRECT_SCHEMA = {
   label: 'Redirect',
   fields: [
@@ -210,8 +191,8 @@ export const REDIRECT_SCHEMA = {
 
 export const ROLES = {
   admin: { label: 'Administrator', can: ['*'] },
-  editor: { label: 'Content editor', can: ['dashboard', 'products', 'services', 'posts', 'categories', 'media', 'apps', 'pages', 'redirects'] },
-  sales: { label: 'Sales', can: ['dashboard', 'leads', 'leads.export'] }
+  editor: { label: 'Content editor', can: ['dashboard', 'products', 'services', 'posts', 'categories', 'media', 'pages', 'redirects'] },
+  sales: { label: 'Sales', can: ['dashboard', 'leads', 'leads.export', 'customers'] }
 };
 
 export const LEAD_STATUSES = [['new', 'New'], ['contacted', 'Contacted'], ['qualified', 'Qualified'], ['follow-up', 'Follow-up'], ['converted', 'Converted'], ['lost', 'Lost']];
@@ -264,7 +245,7 @@ export const SETTINGS_SCHEMAS = {
       num('mobileScrollPercent', 'Mobile: also show after scrolling this % of a page (0 = off)', { min: 0, max: 100 }), num('frequencyDays', 'Show at most once every N days', { min: 1, max: 365 }),
       t('title', 'Title', { max: 80 }), ta('description', 'Description', { max: 300 }), t('submitLabel', 'Button text', { max: 40 }), ta('successMessage', 'Success message', { max: 300 }),
       group('fields', 'Optional fields', [bool('businessName', 'Business name'), bool('country', 'Country'), bool('message', 'Message')]),
-      strings('excludePaths', 'Never show on these paths', { max: 100, maxItems: 30, help: 'Paths starting with these are excluded. /admin and /client are always excluded.' })]
+      strings('excludePaths', 'Never show on these paths', { max: 100, maxItems: 30, help: 'Paths starting with these are excluded. /admin is always excluded.' })]
   },
   seo: {
     label: 'SEO',

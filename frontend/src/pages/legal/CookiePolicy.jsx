@@ -12,7 +12,7 @@ const CookiePolicy = () => {
     >
       <p>
         This Cookie Policy explains how Reyven Technologies ("we", "us", or "our") uses cookies and
-        similar technologies on our website and our client portal. It should be read alongside our{' '}
+        similar technologies on our website. It should be read alongside our{' '}
         <a href="/privacy-policy">Privacy Policy</a>.
       </p>
 

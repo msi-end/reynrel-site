@@ -3,7 +3,6 @@ import axios from 'axios';
 // Same origin by default: the backend serves the site and the API. In development Vite proxies /api.
 export const BASE_URL = import.meta.env.VITE_API_URL || '/api';
 export const ADMIN_TOKEN_KEY = 'rv_admin_token';
-export const CLIENT_TOKEN_KEY = 'rv_client_token';
 
 export const publicApi = axios.create({ baseURL: BASE_URL });
 
@@ -35,4 +34,3 @@ function createAuthedApi(tokenKey, loginPath) {
 }
 
 export const adminApi = createAuthedApi(ADMIN_TOKEN_KEY, '/admin/login');
-export const clientApi = createAuthedApi(CLIENT_TOKEN_KEY, '/client/login');

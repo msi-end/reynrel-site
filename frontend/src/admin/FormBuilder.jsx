@@ -47,7 +47,7 @@ function FieldInput({ f, value, onChange, path, errors, ctx }) {
   const id = `f-${path.replace(/[^\w-]/g, '_')}`;
   const err = errors[path];
   const common = { id, 'aria-invalid': !!err || undefined };
-  const label = <span className="flex items-baseline justify-between gap-2"><span>{f.label}</span>{['text', 'textarea'].includes(f.type) && f.max <= 400 && <Counter value={value} max={f.max} />}</span>;
+  const label = <span className="flex items-baseline justify-between gap-2"><span>{f.label}{f.required && <span className="text-red-600" aria-hidden="true"> *</span>}</span>{['text', 'textarea'].includes(f.type) && f.max <= 400 && <Counter value={value} max={f.max} />}</span>;
   switch (f.type) {
     case 'text': case 'url': case 'image': case 'number': case 'color': case 'slug': case 'datetime': case 'icon': case 'select': case 'textarea': case 'markdown': case 'bool':
       if (f.type === 'bool') {
@@ -61,7 +61,7 @@ function FieldInput({ f, value, onChange, path, errors, ctx }) {
           </div>
         );
       }
-      return <Field label={label} htmlFor={id} help={f.help} error={err} required={f.required}><Scalar f={f} value={value} onChange={onChange} common={common} ctx={ctx} /></Field>;
+      return <Field label={label} htmlFor={id} help={f.help} error={err}><Scalar f={f} value={value} onChange={onChange} common={common} ctx={ctx} /></Field>;
     case 'strings': return <Field label={f.label} help={f.help} error={err}><StringList f={f} value={value || []} onChange={onChange} /></Field>;
     case 'list': return <ListEditor f={f} value={value || []} onChange={onChange} path={path} errors={errors} ctx={ctx} />;
     case 'group':

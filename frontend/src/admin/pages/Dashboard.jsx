@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { api, apiError, fmtDate } from '../api';
 import { useAuth } from '../auth';
 import { Btn, Card, Empty, ErrorBox, Loading, PageHeader, Pill, STATUS_TONE, Table, Td } from '../ui';
+import { renewalState } from '../customers';
 
 function Stat({ label, value, to, hint }) {
   const inner = (
@@ -44,7 +45,7 @@ export default function Dashboard() {
           Visitor analytics are not connected. Add your Google Analytics 4 ID in <Link to="/admin/settings/seo" className="font-medium text-rv-blue">SEO settings</Link> — it loads only for visitors who accept analytics cookies.
         </p>
       )}
-      <div className="mt-6 grid gap-6 lg:grid-cols-[1.6fr_1fr]">
+      <div className="mt-6 grid items-start gap-6 lg:grid-cols-[1.6fr_1fr]">
         {can('leads') && (
           <Card title="Latest leads" actions={<Link to="/admin/leads" className="text-sm text-rv-blue">View all</Link>}>
             {d.recentLeads.length ? (
@@ -62,6 +63,27 @@ export default function Dashboard() {
           </Card>
         )}
         <div className="space-y-6">
+          {d.renewals && (
+            <Card title="Renewals" actions={<Link to="/admin/customers?filter=due" className="text-sm text-rv-blue">All customers</Link>}>
+              {!d.renewals.customers ? (
+                <p className="px-5 py-4 text-sm text-slate-500">Add customers and their licence dates in <Link to="/admin/customers" className="font-medium text-rv-blue">Customers</Link> to see renewals due here.</p>
+              ) : !d.renewals.upcoming.length ? (
+                <p className="px-5 py-4 text-sm text-slate-500">No renewals due in the next 30 days.</p>
+              ) : (
+                <ul className="divide-y divide-slate-100 text-sm">
+                  {d.renewals.upcoming.map((r) => (
+                    <li key={r.licenceId} className="flex items-center justify-between gap-3 px-5 py-2.5">
+                      <Link to={`/admin/customers/${r.customerId}`} className="min-w-0">
+                        <span className="block truncate font-medium text-slate-800 hover:text-rv-blue">{r.business || r.customer}</span>
+                        <span className="block truncate text-xs text-slate-500">{r.productName}</span>
+                      </Link>
+                      <Pill tone={renewalState(r).tone}>{renewalState(r).label}</Pill>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </Card>
+          )}
           {can('leads') && d.leads.bySource.length > 0 && (
             <Card title="Leads by source">
               <ul className="divide-y divide-slate-100 text-sm">

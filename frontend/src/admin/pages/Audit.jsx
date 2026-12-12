@@ -9,7 +9,7 @@ export default function Audit() {
   useEffect(() => { setData(null); api.get('/admin/audit', { params: { page } }).then((r) => setData(r.data)).catch((e) => setError(apiError(e).message)); }, [page]);
   return (
     <>
-      <PageHeader title="Audit log" text="Who changed what, and when. The most recent 5,000 actions are kept." />
+      <PageHeader title="Activity log" text="Who changed what, and when. The most recent 5,000 actions are kept." />
       <ErrorBox>{error}</ErrorBox>
       <Card>
         {!data ? <Loading /> : (

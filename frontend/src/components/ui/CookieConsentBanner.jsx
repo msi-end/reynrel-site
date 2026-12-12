@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { CONSENT_KEY, initAnalytics } from '../../lib/analytics';
 
-// Analytics loads only after "Accept". Not shown in the admin or client panels.
+// Analytics loads only after "Accept". Not shown in the admin panel.
 export default function CookieConsentBanner() {
   const { pathname } = useLocation();
   const [visible, setVisible] = useState(false);
@@ -17,7 +17,7 @@ export default function CookieConsentBanner() {
     if (value === 'accepted') initAnalytics();
   };
 
-  if (!visible || /^\/(admin|client)(\/|$)/.test(pathname)) return null;
+  if (!visible || /^\/admin(\/|$)/.test(pathname)) return null;
 
   return (
     <div className="rv-site fixed inset-x-0 bottom-0 z-[60] p-3 sm:p-5" role="region" aria-label="Cookie consent">

@@ -19,9 +19,8 @@ const Users = lazy(() => import('./pages/Users'));
 const Audit = lazy(() => import('./pages/Audit'));
 const Backups = lazy(() => import('./pages/Backups'));
 const Account = lazy(() => import('./pages/Account'));
-const ClientsAdmin = lazy(() => import('../pages/admin/ClientsAdmin'));
-const ClientDetail = lazy(() => import('../pages/admin/ClientDetail'));
-const RenewalsAdmin = lazy(() => import('../pages/admin/RenewalsAdmin'));
+const Customers = lazy(() => import('./pages/Customers'));
+const CustomerDetail = lazy(() => import('./pages/CustomerDetail'));
 
 function Guard({ perm, children }) {
   const { can } = useAuth();
@@ -55,9 +54,10 @@ function Protected() {
           <Route path="audit" element={<Guard perm="*"><Audit /></Guard>} />
           <Route path="backups" element={<Guard perm="*"><Backups /></Guard>} />
           <Route path="account" element={<Account />} />
-          <Route path="clients" element={<Guard perm="*"><ClientsAdmin /></Guard>} />
-          <Route path="clients/:id" element={<Guard perm="*"><ClientDetail /></Guard>} />
-          <Route path="renewals" element={<Guard perm="*"><RenewalsAdmin /></Guard>} />
+          <Route path="customers" element={<Guard perm="customers"><Customers /></Guard>} />
+          <Route path="customers/:id" element={<Guard perm="customers"><CustomerDetail /></Guard>} />
+          <Route path="clients/*" element={<Navigate to="/admin/customers" replace />} />
+          <Route path="renewals" element={<Navigate to="/admin/customers?filter=due" replace />} />
           <Route path="*" element={<Navigate to="/admin" replace />} />
         </Routes>
       </Suspense>

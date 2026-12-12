@@ -12,10 +12,7 @@ import { db, initDb } from './db/lowdb.js';
 import adminAuthRoutes from './routes/adminAuth.routes.js';
 import adminRoutes from './routes/admin.routes.js';
 import publicRoutes from './routes/public.routes.js';
-import clientsRoutes from './routes/clients.routes.js';
-import renewalsRoutes from './routes/renewals.routes.js';
-import clientAuthRoutes from './routes/clientAuth.routes.js';
-import clientRoutes from './routes/client.routes.js';
+import customersRoutes from './routes/customers.routes.js';
 import leadsRoutes from './routes/leads.routes.js';
 import { renderPage, renderHtmlProduct, ssrAvailable, appShell, useDevServer, fixStack, FRONTEND_DIST } from './lib/ssr.js';
 import { customHtmlFile, PRODUCTS_SRC } from './lib/customPages.js';
@@ -59,11 +56,8 @@ app.use('/api/public', publicRoutes);
 app.get('/api/settings', (req, res) => res.json(publicSettings())); // used by older pages
 app.use('/api/leads', leadsRoutes);
 app.use('/api/admin', adminAuthRoutes);
-app.use('/api/admin/clients', clientsRoutes);
-app.use('/api/admin/renewals', renewalsRoutes);
+app.use('/api/admin/customers', customersRoutes);
 app.use('/api/admin', adminRoutes);
-app.use('/api/client', clientAuthRoutes);
-app.use('/api/client', clientRoutes);
 app.use('/api', (req, res) => res.status(404).json({ error: 'Not found' }));
 
 // ---- SEO files
@@ -118,8 +112,8 @@ app.get(/^\/products\/([a-z0-9-]+)\/?$/, async (req, res, next) => {
 if (DEV) app.use('/products', express.static(PRODUCTS_SRC, { index: false, redirect: false }));
 else app.use(express.static(FRONTEND_DIST, { index: false, redirect: false, maxAge: '1h' }));
 
-// Routes that exist only in the browser app (admin, client portal).
-const SPA_ONLY = /^\/(admin|client)(\/|$)/;
+// Routes that exist only in the browser app (the admin panel).
+const SPA_ONLY = /^\/admin(\/|$)/;
 
 app.get(/^(?!\/api\/).*/, async (req, res, next) => {
   const shell = await appShell(req.originalUrl);

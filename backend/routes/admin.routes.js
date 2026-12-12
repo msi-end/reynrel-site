@@ -8,8 +8,8 @@ import { db } from '../db/lowdb.js';
 import { requirePerm, requireAdmin } from '../middleware/auth.js';
 import { cmsRouter } from './cms.routes.js';
 import {
-  PRODUCT_SCHEMA, SERVICE_SCHEMA, POST_SCHEMA, CATEGORY_SCHEMA, APP_SCHEMA, REDIRECT_SCHEMA,
-  SETTINGS_SCHEMAS, PAGE_SEO_SCHEMA, ROLES, LEAD_STATUSES
+  PRODUCT_SCHEMA, SERVICE_SCHEMA, POST_SCHEMA, CATEGORY_SCHEMA, REDIRECT_SCHEMA,
+  SETTINGS_SCHEMAS, PAGE_SEO_SCHEMA, ROLES, LEAD_STATUSES, can
 } from '../../shared/cms-schema.js';
 import { validate, ValidationError } from '../lib/validate.js';
 import { audit } from '../lib/audit.js';
@@ -20,6 +20,7 @@ import { backupDb, listBackups, BACKUP_DIR } from '../lib/backup.js';
 import { hashPassword } from '../utils/password.js';
 import { CORE_PAGES } from '../db/seed/settings.js';
 import leadsAdmin from './leadsAdmin.routes.js';
+import { renewalSummary } from './customers.routes.js';
 
 const router = Router();
 const now = () => new Date().toISOString();
@@ -50,7 +51,6 @@ router.use('/categories', cmsRouter({
   collection: 'categories', schema: CATEGORY_SCHEMA, perm: 'categories',
   afterDelete(c) { for (const p of db.data.posts) p.categories = (p.categories || []).filter((id) => id !== c.id); }
 }));
-router.use('/apps', cmsRouter({ collection: 'androidApps', schema: APP_SCHEMA, perm: 'apps', unique: [] }));
 router.use('/redirects', cmsRouter({
   collection: 'redirects', schema: REDIRECT_SCHEMA, perm: 'redirects', unique: ['from'], titleKey: 'from', defaults: { code: '301', enabled: true },
   beforeSave(data) {
@@ -231,6 +231,7 @@ router.get('/dashboard', requirePerm('dashboard'), (req, res) => {
       published: db.data.posts.filter((p) => p.status === 'published').length, drafts: db.data.posts.filter((p) => ['draft', 'review'].includes(p.status)).length,
       recent: db.data.posts.slice().sort((a, b) => new Date(b.updatedAt) - new Date(a.updatedAt)).slice(0, 5).map((p) => ({ id: p.id, title: p.title, status: p.status, updatedAt: p.updatedAt }))
     },
+    renewals: can(req.admin.role, 'customers') ? renewalSummary() : null,
     analyticsConnected: !!db.data.settings.seo?.gaMeasurementId,
     statuses: LEAD_STATUSES
   });

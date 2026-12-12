@@ -5,9 +5,9 @@ import { useAuth } from '../auth';
 import { Btn, Card, ErrorBox, Field, Loading, Modal, PageHeader, Pill, Table, Td, inputCls, useToast } from '../ui';
 
 const ROLE_HELP = {
-  admin: 'Everything, including settings, users, leads deletion, audit log and backups.',
-  editor: 'Products, services, articles, categories, media, Android apps, page SEO and redirects. No access to leads.',
-  sales: 'Leads and partner inquiries: view, update status, assign, add notes and export. No content editing.'
+  admin: 'Everything, including settings, users, leads deletion, activity log and backups.',
+  editor: 'Products, services, articles, categories, media, page SEO and redirects. No access to leads.',
+  sales: 'Leads, partner inquiries and customers: update status, assign, add notes, export, record licences and renewals. No content editing.'
 };
 
 export default function Users() {

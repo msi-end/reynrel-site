@@ -29,7 +29,6 @@
 | BreadcrumbList | inner pages |
 | FAQPage | only where the FAQ is visible on the page |
 | ItemList | product and service index pages |
-| MobileApplication | /android-apps, for enabled apps |
 
 ## Local SEO (Assam / Guwahati / Nagaon)
 - The address in Admin → General settings is the real office (Guwahati) and appears in the footer,
@@ -52,12 +51,6 @@
 - Consistent entity facts (company name, location, products) across site, Google Business Profile and
   social profiles; listed in `sameAs`.
 - Avoid unverifiable superlatives — AI systems and reviewers discount them.
-
-## ASO (Android apps)
-Admin → Android apps stores listing copy within Google Play limits (title 30 characters on Play,
-short description 80, full description 4,000), feature graphic and screenshots, version and category.
-Research keywords with Play Console search terms and competitors' listings; Google Play has no keyword
-field, so use the words naturally in the title and descriptions. Ratings are shown only on Play.
 
 ## Measuring
 - Google Search Console + Bing Webmaster Tools (verification codes in Admin → SEO).

@@ -33,18 +33,5 @@ export function requirePerm(perm) {
   };
 }
 
-/** Administrators only (users, settings, clients, renewals). */
+/** Administrators only (users, settings, backups, audit log). */
 export const requireAdmin = requirePerm('*');
-
-export function requireClient(req, res, next) {
-  const token = extractToken(req);
-  if (!token) return res.status(401).json({ error: 'Missing token' });
-  try {
-    const payload = verifyToken(token);
-    if (payload.role !== 'client') return res.status(403).json({ error: 'Client access required' });
-    req.client = payload;
-    next();
-  } catch {
-    return res.status(401).json({ error: 'Invalid or expired token' });
-  }
-}

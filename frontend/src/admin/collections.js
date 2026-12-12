@@ -1,4 +1,4 @@
-import { APP_SCHEMA, CATEGORY_SCHEMA, DEFAULT_SECTION_ORDER, POST_SCHEMA, PRODUCT_SCHEMA, REDIRECT_SCHEMA, SERVICE_SCHEMA } from '@shared/cms-schema.js';
+import { CATEGORY_SCHEMA, DEFAULT_SECTION_ORDER, POST_SCHEMA, PRODUCT_SCHEMA, REDIRECT_SCHEMA, SERVICE_SCHEMA } from '@shared/cms-schema.js';
 
 const blankSections = () => DEFAULT_SECTION_ORDER.filter((t) => ['hero', 'intro', 'capabilities', 'features', 'benefits', 'useCases', 'pricing', 'faq', 'cta', 'related'].includes(t))
   .map((type) => ({ id: Math.random().toString(36).slice(2, 10), type, enabled: true, ...(type === 'pricing' ? { mode: 'inquiry' } : {}) }));
@@ -32,13 +32,6 @@ export const COLLECTIONS = {
     columns: [['description', 'Description']],
     preview: (x) => `/insights/category/${x.slug}`,
     blank: () => ({})
-  },
-  apps: {
-    label: 'Android apps (ASO)', single: 'app', perm: 'apps', schema: APP_SCHEMA, titleKey: 'name', reorder: true,
-    text: 'Store listing content for your Android apps, kept within Google Play limits. Only enabled apps appear on /android-apps.',
-    columns: [['category', 'Category'], ['enabled', 'On website']],
-    preview: () => '/android-apps',
-    blank: () => ({ enabled: false })
   },
   redirects: {
     label: 'Redirects', single: 'redirect', perm: 'redirects', schema: REDIRECT_SCHEMA, titleKey: 'from',

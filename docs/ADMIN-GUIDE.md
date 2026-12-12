@@ -16,6 +16,16 @@ Sign in at **/admin**. What you see depends on your role (Administrator, Content
 - Delete a lead only if it is spam or the person asks for their data to be removed (Administrators).
 - **Partner inquiries** is the same list filtered to partner program applications.
 
+## Customers and renewals
+
+- **Customers** holds the businesses that bought a product, with each product licence, its amount and
+  its renewal date. Customers do not sign in anywhere; this is an internal record.
+- Open a converted lead and choose **Create customer** to copy the contact details across.
+- The list shows who is due in the next 30 days or has expired. **Remind** opens WhatsApp with a
+  ready-written renewal message; nothing is sent automatically.
+- After a customer pays, choose **Renew** on the licence to move the renewal date forward one year.
+- The dashboard lists renewals due in the next 30 days.
+
 ## Content
 
 ### Products
@@ -44,18 +54,15 @@ There is deliberately no pricing or package module.
    date (it goes live within a minute of that time).
 The website hides the Insights section from search engines until at least one article is published.
 
-### Categories & tags, Media library, Android apps
+### Categories & tags, Media library
 - Category pages appear once they contain a published article. Rename/merge/remove tags under **Tags**.
 - Media: PNG, JPG, WebP, GIF, AVIF, PDF up to 5 MB. Always add alt text.
-- Android apps: store listing text within Google Play limits (30-character title on Play, 80-character
-  short description, 4,000-character full description). Enable "Show on the website" to list an app
-  on /android-apps.
 
 ## Website settings (Administrators)
 
 | Page | What it controls |
 | --- | --- |
-| Navigation & header | menu items, products/services dropdowns, header button |
+| Header & menu | menu items, products/services dropdowns, header button |
 | Footer | columns, links, legal links, theme |
 | Theme | logo and brand colours |
 | Lead popup | delay, exit intent, mobile scroll trigger, frequency, texts, optional fields, excluded pages |
@@ -64,12 +71,12 @@ The website hides the Insights section from search engines until at least one ar
 | Redirects | old URL → new URL (301 permanent / 302 temporary), with hit counts |
 | Customer proof | testimonials, customer names, case studies — only with permission; empty = hidden |
 | Partner program | show/hide the partner page, intro text, partner portal link |
-| General settings | company details, contact details, social links, form consent text |
+| Company, Contact, Social media, Form consent | company details, contact details, social links, form consent text |
 
 ## Users, audit log, backups (Administrators)
 - Create one account per person with the smallest role they need. New users must change their
   temporary password at first sign-in. Changing someone's role or password signs them out.
-- The **Audit log** shows who changed what and when (sign-ins, edits, exports, deletions).
+- The **Activity log** shows who changed what and when (sign-ins, edits, exports, deletions).
 - **Backups**: automatic daily backup plus before upgrades; "Back up now" before big changes;
   download a copy regularly and keep it somewhere safe — it contains customer data.
 
