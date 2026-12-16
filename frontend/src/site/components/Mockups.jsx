@@ -1,5 +1,8 @@
 import React from 'react';
-import { BarChart3, Boxes, ClipboardList, FileText, LayoutDashboard, Receipt, Search, Settings2, Users, Download, Printer, Plus, Wallet, HardHat } from 'lucide-react';
+import {
+  BarChart3, Boxes, ClipboardList, FileText, LayoutDashboard, Receipt, Search, Settings2, Users, Download, Printer, Plus, Wallet, HardHat,
+  Sparkles, WifiOff, Camera, CheckCircle2, ChefHat, QrCode, Ticket, CalendarDays
+} from 'lucide-react';
 import { cx } from './ui';
 
 // Product interface previews drawn in HTML/CSS (sharp at any size, no image weight).
@@ -320,9 +323,164 @@ export const ProfitLoss = (p) => <TableMock {...p} title="Reports — Profit & l
   cols={['', 'November', 'October']}
   rows={[['Net sales', inr(412600), inr(388200)], ['Cost of items', inr(96400), inr(91800)], ['Expenses incl. salaries', inr(221300), inr(214900)], ['Net profit', inr(94900), inr(81500)], ['Average bill', inr(742), inr(716)]]} />;
 
+// ---------- AI Plus and OutletOS modules ----------
+
+const DOT = { amber: 'bg-amber-400', blue: 'bg-rv-blue', rose: 'bg-rose-400', violet: 'bg-rv-violet', green: 'bg-emerald-500' };
+
+/** AI Plus "What to do today": the shop (BillingOS) or outlet (OutletOS) version. */
+function AiPlusToday({ className, outlet }) {
+  const tabs = outlet ? ['Today', 'Collect udhaar', 'Customers', 'Menu', 'Slow hours', 'Day close'] : ['Today', 'Collect money', 'Customers', 'Stock', 'Profit guard', 'Day close'];
+  const jobs = outlet ? [
+    ['amber', 'Collect udhaar', '₹6,850 from 4 customers · oldest bill 23 days', 'Remind on WhatsApp'],
+    ['blue', 'Regulars late for a visit', 'Priya S. comes every 14 days — last visit 24 days ago', 'Send message'],
+    ['rose', 'Priced below cost', 'Cold Coffee (Large): cost ₹96, price ₹90', 'Set ₹120'],
+    ['violet', 'Quiet hours', 'Tue–Thu, 3–5 pm: 40% below your average', 'Happy-hour idea']
+  ] : [
+    ['amber', 'Collect money', '₹1,12,400 due · 3 bills past their due date', 'Remind on WhatsApp'],
+    ['blue', 'Order today', '9 items from 3 suppliers, in whole packs', 'Send order'],
+    ['rose', 'Expiring in 15 days', '4 batches · suggested 15% off', 'Offer idea'],
+    ['violet', 'Buying price went up', 'Sunflower Oil 15 L: cost +₹120 since last bill', 'Update price']
+  ];
+  return (
+    <AppWindow title="AI Plus — What to do today" label={`AI Plus page listing today's jobs for ${outlet ? 'an outlet' : 'a shop'}: dues to collect, customers, ${outlet ? 'prices and quiet hours' : 'stock to order and prices'} (sample data)`} className={className}>
+      <div className="p-3.5">
+        <div className="flex items-center justify-between gap-2">
+          <div className="flex items-center gap-2"><Sparkles size={15} className="text-rv-violet" /><span className="text-[13px] font-semibold text-rv-ink">What to do today</span></div>
+          <span className="flex items-center gap-1 rounded-full bg-emerald-50 px-2 py-0.5 text-[9.5px] font-medium text-emerald-700"><WifiOff size={10} />Works offline</span>
+        </div>
+        <div className="mt-2.5 flex gap-1 overflow-hidden text-[10px]">
+          {tabs.map((t, i) => <span key={t} className={cx('whitespace-nowrap rounded-full px-2.5 py-1 font-medium', i === 0 ? 'bg-rv-ink text-white' : 'bg-rv-soft text-rv-slate')}>{t}</span>)}
+        </div>
+        <div className="mt-2.5 space-y-1.5">
+          {jobs.map(([tone, title, sub, action]) => (
+            <div key={title} className="flex items-center gap-2.5 rounded-lg border border-rv-line p-2">
+              <span className={cx('h-2 w-2 flex-none rounded-full', DOT[tone])} />
+              <div className="min-w-0 flex-1"><div className="text-[10.5px] font-semibold text-rv-ink">{title}</div><div className="truncate text-[9.5px] text-rv-muted">{sub}</div></div>
+              <span className="flex-none rounded-md bg-rv-soft px-2 py-1 text-[9.5px] font-medium text-rv-ink ring-1 ring-rv-line">{action}</span>
+            </div>
+          ))}
+        </div>
+        <div className="mt-2.5 flex flex-wrap justify-between gap-2 rounded-lg bg-rv-soft px-2.5 py-2 text-[10px] text-rv-muted">
+          <span>Day close · <b className="font-semibold text-rv-ink">{outlet ? inr(18640) : inr(48250)}</b> sales</span>
+          <span>Cash in drawer <b className="font-semibold text-rv-ink">{outlet ? inr(7420) : inr(21380)}</b></span>
+          <span className="text-emerald-700">Send to owner on WhatsApp</span>
+        </div>
+      </div>
+    </AppWindow>
+  );
+}
+export const AiPlus = (p) => <AiPlusToday {...p} />;
+export const AiPlusOutlet = (p) => <AiPlusToday {...p} outlet />;
+
+/** AI Plus online in BillingOS: a supplier bill photo read into a purchase entry. */
+export function BillReader({ className }) {
+  const lines = [['Basmati Rice 25 kg', '20 BAG', 1850], ['Sunflower Oil 15 L', '8 TIN', 2140], ['Toothpaste 150 g', '4 BOX → 48 PCS', 80]];
+  return (
+    <AppWindow title="Purchases — Read bill from photo" label="Supplier bill photo read by AI Plus online into a purchase entry to check and save (sample data)" className={className}>
+      <div className="grid gap-3 p-3.5 sm:grid-cols-[0.8fr_1.2fr]">
+        <div className="relative hidden rounded-lg bg-[#EEF0F5] p-3 sm:block">
+          <div className="-rotate-2 rounded-sm bg-white p-2.5 shadow-[0_8px_20px_-10px_rgba(18,24,51,.35)]">
+            <div className="text-[9px] font-bold text-rv-ink">ANNAPURNA FOODS</div>
+            <div className="text-[7.5px] text-rv-muted">GSTIN 18AAKFA2291M1Z3 · Bill AF/2291</div>
+            <div className="mt-2 space-y-1">{[80, 64, 72, 56, 68].map((w, i) => <div key={i} className="h-1 rounded bg-[#D9DCE5]" style={{ width: `${w}%` }} />)}</div>
+            <div className="mt-2 flex justify-end"><div className="h-1.5 w-1/3 rounded bg-[#BFC4D1]" /></div>
+          </div>
+          <span className="absolute bottom-2 left-2 flex items-center gap-1 rounded-md bg-white/90 px-1.5 py-0.5 text-[9px] font-medium text-rv-slate"><Camera size={10} />bill-photo.jpg</span>
+        </div>
+        <div className="min-w-0">
+          <div className="flex items-center justify-between gap-2">
+            <span className="text-[12px] font-semibold text-rv-ink">New purchase</span>
+            <span className="flex items-center gap-1 rounded-full bg-rv-violet-soft px-2 py-0.5 text-[9.5px] font-medium text-[#5B2BB5]"><Sparkles size={10} />Read by AI Plus online</span>
+          </div>
+          <div className="mt-2 grid grid-cols-3 gap-1.5 text-[9.5px]">
+            {[['Supplier', 'Annapurna Foods'], ['Bill no.', 'AF/2291'], ['Date', '12 Dec 2026']].map(([k, v]) => <div key={k} className="rounded-md border border-rv-line px-2 py-1"><div className="text-rv-muted">{k}</div><div className="truncate font-medium text-rv-ink">{v}</div></div>)}
+          </div>
+          <table className="mt-2 w-full text-[9.5px]">
+            <thead><tr className="border-b border-rv-line text-left text-rv-muted"><th className="py-1 font-medium">Matched product</th><th className="text-right font-medium">Qty</th><th className="text-right font-medium">Rate</th></tr></thead>
+            <tbody>{lines.map(([n, q, r]) => <tr key={n} className="border-b border-rv-line/70"><td className="py-1 pr-2 text-rv-ink">{n}</td><td className="text-right text-rv-slate">{q}</td><td className="text-right tabular-nums text-rv-ink">{inr(r)}</td></tr>)}</tbody>
+          </table>
+          <div className="mt-2 flex items-center justify-between gap-2 text-[9.5px]">
+            <span className="flex items-center gap-1 text-emerald-700"><CheckCircle2 size={11} />Paper total matches the entry</span>
+            <span className="rounded-md bg-rv-blue px-2 py-1 font-medium text-white">Check &amp; save</span>
+          </div>
+        </div>
+      </div>
+    </AppWindow>
+  );
+}
+
+/** OutletOS KOT & kitchen screen. */
+export function KitchenScreen({ className }) {
+  const cols = [
+    ['New', 'bg-rv-blue', [['KOT 41', 'Table 4 · Dine-in', ['2 × Paneer Butter Masala', '4 × Butter Naan', 'note: less spicy'], '1 min']]],
+    ['Preparing', 'bg-amber-400', [['KOT 39', 'Takeaway', ['1 × Veg Biryani', '2 × Cold Coffee (Large)'], '6 min'], ['KOT 38', 'Table 2 · Dine-in', ['3 × Masala Dosa'], '9 min']]],
+    ['Ready', 'bg-emerald-500', [['KOT 37', 'Delivery', ['2 × Chicken Roll', '1 × Lime Soda'], '12 min']]]
+  ];
+  return (
+    <AppWindow title="Kitchen screen" label="Kitchen screen with KOT tickets moving from new to preparing to ready (sample data)" className={className}>
+      <div className="grid grid-cols-3 gap-2 bg-[#F3F4F8] p-3">
+        {cols.map(([name, dot, tickets]) => (
+          <div key={name} className="min-w-0">
+            <div className="flex items-center gap-1.5 px-0.5 text-[10.5px] font-semibold text-rv-ink"><span className={cx('h-1.5 w-1.5 rounded-full', dot)} />{name}<span className="font-normal text-rv-muted">{tickets.length}</span></div>
+            <div className="mt-1.5 space-y-1.5">
+              {tickets.map(([no, where, items, age]) => (
+                <div key={no} className="rounded-lg bg-white p-2 shadow-[0_1px_2px_rgba(18,24,51,.08)] ring-1 ring-rv-line">
+                  <div className="flex items-center justify-between text-[10px]"><span className="flex items-center gap-1 font-semibold text-rv-ink"><ChefHat size={11} className="text-rv-muted" />{no}</span><span className="text-rv-muted">{age}</span></div>
+                  <div className="text-[9px] text-rv-muted">{where}</div>
+                  <div className="mt-1 space-y-0.5">{items.map((it) => <div key={it} className={cx('truncate text-[9.5px]', it.startsWith('note:') ? 'italic text-amber-700' : 'text-rv-ink')}>{it}</div>)}</div>
+                </div>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+    </AppWindow>
+  );
+}
+
+/** OutletOS Inventory & recipes: the stock usage report. */
+export const RecipeUsage = (p) => <TableMock {...p} title="Reports — Stock usage" heading="Stock usage" sub="This week · from recipes and stock entries" action="Export CSV" label="Stock usage report with stock used through recipes, other use and waste per item (sample data)"
+  cols={['Stock item', 'Sold (recipes)', 'Used', 'Wasted', 'In stock']}
+  rows={[['Paneer', '12.6 kg', '—', '0.4 kg', '4.7 kg'], ['Fresh cream', '5.1 L', '0.2 L', '0.3 L', <span key="c" className="font-medium text-amber-700">0.9 L · low</span>], ['Butter', '1.8 kg', '0.1 kg', '—', '1.2 kg'], ['Milk', '38 L', '2 L', '1.5 L', '12 L'], ['Burger buns', '146 pcs', '—', '6 pcs', '54 pcs']]}
+  foot={[['Consumed value', inr(38420)], ['Wasted value', inr(1960)]]} />;
+
+/** OutletOS QR menu on a guest's phone, next to the coupon and appointment modules. */
+export function QrMenu({ className }) {
+  const items = [['Cold Coffee', 'Regular · Large', 90, true], ['Masala Chai', '', 30, false], ['Veg Club Sandwich', '', 140, false], ['Chocolate Shake', '', 120, null]];
+  return (
+    <div role="img" aria-label="QR menu on a guest's phone with items, prices and a sold-out item, beside a coupon and an appointment (sample data)" className={cx('relative mx-auto flex max-w-[520px] items-center justify-center gap-4 py-2', className)}>
+      <div aria-hidden="true" className="w-[200px] flex-none rounded-[26px] border-[5px] border-rv-ink bg-white p-2.5 shadow-[0_32px_64px_-24px_rgba(18,24,51,.35)]">
+        <div className="flex items-center justify-between"><span className="text-[11px] font-bold text-rv-ink">Brew &amp; Bite</span><QrCode size={13} className="text-rv-muted" /></div>
+        <div className="mt-1.5 flex gap-1 text-[8.5px]">{['All', 'Coffee', 'Tea', 'Snacks'].map((t, i) => <span key={t} className={cx('rounded-full px-1.5 py-0.5', i === 0 ? 'bg-rv-ink text-white' : 'bg-rv-soft text-rv-slate')}>{t}</span>)}</div>
+        <div className="mt-2 space-y-1.5">
+          {items.map(([n, opt, pr, added]) => (
+            <div key={n} className={cx('flex items-center gap-2 rounded-lg p-1.5', added ? 'bg-rv-blue-soft ring-1 ring-rv-blue/30' : 'ring-1 ring-rv-line', added === null && 'opacity-60')}>
+              <span className="h-7 w-7 flex-none rounded-md bg-gradient-to-br from-[#F6E7D8] to-[#EBD3BD]" />
+              <span className="min-w-0 flex-1"><span className="block truncate text-[9.5px] font-medium text-rv-ink">{n}</span><span className="block text-[8.5px] text-rv-muted">{added === null ? 'Currently Unavailable' : opt || inr(pr)}</span></span>
+              {added !== null && <span className={cx('rounded px-1.5 py-0.5 text-[8px] font-semibold', added ? 'bg-rv-blue text-white' : 'text-rv-blue ring-1 ring-rv-blue/40')}>{added ? '1' : 'ADD'}</span>}
+            </div>
+          ))}
+        </div>
+        <div className="mt-2 flex justify-between rounded-lg bg-rv-ink px-2 py-1.5 text-[9px] font-medium text-white"><span>My list · 1 item</span><span>{inr(90)}</span></div>
+      </div>
+      <div aria-hidden="true" className="hidden w-[190px] space-y-3 sm:block">
+        <div className="rounded-xl border border-rv-line bg-white p-3 shadow-[0_20px_40px_-24px_rgba(18,24,51,.3)]">
+          <div className="flex items-center gap-1.5 text-[10.5px] font-semibold text-rv-ink"><Ticket size={12} className="text-rv-violet" />Coupon HAPPY20</div>
+          <div className="mt-1 text-[9.5px] leading-snug text-rv-muted">20% off, up to ₹100 · Tue–Thu, 3–5 pm · min. bill ₹200</div>
+        </div>
+        <div className="rounded-xl border border-rv-line bg-white p-3 shadow-[0_20px_40px_-24px_rgba(18,24,51,.3)]">
+          <div className="flex items-center gap-1.5 text-[10.5px] font-semibold text-rv-ink"><CalendarDays size={12} className="text-rv-blue" />Appointments · Sat</div>
+          {[['11:00', 'Hair Spa · Anil'], ['12:30', 'Global colour · Meena'], ['15:00', 'Facial · Meena']].map(([t, w]) => <div key={t} className="mt-1 flex gap-2 text-[9.5px]"><span className="tabular-nums text-rv-muted">{t}</span><span className="truncate text-rv-ink">{w}</span></div>)}
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export const MOCKUPS = {
   billing: BillingDashboard, invoice: InvoiceDoc, stock: StockTable, consumption: ConsumptionPOS, docgen: DocGenEditor, construction: ConstructionBoard,
-  ledger: Ledger, purchases: Purchases, gst: GstReport, expenses: Expenses, customer: CustomerProfile, projects: ProjectList, 'project-expenses': ExpenseLog, items: Templates, documents: SavedDocs, pnl: ProfitLoss
+  ledger: Ledger, purchases: Purchases, gst: GstReport, expenses: Expenses, customer: CustomerProfile, projects: ProjectList, 'project-expenses': ExpenseLog, items: Templates, documents: SavedDocs, pnl: ProfitLoss,
+  aiplus: AiPlus, 'aiplus-outlet': AiPlusOutlet, billread: BillReader, kitchen: KitchenScreen, recipes: RecipeUsage, qrmenu: QrMenu
 };
 
 export function Mockup({ name, className }) {

@@ -44,7 +44,7 @@ Handwritten bill books and spreadsheets are familiar, cheap and need no training
 3. Each sale and payment updates the customer's balance.
 4. Reports for GST returns are produced from the same data.
 
-Our [General Billing Software](/products/billing-software) is one example of this approach: counter billing, GST invoices and inventory share one set of data.
+Our billing software, [BillingOS](/products/billing-software), is one example of this approach: counter billing, GST invoices and inventory share one set of data.
 
 ## What to check before switching
 
@@ -90,7 +90,7 @@ Pick your five highest-selling services or dishes, write down the materials each
 
 ## Where software helps
 
-Software can deduct materials automatically with every bill and produce the comparison for you. Material consumption and wastage tracking are in development in our [Consumption Management Software](/products/consumption-management); billing, customers, expenses and profit reports are available today.
+Software can deduct materials automatically with every bill, so the stock record shows what should be left and a count shows what is. In [OutletOS](/products/consumption-management) each product can have a recipe: every bill uses up its materials, waste and counts are recorded, and the stock usage report shows what each item used.
 
 <!-- TODO before publishing: add a worked example with realistic numbers from a real salon or restaurant (with permission); cite sources for any industry wastage figures. -->`),
     seo: { title: 'What Is Consumption-Based Inventory Management?', description: 'How salons, restaurants and service businesses track the materials each sale uses, and what expected-versus-actual usage reveals.', canonical: '', ogImage: '', noindex: false }
@@ -103,10 +103,10 @@ Software can deduct materials automatically with every bill and produce the comp
     content: plan(`## Outline\n\n- Why stock problems hurt cash flow\n- Setting reorder levels for fast movers\n- Cycle counts versus full stock-takes\n- Finding and clearing dead stock\n- Recording purchases and returns correctly\n- How [billing software with inventory](/products/billing-software) keeps stock updated with each sale`) }),
   draft({ title: 'How Restaurants Can Track Food Consumption', slug: 'how-restaurants-can-track-food-consumption', categories: ['restaurant-technology', 'consumption-management'], tags: ['restaurant', 'food cost'],
     excerpt: 'Recipes, standard portions and weekly counts: a practical approach to knowing your food cost.',
-    content: plan(`## Outline\n\n- Food cost and why it drifts\n- Standard recipes and portion sizes\n- Weekly counts of key ingredients\n- Recording wastage with reasons\n- Comparing expected and actual usage\n- Where [consumption management software](/products/consumption-management) fits (note: consumption tracking is in development)`) }),
+    content: plan(`## Outline\n\n- Food cost and why it drifts\n- Standard recipes and portion sizes\n- Weekly counts of key ingredients\n- Recording wastage with reasons\n- Comparing expected and actual usage\n- Where recipe-based stock in [OutletOS](/products/consumption-management) fits`) }),
   draft({ title: 'How Salons Can Control Product Wastage', slug: 'how-salons-can-control-product-wastage', categories: ['salon-management-software', 'consumption-management'], tags: ['salon', 'wastage'],
     excerpt: 'Colour, shampoo and treatment products are a real cost. Simple ways to measure and reduce waste.',
-    content: plan(`## Outline\n\n- Where salon products are lost: over-mixing, spills, expiry, untracked use\n- Measuring product per service\n- Backbar versus retail stock\n- Staff habits and training\n- Simple weekly tracking sheet\n- Software support (consumption tracking in development in our product)`) }),
+    content: plan(`## Outline\n\n- Where salon products are lost: over-mixing, spills, expiry, untracked use\n- Measuring product per service\n- Backbar versus retail stock\n- Staff habits and training\n- Simple weekly tracking sheet\n- Software support: recipes per service in [OutletOS](/products/consumption-management)`) }),
   draft({ title: 'How Small Businesses Can Automate Daily Operations', slug: 'how-small-businesses-can-automate-daily-operations', categories: ['business-automation', 'business-productivity'], tags: ['automation'],
     excerpt: 'Reminders, reports and documents: the repetitive work worth automating first.',
     content: plan(`## Outline\n\n- Listing the tasks you repeat every day or week\n- Payment reminders\n- Daily sales summaries\n- Document generation from templates ([DocGen](/products/docgen))\n- When automation is not worth it\n- Starting small: one process at a time ([business automation services](/services/business-automation))`) }),

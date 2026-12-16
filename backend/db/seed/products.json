@@ -1,10 +1,10 @@
 [
   {
-    "name": "General Billing Software",
+    "name": "BillingOS",
     "slug": "billing-software",
-    "tagline": "Billing, GST invoicing and inventory in one system",
-    "shortDescription": "Manage sales, purchases, inventory, invoices, suppliers and customers from one organized system.",
-    "fullDescription": "Bill walk-in customers on a fast counter, raise GST invoices for business buyers, keep stock and purchases in order and know exactly who owes you what — on your own PC, with or without internet.",
+    "tagline": "Billing, GST invoicing, stock and AI Plus in one system",
+    "shortDescription": "Billing and GST invoicing software for Indian shops and businesses: counter billing, tax invoices, stock, purchases, customer credit and AI Plus, a daily to-do list from your own bills.",
+    "fullDescription": "BillingOS bills walk-in customers on a fast counter and raises GST tax invoices for business buyers from the same system. Switch on stock, warehouses, purchases, business documents and barcode labels when you need them. AI Plus reads your own bills and tells you what to do today — who to collect from, what to order and where profit is slipping. It runs on your own PC, with or without internet.",
     "category": "Billing Software",
     "tier": "primary",
     "status": "published",
@@ -18,40 +18,56 @@
       },
       {
         "title": "Fewer billing errors",
-        "description": "Tax, totals, due dates and numbering are worked out for you."
+        "description": "Tax, totals, units, due dates and numbering are worked out for you."
       },
       {
-        "title": "Clear view of money owed",
-        "description": "Customer and vendor balances always match the bills."
+        "title": "Money owed, always clear",
+        "description": "Customer and supplier balances match the bills, and AI Plus lists who to collect from."
       },
       {
         "title": "Less month-end work",
-        "description": "GST and sales data are ready when your accountant asks."
+        "description": "GSTR-1, GSTR-3B and registers are ready when your accountant asks."
       }
     ],
     "features": [
       {
-        "title": "Billing and invoicing",
+        "title": "POS counter billing and GST tax invoices",
         "status": "available"
       },
       {
-        "title": "Inventory management",
+        "title": "AI Plus: what to do today, worked out offline",
         "status": "available"
       },
       {
-        "title": "Purchase and sales tracking",
+        "title": "Inventory with batches, expiry and two units",
         "status": "available"
       },
       {
-        "title": "Warehouse and stock transfers",
+        "title": "Customer credit, receipts and WhatsApp reminders",
         "status": "available"
       },
       {
-        "title": "Payment management",
+        "title": "GSTR-1, GSTR-3B and business reports",
         "status": "available"
       },
       {
-        "title": "Business reports",
+        "title": "Purchases and supplier payments",
+        "status": "available"
+      },
+      {
+        "title": "Warehouses and stock transfers",
+        "status": "available"
+      },
+      {
+        "title": "Quotations, orders, credit and debit notes",
+        "status": "available"
+      },
+      {
+        "title": "Phones and tablets over the shop Wi-Fi",
+        "status": "available"
+      },
+      {
+        "title": "AI Plus online: read supplier bills from a photo (optional)",
         "status": "available"
       }
     ],
@@ -59,40 +75,55 @@
       {
         "icon": "Store",
         "title": "Retail Stores",
-        "description": "Kirana, general, electronics and hardware stores need a counter that keeps up with the queue and accounts that stay correct at the end of the day."
+        "description": "Kirana, general, electronics and hardware stores need a counter that keeps up with the queue, stock that matches the shelf and accounts that are right at the end of the day."
       },
       {
         "icon": "Truck",
         "title": "Distributors",
-        "description": "Distributors and wholesalers invoice other businesses, give credit, move stock between locations and answer to GST every month."
+        "description": "Distributors and wholesalers sell in boxes and pieces, invoice other businesses with dispatch details, give credit, move stock between locations and answer to GST every month."
+      },
+      {
+        "icon": "Pill",
+        "title": "Pharmacies",
+        "description": "Medical stores buy in batches with expiry dates, bill with HSN-wise GST and need to know what is expiring before it is too late to return it."
       }
     ],
     "industries": [
       {
         "icon": "Store",
-        "title": "Retail stores",
-        "description": "Kirana, general, electronics and hardware stores that need a quick counter and clean GST bills."
+        "title": "Kirana & general stores",
+        "description": "Barcode billing, thermal receipts, udhar khata and low-stock alerts."
+      },
+      {
+        "icon": "ShoppingCart",
+        "title": "Supermarkets & mini-marts",
+        "description": "Several counters on the shop network, hold and resume, supplier purchases."
       },
       {
         "icon": "Truck",
         "title": "Distributors & wholesalers",
-        "description": "Businesses that invoice other businesses, give credit and track dispatch and payments."
+        "description": "Tax invoices with dispatch details, boxes and pieces, credit and receipts."
       },
       {
         "icon": "Pill",
         "title": "Pharmacies",
-        "description": "HSN-wise GST invoices, customer credit and stock alerts."
+        "description": "Batch and expiry tracking, HSN-wise GST invoices and stock value."
+      },
+      {
+        "icon": "Plug",
+        "title": "Electronics & hardware",
+        "description": "GST invoices with HSN, quotations and part-payments against bills."
       },
       {
         "icon": "Wrench",
         "title": "Service providers",
-        "description": "SAC-coded service invoices, quotations and payment receipts."
+        "description": "SAC-coded invoices, quotations, proforma invoices and payment receipts."
       }
     ],
     "faqs": [
       {
         "q": "Does it work without internet?",
-        "a": "Yes. It is an offline-first desktop application. The server runs on your own PC, so billing, invoices, ledgers and reports work without internet. It can also be set up on your shop network or a cloud server."
+        "a": "Yes. BillingOS is an offline-first desktop application. Its server runs on your own PC, so billing, invoices, ledgers, reports and the AI Plus page work without internet. It can also be set up on your shop network or a cloud server."
       },
       {
         "q": "Can I use it for both counter billing and GST invoices?",
@@ -100,18 +131,34 @@
       },
       {
         "q": "Is inventory included?",
-        "a": "Inventory & Stock, Warehouses, Purchases & Vendors and barcode labels are optional modules. They are switched off by default and can be turned on in Settings when you need them."
+        "a": "Inventory & Stock, Warehouses, Purchases & Vendors and barcode labels are optional modules. They are switched off by default and can be turned on in Settings when you need them. With them on you get a stock register, batch and expiry tracking, a second unit per product (for example 1 BOX = 24 PCS) and case barcode labels."
+      },
+      {
+        "q": "What is AI Plus?",
+        "a": "AI Plus is a page in BillingOS that reads your own bills and lists what to do today: money to collect, customers who are late or have stopped coming, what to order, stock that is expiring or not selling, items sold below cost, slow hours, a staff check and the day-close summary. It is worked out on your own computer and needs no internet. AI Plus online is optional and adds AI answers, offer ideas, payment risk and reading supplier bills from a photo."
+      },
+      {
+        "q": "What does AI Plus online send out of my shop?",
+        "a": "Totals and summaries only. Customers appear as numbers, never with names or phone numbers, and a bill photo is sent only when you choose to read one. If AI Plus online cannot be reached, only the AI buttons stop — billing carries on as normal."
       },
       {
         "q": "Does it prepare GST returns?",
-        "a": "It prepares GSTR-1 (B2B, B2C, credit notes, rate-wise and HSN) and GSTR-3B (output tax against input tax credit) reports with CSV export for filing."
+        "a": "It prepares GSTR-1 (B2B, B2C, credit notes, rate-wise and HSN) and GSTR-3B (output tax against input tax credit) figures, with Sales and Purchase Registers you can download for filing."
+      },
+      {
+        "q": "Does it create e-invoices or e-way bills?",
+        "a": "Not in the current version. You can record e-way bill, LR and vehicle numbers on an invoice, and it prepares the GST figures you file."
+      },
+      {
+        "q": "Can I use it on a phone or tablet?",
+        "a": "Yes. Other counters, phones and tablets can open BillingOS over the shop Wi-Fi, and it can be installed as an app with its own icon. Phones get a touch layout, and bills can be shared as a PDF on WhatsApp."
       },
       {
         "q": "Can I control what my staff can see?",
-        "a": "Yes. Admin, Manager, Employee and Cashier roles come with default permissions that you can change per user, along with login hours."
+        "a": "Yes. Admin, Manager, Employee and Cashier roles come with default permissions that you can change per user, along with login hours. Only managers and admins can edit, void, delete or back-date bills."
       }
     ],
-    "logo": "",
+    "logo": "/assets/products/billingos.svg",
     "thumbnail": "",
     "banner": "",
     "bannerAlt": "",
@@ -122,13 +169,14 @@
         "id": "hero",
         "type": "hero",
         "enabled": true,
-        "eyebrow": "General Billing Software",
-        "title": "Billing, GST invoicing and inventory in one organized system.",
-        "text": "Bill walk-in customers on a fast counter, raise GST invoices for business buyers, keep stock and purchases in order and know exactly who owes you what — on your own PC, with or without internet.",
+        "eyebrow": "BillingOS",
+        "title": "Bill faster, stay GST-ready and know what to do today.",
+        "text": "BillingOS bills walk-in customers on a fast counter and raises GST tax invoices for business buyers from the same system. Switch on stock, warehouses, purchases, business documents and barcode labels when you need them. AI Plus reads your own bills and tells you what to do today — who to collect from, what to order and where profit is slipping. It runs on your own PC, with or without internet.",
         "points": [
           "Works offline on your own PC",
           "GSTR-1 and GSTR-3B ready",
-          "Retail, B2B or both"
+          "Retail, B2B or both",
+          "AI Plus: what to do today"
         ],
         "visual": "billing"
       },
@@ -152,7 +200,7 @@
           },
           {
             "title": "Stock you are never sure about",
-            "description": "Items run out before you notice, or sit unsold."
+            "description": "Items run out before you notice, expire on the shelf or sit unsold."
           },
           {
             "title": "Credit that slips",
@@ -167,8 +215,16 @@
             "description": "Payments received do not clearly close specific bills."
           },
           {
+            "title": "Boxes on the bill, pieces on the shelf",
+            "description": "Wholesale and retail quantities counted in different units."
+          },
+          {
             "title": "Stock in several places",
             "description": "Godown and shop stock kept in different registers."
+          },
+          {
+            "title": "Problems found too late",
+            "description": "Overdue payments, slow stock and below-cost sales hide in reports nobody opens."
           }
         ]
       },
@@ -181,34 +237,63 @@
         "groups": [
           {
             "title": "Billing and invoicing",
-            "description": "Three billing screens share one engine: a keyboard-driven POS for the counter, Standard Billing for everyday GST invoices and Advanced Billing with buyer’s order, dispatch and delivery details.",
+            "description": "Three billing screens share one engine: a POS for the counter, Standard Billing for everyday GST invoices and Advanced Billing with buyer’s order, dispatch and delivery details.",
             "points": [
+              "POS with product cards or a list, barcode scanning, hold and resume",
+              "Cash, UPI QR, card, credit and split payments",
               "CGST/SGST or IGST worked out from the buyer’s state",
               "Normal, Classic, Tally Standard and Tally Professional templates",
               "Payment terms with automatic due dates",
-              "Barcode scanning, hold bills and split payments with UPI QR"
+              "Long bills across pages with carried-forward totals"
             ],
             "status": "available",
             "visual": "invoice"
           },
           {
-            "title": "Inventory and warehouses",
+            "title": "AI Plus — what to do today",
+            "description": "One page that reads your own bills and lists the day’s jobs, the most valuable first. It is worked out on your computer, so it works without internet.",
+            "points": [
+              "Collect money: who owes, how late, with a WhatsApp reminder in English or Hindi",
+              "Customers who are late for their usual visit, and customers who stopped coming",
+              "Order today, grouped by supplier in whole packs; expiring and slow-moving stock",
+              "Profit guard: sales below cost, buying prices that went up, thin margins",
+              "Slow hours, a staff check and the day-close summary for the owner"
+            ],
+            "status": "available",
+            "visual": "aiplus"
+          },
+          {
+            "title": "AI Plus online (optional)",
+            "description": "With an AI Plus subscription, BillingOS connects to the AI Plus server for the jobs that need AI. Only totals leave the shop — never customer names or phone numbers — and billing keeps working if the connection drops.",
+            "points": [
+              "Read a supplier bill from a photo or PDF into a purchase you check and save",
+              "Payment risk per customer, with reminders written by AI",
+              "Offer ideas for expiring stock, slow items and quiet hours",
+              "Ask AI about your business, and tips for today with weather and festivals"
+            ],
+            "status": "available",
+            "visual": "billread"
+          },
+          {
+            "title": "Inventory, units and batches",
             "description": "Switch on the inventory modules when you need them. Stock moves with every sale, purchase, return and adjustment.",
             "points": [
-              "Current stock, average buying price and stock value",
-              "Warehouse-wise stock and stock transfers",
-              "Low-stock alerts per product and per location",
-              "Stock adjustments with reasons and a full ledger"
+              "Stock register: stock value, low, out of stock and expiring batches",
+              "A second unit per product — 1 BOX = 24 PCS — on every bill and purchase",
+              "Track by batch with expiry; the earliest expiry is picked for you",
+              "Case barcode labels that add a whole case in one scan",
+              "Warehouse-wise stock, transfers and low-stock alerts per location",
+              "Adjustments with reasons and a full stock history"
             ],
             "status": "available",
             "visual": "stock"
           },
           {
             "title": "Purchases and suppliers",
-            "description": "Purchase entries update stock and costs automatically, and vendor payments settle bills in order.",
+            "description": "Purchase entries update stock and costs automatically, and supplier payments settle bills in order.",
             "points": [
               "Purchase register bill-wise or item-wise",
-              "Vendor ledger with payable and advances",
+              "Supplier ledger with payable and advances",
               "Input tax credit kept by tax head for GSTR-3B",
               "Edit, cancel or delete with stock and ledger kept correct"
             ],
@@ -244,7 +329,8 @@
             "points": [
               "GSTR-1 and GSTR-3B side by side",
               "Sales and purchase registers with Excel-ready CSV",
-              "Profit, top products, top customers and payments due"
+              "Profit, top products, top customers and payments due",
+              "Stock by reason: damaged, expired, theft and more"
             ],
             "status": "available",
             "visual": "gst"
@@ -260,7 +346,7 @@
         "steps": [
           {
             "title": "Add products",
-            "description": "Products with HSN, GST rate, prices and opening stock — imported or added."
+            "description": "Products with HSN, GST rate, units, prices and opening stock — imported or added."
           },
           {
             "title": "Record purchases",
@@ -273,6 +359,10 @@
           {
             "title": "Collect payments",
             "description": "Receipts settle bills; dues and advances stay correct."
+          },
+          {
+            "title": "Act on AI Plus",
+            "description": "Each day: who to collect from, what to order, what to fix."
           },
           {
             "title": "Review and file",
@@ -296,8 +386,10 @@
         "extras": [
           "Staff roles and permissions with login hours",
           "Works on desktop, tablet and phone over the shop network",
-          "One-click database backup",
-          "Thermal 2\" / 3\" and A4 printing"
+          "Automatic daily backup and one-click restore",
+          "Thermal 2\" / 3\" and A4 printing",
+          "Tested with five years of a busy shop’s bills",
+          "Privacy mode hides amounts on screen"
         ]
       },
       {
@@ -333,7 +425,7 @@
         "id": "cta",
         "type": "cta",
         "enabled": true,
-        "title": "See General Billing Software with your own workflow",
+        "title": "See BillingOS with your own workflow",
         "text": "Book a free demo. We will show the parts that matter to your business and answer your questions.",
         "buttonLabel": "Request a demo"
       },
@@ -365,8 +457,8 @@
       "nav": []
     },
     "seo": {
-      "title": "Billing & Inventory Software with GST Invoicing",
-      "description": "Offline-first billing software for Indian retail and B2B businesses: POS billing, GST tax invoices, inventory, purchases, warehouses, customer ledger and GSTR-1 / GSTR-3B reports.",
+      "title": "BillingOS — Billing, GST Invoicing & Inventory Software",
+      "description": "Offline-first billing software for Indian shops and businesses: POS billing, GST invoices, inventory, purchases, customer credit, GSTR-1/3B and AI Plus.",
       "keywords": "",
       "canonical": "",
       "ogImage": "",
@@ -379,11 +471,11 @@
     }
   },
   {
-    "name": "Consumption Management Software",
+    "name": "OutletOS",
     "slug": "consumption-management",
-    "tagline": "Consumption-based billing for salons, restaurants and cafés",
-    "shortDescription": "Understand material consumption, monitor wastage and gain better visibility into operational costs.",
-    "fullDescription": "Built for businesses that consume materials as they sell — salons, restaurants and cafés. Bill fast, know your regular customers, record expenses and salaries, and see your real profit. Material consumption and wastage tracking are being added next.",
+    "tagline": "Point of sale for salons, restaurants and cafés — with recipe-based stock",
+    "shortDescription": "Touch-first billing for salons, restaurants, cafés and beverage shops, with KOT, QR menu, appointments, recipe-based stock and wastage, expenses, staff and AI Plus.",
+    "fullDescription": "OutletOS is built around the bill, not the stockroom. Bill fast on a touch screen, recognise regular customers, send orders to the kitchen, book appointments and collect udhaar. Switch on Inventory & recipes and every bill uses up its ingredients or products automatically, so you see what each item really costs and where stock is wasted. Expenses and salaries flow into real profit, and AI Plus lists what to do today.",
     "category": "Consumption Management",
     "tier": "primary",
     "status": "published",
@@ -393,15 +485,15 @@
     "benefits": [
       {
         "title": "Shorter queues",
-        "description": "One touch screen with your popular items up front."
+        "description": "One touch screen with your popular items up front, and orders sent straight to the kitchen."
       },
       {
         "title": "Regulars recognised",
         "description": "Visit history and dues on every bill."
       },
       {
-        "title": "Profit, not just sales",
-        "description": "Expenses and salaries flow into the numbers."
+        "title": "Know what each item costs",
+        "description": "Recipes use up stock with every bill and show the material cost per item."
       },
       {
         "title": "Reliable at rush hour",
@@ -414,7 +506,23 @@
         "status": "available"
       },
       {
-        "title": "Customers, credit and visit history",
+        "title": "Recipes that use up stock with every bill",
+        "status": "available"
+      },
+      {
+        "title": "KOT and kitchen screen",
+        "status": "available"
+      },
+      {
+        "title": "QR menu, queue tokens and appointments",
+        "status": "available"
+      },
+      {
+        "title": "AI Plus: what to do today",
+        "status": "available"
+      },
+      {
+        "title": "Customers, udhaar and visit history",
         "status": "available"
       },
       {
@@ -422,60 +530,69 @@
         "status": "available"
       },
       {
-        "title": "Expected versus actual material usage",
-        "status": "planned"
+        "title": "Stock in, usage, waste and counts",
+        "status": "available"
       },
       {
-        "title": "Wastage monitoring",
-        "status": "planned"
-      },
-      {
-        "title": "Consumption cost reports",
-        "status": "planned"
+        "title": "Variants and coupons",
+        "status": "available"
       }
     ],
     "useCases": [
       {
         "icon": "Scissors",
         "title": "Salons",
-        "description": "Salons sell services, use products on every client and pay staff in different ways. You need fast billing and a clear picture of what each day really earns."
+        "description": "Salons sell services, use products on every client and pay staff in different ways. OutletOS books appointments, bills services, tracks the colour and shampoo each service uses and works out commission."
       },
       {
         "icon": "UtensilsCrossed",
         "title": "Restaurants",
-        "description": "Restaurants and cafés run on speed at the counter and thin margins in the kitchen. Billing has to be quick, and costs have to be visible."
+        "description": "Restaurants run on speed at the counter and thin margins in the kitchen. Orders go to the kitchen screen, tables stay open as running bills, and recipes show what every dish really costs."
+      },
+      {
+        "icon": "Coffee",
+        "title": "Cafés & beverage shops",
+        "description": "Cafés and juice bars sell the same items in different sizes, all day. Variants, a QR menu, coupons for quiet hours and quick UPI payments keep the counter moving."
       }
     ],
     "industries": [
       {
         "icon": "Scissors",
         "title": "Salons & beauty parlours",
-        "description": "Services, staff “served by”, commission and regular clients."
+        "description": "Services, appointments, stylists, commission and regular clients."
       },
       {
         "icon": "UtensilsCrossed",
         "title": "Restaurants",
-        "description": "Dine-in, takeaway, table numbers and running bills."
+        "description": "KOT to the kitchen, tables, dine-in, takeaway and delivery."
       },
       {
         "icon": "Coffee",
         "title": "Cafés & beverage shops",
-        "description": "Quick touch billing with item notes and popular items."
+        "description": "Quick touch billing, sizes like Regular / Large, and a QR menu."
       },
       {
         "icon": "CakeSlice",
         "title": "Bakeries & food counters",
-        "description": "Photos, categories and fast checkout on any device."
+        "description": "Photos, categories, recipes and fast checkout on any device."
       }
     ],
     "faqs": [
       {
         "q": "Which businesses is it for?",
-        "a": "Salons, beauty parlours, restaurants, cafés, beverage shops and similar businesses that sell services or prepared items."
+        "a": "Salons, beauty parlours, restaurants, cafés, juice and beverage shops, bakeries and similar businesses that sell services or prepared items. Picking your business type switches on a sensible set of modules and sets the colours and words to suit it."
       },
       {
-        "q": "Can I track material consumption and wastage today?",
-        "a": "Not yet. Billing, customers, expenses, staff and reports are available now. Consumption per service, expected versus actual usage and wastage monitoring are in development."
+        "q": "Can it track material consumption and wastage?",
+        "a": "Yes, with the Inventory & recipes module. Add the stock you use (milk, paneer, buns, hair colour…) and give each product or variant a recipe; every bill then uses it up automatically, and voids and returns put it back. Record stock in, usage, waste and physical counts; a count sets the stock to what is really there and the difference stays in the item’s history. The stock usage report shows, per item, what was bought, sold through recipes, used and wasted, with the value of what was consumed."
+      },
+      {
+        "q": "Which modules can I switch on?",
+        "a": "KOT & kitchen screen, variants, queue / tokens, inventory & recipes, coupons, QR menu, appointments and AI Plus, next to customers and credit, expenses, employees and reports. You can change them any time in Settings."
+      },
+      {
+        "q": "What is AI Plus?",
+        "a": "A daily helper page that turns your own bills into a short to-do list: udhaar to collect, regulars who are late or lost, menu or service items selling more or less than before, items priced below cost, slow hours, staff figures and the day close. It works fully offline. AI Plus online is optional and adds Ask AI, AI tips for today and offer ideas; only totals leave the business — no customer names, phone numbers, staff names or bills."
       },
       {
         "q": "Does it work on a tablet or phone?",
@@ -483,14 +600,18 @@
       },
       {
         "q": "What happens if the network goes down?",
-        "a": "Billing continues. Bills wait in an outbox on the device and sync automatically when the connection returns."
+        "a": "Billing continues. Bills wait in an outbox on the device and sync automatically when the connection returns, and a provisional receipt can still be printed."
       },
       {
         "q": "Does it support GST?",
-        "a": "Yes. Each item has a GST rate, inclusive or exclusive pricing, a GST breakup on receipts and a rate-wise and HSN-wise GST report."
+        "a": "Yes. Each item has a GST rate, inclusive or exclusive pricing, a GST breakup on receipts, a full-page GST tax invoice (A4/A5 or PDF) and a rate-wise and HSN-wise GST report."
+      },
+      {
+        "q": "Can I limit when staff can sign in?",
+        "a": "Yes. Roles come with an editable permission matrix, and each person can have custom access, working hours, weekly offs and leave. Admins are never locked out."
       }
     ],
-    "logo": "",
+    "logo": "/assets/products/outletos.svg",
     "thumbnail": "",
     "banner": "",
     "bannerAlt": "",
@@ -501,13 +622,14 @@
         "id": "hero",
         "type": "hero",
         "enabled": true,
-        "eyebrow": "Consumption Management Software",
-        "title": "Know what every service and order really costs you.",
-        "text": "Built for businesses that consume materials as they sell — salons, restaurants and cafés. Bill fast, know your regular customers, record expenses and salaries, and see your real profit. Material consumption and wastage tracking are being added next.",
+        "eyebrow": "OutletOS",
+        "title": "Fast billing for your outlet — and know what every item really costs.",
+        "text": "OutletOS is built around the bill, not the stockroom. Bill fast on a touch screen, recognise regular customers, send orders to the kitchen, book appointments and collect udhaar. Switch on Inventory & recipes and every bill uses up its ingredients or products automatically, so you see what each item really costs and where stock is wasted. Expenses and salaries flow into real profit, and AI Plus lists what to do today.",
         "points": [
           "Fast touch billing",
-          "Expenses and salaries in profit",
-          "Works on desktop, tablet and phone"
+          "KOT, QR menu and appointments",
+          "Recipes that track stock use",
+          "Desktop, tablet and phone"
         ],
         "visual": "consumption"
       },
@@ -530,12 +652,16 @@
             "description": "No record of visits, usual services or dues."
           },
           {
+            "title": "Orders lost on the way to the kitchen",
+            "description": "Shouted or handwritten orders get missed at rush hour."
+          },
+          {
             "title": "Staff pay worked out by hand",
             "description": "Commission and salaries in a separate notebook."
           },
           {
             "title": "Product usage unknown",
-            "description": "Shampoo, colour and treatment products used without tracking."
+            "description": "Shampoo, colour and ingredients used without tracking."
           },
           {
             "title": "Rush-hour billing",
@@ -548,6 +674,10 @@
           {
             "title": "Ingredient wastage",
             "description": "Spoilage and over-portioning go unrecorded."
+          },
+          {
+            "title": "Double-booked chairs",
+            "description": "Appointments kept in a diary that only one person can see."
           }
         ]
       },
@@ -560,15 +690,66 @@
         "groups": [
           {
             "title": "Touch-first billing",
-            "description": "A product grid with pictures, category tabs and a Popular tab of your best sellers. Search instantly or scan a short code.",
+            "description": "A product grid with pictures, category tabs and a Popular tab of your best sellers. Search instantly or scan a short code; type a mobile number to bring up a regular.",
             "points": [
               "Line and bill discounts, GST inclusive or exclusive",
-              "Cash with change, UPI QR, card, split or credit",
+              "Cash with change, UPI QR, card, split or udhaar",
               "Hold and resume bills for running tables",
-              "Order types, table numbers and served-by staff"
+              "Order types, table numbers and served-by staff",
+              "Keyboard shortcuts for a busy counter"
             ],
             "status": "available",
             "visual": "consumption"
+          },
+          {
+            "title": "Kitchen, tables and queue",
+            "description": "Send items to the kitchen before or after payment. The kitchen screen moves each ticket from New to Preparing, Ready and Served.",
+            "points": [
+              "Send, or Send & hold for a running table",
+              "New items on a bill can go to the kitchen automatically",
+              "Queue tokens: add waiting customers and bill them when it is their turn",
+              "Variants such as Regular / Large, each with its own price and cost"
+            ],
+            "status": "available",
+            "visual": "kitchen"
+          },
+          {
+            "title": "Inventory and recipes",
+            "description": "Add the stock you use — milk, buns, bottles, hair colour — and give each product a recipe. Every bill uses it up automatically, so stock and cost follow your sales.",
+            "points": [
+              "Recipes per product or variant; voids and returns put stock back",
+              "Stock in, used, waste and count entries with a full history",
+              "Recipe cost per item to set prices and margins",
+              "Stock usage report: sold through recipes, used and wasted, with the value consumed",
+              "Low-stock alerts"
+            ],
+            "status": "available",
+            "visual": "recipes"
+          },
+          {
+            "title": "QR menu, coupons and appointments",
+            "description": "Modules for the way guests and clients reach you. Switch on only the ones your business needs.",
+            "points": [
+              "QR menu with live prices, pictures and sold-out items; guests make a list on their phone",
+              "Coupons in % or ₹ with dates, weekdays, minimum bill and once per customer",
+              "Appointments with a month calendar, stylist and services — no double booking",
+              "Bill an appointment or a queue token straight from the POS"
+            ],
+            "status": "available",
+            "visual": "qrmenu"
+          },
+          {
+            "title": "AI Plus — what to do today",
+            "description": "A daily helper page that turns your own bills into a short to-do list. It works fully offline, and its words follow your business: menu and waiters for food, services and stylists for salons.",
+            "points": [
+              "Collect udhaar with a ready WhatsApp reminder in English or Hindi",
+              "Regulars late for their usual visit, and customers you have lost",
+              "Items selling more or less than before, not selling, or priced below cost",
+              "Slow hours heat map with a happy-hour idea, staff figures and the day close",
+              "Optional AI Plus online: Ask AI, tips for today and offer ideas"
+            ],
+            "status": "available",
+            "visual": "aiplus-outlet"
           },
           {
             "title": "Customers and credit",
@@ -587,7 +768,8 @@
             "points": [
               "Expense categories with CSV export",
               "Monthly, weekly, daily, hourly or commission pay",
-              "Advances, bonuses and full payment history"
+              "Advances, bonuses and full payment history",
+              "Working hours, weekly offs and leave per person"
             ],
             "status": "available",
             "visual": "expenses"
@@ -597,36 +779,12 @@
             "description": "Net sales, bills, average bill, net profit after cost and expenses, and credit due — compared with the previous period.",
             "points": [
               "Profit & loss and day-wise close",
-              "Item profitability and staff commission",
-              "GST report rate-wise and HSN-wise"
+              "Item profitability, staff commission and stock usage",
+              "GST report rate-wise and HSN-wise",
+              "Classic, Restaurant and GST tax invoice bill designs"
             ],
             "status": "available",
             "visual": "pnl"
-          }
-        ]
-      },
-      {
-        "id": "roadmap",
-        "type": "roadmap",
-        "enabled": true,
-        "title": "Material consumption and wastage — in development",
-        "text": "These capabilities are being built now. They are not part of the current release. If they matter to your business, tell us your workflow in a demo and we will share timelines.",
-        "items": [
-          {
-            "title": "Consumption per service or product",
-            "description": "Define the materials each service, dish or drink uses."
-          },
-          {
-            "title": "Expected versus actual usage",
-            "description": "Compare what should have been used with what was actually used."
-          },
-          {
-            "title": "Wastage monitoring",
-            "description": "Record spoilage, spills and expired material with reasons."
-          },
-          {
-            "title": "Consumption cost visibility",
-            "description": "See material cost per service, per order and per period."
           }
         ]
       },
@@ -639,19 +797,23 @@
         "steps": [
           {
             "title": "Set up your menu",
-            "description": "Services or items with photos, categories, prices and GST."
+            "description": "Services or items with photos, variants, prices, GST and recipes."
           },
           {
             "title": "Bill at the counter",
-            "description": "Tap, take payment, print a receipt."
+            "description": "Tap, send to the kitchen, take payment, print a receipt."
           },
           {
-            "title": "Record expenses",
-            "description": "Purchases, rent, utilities and salaries."
+            "title": "Record stock and expenses",
+            "description": "Stock in, waste and counts; rent, utilities and salaries."
+          },
+          {
+            "title": "Act on AI Plus",
+            "description": "Dues to collect, regulars to call back, prices to fix."
           },
           {
             "title": "See real profit",
-            "description": "Sales minus cost and every expense."
+            "description": "Sales minus material cost and every expense."
           }
         ]
       },
@@ -672,7 +834,9 @@
           "Thermal receipts with logo, GST breakup and optional UPI QR",
           "Bills cannot be edited after issue; voids need a reason",
           "Roles: Admin, Manager, Cashier, Accountant, Employee",
-          "Bills queue offline and sync when the network returns"
+          "Bills queue offline and sync when the network returns",
+          "Automatic daily backup, keeping the last 14",
+          "Colours and words that follow your business type"
         ]
       },
       {
@@ -708,7 +872,7 @@
         "id": "cta",
         "type": "cta",
         "enabled": true,
-        "title": "See Consumption Management Software with your own workflow",
+        "title": "See OutletOS with your own workflow",
         "text": "Book a free demo. We will show the parts that matter to your business and answer your questions.",
         "buttonLabel": "Request a demo"
       },
@@ -740,8 +904,8 @@
       "nav": []
     },
     "seo": {
-      "title": "Consumption Management Software for Salons & Restaurants",
-      "description": "Billing, customers, expenses, staff and profit for salons, restaurants and cafés, with material consumption and wastage tracking in development.",
+      "title": "OutletOS — POS for Salons, Restaurants & Cafés",
+      "description": "Touch-first billing for salons, restaurants and cafés: KOT, QR menu, appointments, recipe-based stock and wastage, expenses, staff, profit and AI Plus.",
       "keywords": "",
       "canonical": "",
       "ogImage": "",

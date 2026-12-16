@@ -84,6 +84,25 @@ npm run build
 8. Admin → **Insights**: fact-check and complete drafts before publishing (see editorial-plan.md).
 9. Submit `/sitemap.xml` in Google Search Console and Bing Webmaster Tools.
 
+## Later updates
+
+Each runs once, automatically, the next time the backend starts. `db.json` is backed up first
+(`backups/db-<time>-pre-v<N>.json`).
+
+- **v3 — DocGen moves to Other products.** Only if its placement was never changed in the admin.
+- **v4 — BillingOS and OutletOS.** General Billing Software is now **BillingOS** and Consumption
+  Management Software is now **OutletOS**. Their written content (name, tagline, descriptions,
+  benefits, features, industries, use cases, FAQs, page sections, SEO title and description) is
+  replaced to match the current releases: AI Plus in both, units, batches and bill reading in
+  BillingOS, and KOT, QR menu, appointments and recipe-based stock in OutletOS (no longer "in
+  development", so the old roadmap section is removed). **Kept as they are:** URLs, placement,
+  publishing status, logo if one was set (otherwise the product logo is added), screenshots,
+  videos, banner, destination, header/footer settings, pricing plans, testimonials and any
+  section added in the admin. Seeded Insights drafts that named the old products are corrected
+  where the sentence is unchanged. `/products/billingos` and `/products/outletos` redirect to the
+  product pages. If you had edited either product's text in the admin, compare it with the
+  `pre-v4` backup.
+
 ## Rolling back
 
 Stop the backend, copy the `pre-v2` backup over `backend/db.json`, check out the previous release and

@@ -6,7 +6,7 @@ const RefundCancellation = () => {
     <LegalPageLayout
       icon="RotateCcw"
       title="Cancellation & Refund Policy"
-      lastUpdated="August 6, 2026"
+      lastUpdated="December 16, 2026"
       description="Reyven Technologies’ policy on cancelling engagements and requesting refunds for our services and products."
       path="/refund-cancellation"
     >
@@ -31,7 +31,7 @@ const RefundCancellation = () => {
 
       <h2>2. Products & Subscriptions</h2>
       <p>
-        For our standard software products (such as Inventory Manager, CRM, or Billing Software)
+        For our standard software products (such as BillingOS or OutletOS)
         billed on an annual or recurring basis:
       </p>
       <ul>

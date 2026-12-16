@@ -5,6 +5,7 @@
 export const HERO_POINTS = [
   { icon: 'Receipt', text: 'GST-ready invoices' },
   { icon: 'WifiOff', text: 'Billing that works offline' },
+  { icon: 'Sparkles', text: 'AI Plus: what to do today' },
   { icon: 'Handshake', text: 'Setup and training by our team' }
 ];
 
@@ -15,10 +16,11 @@ export const APPROACH = [
 ];
 
 export const FAQS = [
-  ['What does Reyven Technologies do?', 'We build business software — billing, consumption management, document generation and construction management — and provide website, web application, Android app and custom software development.'],
+  ['What does Reyven Technologies do?', 'We build business software — BillingOS for billing and GST, OutletOS for salons, restaurants and cafés, DocGen for documents and construction management software — and provide website, web application, Android app and custom software development.'],
   ['Which businesses can use your software?', 'Retail stores, distributors and wholesalers, pharmacies, service providers, salons, restaurants and cafés, contractors and other small and growing businesses.'],
-  ['What is consumption-based billing?', 'Billing for businesses that use up materials as they deliver a service — a salon using colour and shampoo, a restaurant using ingredients. Our Consumption Management Software handles billing, customers, expenses and profit today; material consumption and wastage tracking are in development.'],
-  ['Does the billing software work without internet?', 'Yes. Our General Billing Software is offline-first: it runs on your own PC, and can also be set up on your shop network or a server.'],
+  ['What is consumption-based billing?', 'Billing for businesses that use up materials as they deliver a service — a salon using colour and shampoo, a restaurant using ingredients. In OutletOS each item can have a recipe, so every bill uses up its materials automatically and you can see stock use, wastage and what each item really costs.'],
+  ['Does the billing software work without internet?', 'Yes. BillingOS is offline-first: it runs on your own PC, and can also be set up on your shop network or a server. OutletOS keeps billing when the network drops and syncs the bills when it returns.'],
+  ['Do your products use AI?', 'Yes — through AI Plus in BillingOS and OutletOS. AI Plus reads your own bills and lists what to do today: dues to collect, customers to call back, prices to fix and, in BillingOS, stock to order. It is worked out on your computer and needs no internet. AI Plus online is an optional subscription that adds AI answers, tips and offer ideas, and in BillingOS reads supplier bills from a photo. Only totals leave your business, never customer names or phone numbers.'],
   ['Can the software be customised?', 'Each product is configured to how you work — modules, documents, numbering, roles and permissions. When you need something beyond configuration, we can build it as custom development.'],
   ['Do you provide onboarding and support?', 'Yes. We help you set up the software, enter or import your data, configure printers and documents and train your team, then support you by phone, WhatsApp and email.'],
   ['Where are you based?', 'We are based in Guwahati, Assam, and work with businesses across India.'],
@@ -26,7 +28,7 @@ export const FAQS = [
 ];
 
 // The questions shown on the homepage (the full list is on /faqs).
-export const HOME_FAQS = [1, 3, 2, 4, 5, 7].map((i) => FAQS[i]);
+export const HOME_FAQS = [1, 3, 2, 4, 6, 8].map((i) => FAQS[i]);
 
 // ---------- Homepage story ----------
 // Everything here describes what exists today; future work is marked as such where it appears.
@@ -52,25 +54,24 @@ export const PRINCIPLES = [
 ];
 
 // Homepage copy for the two primary products, keyed by the product's built-in visual.
-// Features themselves (and whether they are available or in development) come from the admin.
+// The product name, features (and whether they are available or in development) come from the admin.
 export const PRIMARY_COPY = {
   billing: {
     eyebrow: 'Primary product · 01',
     title: 'Take control of your business billing and inventory.',
-    text: 'One organised place for everyday billing, purchases, stock, customers, suppliers and payments — so you always know what was sold, what is in stock and what is owed.',
-    cta: 'Explore Billing Software',
-    problems: ['Billing spread across books, spreadsheets and memory', 'Stock counted by hand and rarely accurate', 'Sales and purchases hard to keep track of', 'No clear view of outstanding payments', 'Business records difficult to organise and find']
+    text: 'One organised place for everyday billing, GST invoices, purchases, stock, customers, suppliers and payments — so you always know what was sold, what is in stock and what is owed. AI Plus then tells you what needs doing today.',
+    problems: ['Billing spread across books, spreadsheets and memory', 'Stock counted by hand and rarely accurate', 'Sales and purchases hard to keep track of', 'No clear view of outstanding payments', 'Problems noticed only when it is too late']
   },
   consumption: {
     eyebrow: 'Primary product · 02',
     title: 'Understand what your business consumes. Control what it costs.',
-    text: 'Designed for businesses where every sale, service or order uses up materials, ingredients or resources. Bring billing and consumption visibility closer together.',
-    cta: 'Explore Consumption-Based Billing'
+    text: 'Built for salons, restaurants, cafés and other outlets where every sale uses up materials, ingredients or products. Recipes link each item to what it uses, so billing, stock and cost are seen together.'
   }
 };
 
 // Billing preview tabs: built-in interface illustrations (sample data). The hero already shows the dashboard.
 export const BILLING_TABS = [
+  { key: 'aiplus', label: 'AI Plus' },
   { key: 'stock', label: 'Inventory' },
   { key: 'purchases', label: 'Purchases' },
   { key: 'ledger', label: 'Payments' },
@@ -78,17 +79,18 @@ export const BILLING_TABS = [
   { key: 'billing', label: 'Dashboard' }
 ];
 
-// How consumption-linked billing is meant to work, illustrated with two businesses.
+// How recipes in OutletOS (Inventory & recipes module) link a bill to the stock it uses,
+// illustrated with two businesses. [material, used by this bill, stock left, highlight]
 export const CONSUMPTION_EXAMPLES = {
   restaurant: {
     label: 'Restaurant', icon: 'UtensilsCrossed', sale: '2 × Paneer Butter Masala', saleNote: 'Order billed at the counter',
-    materials: [['Paneer', '300 g', '320 g'], ['Butter', '40 g', '40 g'], ['Fresh cream', '60 ml', '75 ml'], ['Tomato gravy', '400 ml', '400 ml']],
-    insight: 'Cream used was 15 ml above the expected quantity for this order.'
+    materials: [['Paneer', '300 g', '4.7 kg'], ['Butter', '40 g', '1.2 kg'], ['Fresh cream', '60 ml', '0.9 L', true], ['Tomato gravy', '400 ml', '6.5 L']],
+    insight: 'Fresh cream is below its low-stock level — 0.9 L left. Material cost of one plate, from its recipe: ₹87.'
   },
   salon: {
     label: 'Salon', icon: 'Scissors', sale: '1 × Global hair colour', saleNote: 'Service billed for a client',
-    materials: [['Hair colour', '60 ml', '60 ml'], ['Developer', '90 ml', '110 ml'], ['Gloves', '1 pair', '1 pair'], ['Colour-safe shampoo', '15 ml', '15 ml']],
-    insight: 'Developer used was 20 ml above the expected quantity for this service.'
+    materials: [['Hair colour', '60 ml', '840 ml'], ['Developer', '90 ml', '1.4 L', true], ['Gloves', '1 pair', '23 pairs'], ['Colour-safe shampoo', '15 ml', '2.1 L']],
+    insight: 'Material cost of this service, from its recipe: ₹412. Last week’s count found 150 ml less developer than the stock record.'
   }
 };
 
@@ -97,7 +99,7 @@ export const PROBLEM_SOLUTIONS = [
   { icon: 'Boxes', problem: 'Inventory uncertainty', solution: 'Better visibility into stock levels and stock movement.' },
   { icon: 'Gauge', problem: 'Consumption without visibility', solution: 'Understand how materials and resources are used in daily operations.' },
   { icon: 'Clock', problem: 'Manual business operations', solution: 'Less repetitive administrative work and fewer hand-written records.' },
-  { icon: 'BarChart3', problem: 'Limited business insights', solution: 'Business information that is easier to read and understand.' },
+  { icon: 'BarChart3', problem: 'Limited business insights', solution: 'A daily list of what needs attention, worked out from your own bills.' },
   { icon: 'Workflow', problem: 'Complex operational workflows', solution: 'Important activities organised through purpose-built software.' }
 ];
 
@@ -108,14 +110,15 @@ export const STAGES = [
   { icon: 'RefreshCw', title: 'Improve', text: 'Use feedback and real-world usage to keep making the products better.' }
 ];
 
-// Areas of research — none of these are live features today.
-export const AI_AREAS = [
-  { icon: 'LineChart', title: 'AI-assisted business insights', text: 'Plain-language explanations of what your sales and costs are telling you.' },
-  { icon: 'ScanText', title: 'Intelligent document processing', text: 'Reading supplier bills and documents so they need less manual entry.' },
-  { icon: 'Keyboard', title: 'Data entry assistance', text: 'Suggestions that make repetitive entries faster and more accurate.' },
-  { icon: 'FileText', title: 'Business performance summaries', text: 'Short periodic summaries of how the business is doing.' },
-  { icon: 'TrendingUp', title: 'Operational trend analysis', text: 'Spotting patterns in sales, stock and consumption over time.' },
-  { icon: 'BellRing', title: 'Smart alerts and recommendations', text: 'Timely nudges about stock, payments and unusual activity.' }
+// AI Plus, in BillingOS and OutletOS. `online` parts need the optional AI Plus subscription;
+// `only` names the one product that has a part. Everything else is in both products.
+export const AI_PLUS = [
+  { icon: 'ClipboardList', title: 'What to do today', text: 'One list of the day’s jobs from your own bills: money to collect, customers to call back, items that need attention.' },
+  { icon: 'ShieldCheck', title: 'Profit guard', text: 'Items sold or priced below cost and thin margins, with a suggested new price you can apply.' },
+  { icon: 'Clock', title: 'Slow hours and day close', text: 'The quietest hours as a heat map with an offer idea, and the day’s closing summary for the owner.' },
+  { icon: 'MessageSquare', title: 'Ask AI and tips for today', text: 'Questions about your business answered by AI, with tips and offer ideas that use local weather and festivals.', online: true },
+  { icon: 'ScanText', title: 'Read a supplier bill', text: 'A photo or PDF of a purchase bill fills the purchase entry, ready for you to check and save.', online: true, only: 'BillingOS' },
+  { icon: 'BellRing', title: 'Payment risk and reminders', text: 'High, medium or low risk per customer with the reasons, and payment reminders written by AI.', online: true, only: 'BillingOS' }
 ];
 
 export const WHY = [
