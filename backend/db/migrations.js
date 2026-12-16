@@ -165,6 +165,68 @@ const steps = [
         d.redirects.push({ id: nanoid(), from, to, code: '301', enabled: true, note: 'Product name', hits: 0, createdAt: t, updatedAt: t });
       }
     }
+  },
+  {
+    version: 5,
+    name: 'Product pages: how-it-works diagram, problem fixes, layered hero and icons',
+    run(d) {
+      // Adds the visual parts of the product pages to databases that already have the v4 content.
+      // Only what is empty, missing or still exactly as seeded is filled in, so text and pictures
+      // changed in the admin stay as they are.
+      const seed = JSON.parse(fs.readFileSync(path.join(__dirname, 'seed', 'products.json'), 'utf8'));
+      const V4_HERO = {
+        'billing-software': {
+          visual: 'billing',
+          text: 'BillingOS bills walk-in customers on a fast counter and raises GST tax invoices for business buyers from the same system. Switch on stock, warehouses, purchases, business documents and barcode labels when you need them. AI Plus reads your own bills and tells you what to do today — who to collect from, what to order and where profit is slipping. It runs on your own PC, with or without internet.'
+        },
+        'consumption-management': {
+          visual: 'consumption',
+          text: 'OutletOS is built around the bill, not the stockroom. Bill fast on a touch screen, recognise regular customers, send orders to the kitchen, book appointments and collect udhaar. Switch on Inventory & recipes and every bill uses up its ingredients or products automatically, so you see what each item really costs and where stock is wasted. Expenses and salaries flow into real profit, and AI Plus lists what to do today.'
+        }
+      };
+      const fillIcons = (mine, from) => {
+        let n = 0;
+        for (const it of mine || []) {
+          const src = (from || []).find((x) => x.title === it.title);
+          if (src?.icon && !it.icon) { it.icon = src.icon; n++; }
+        }
+        return n;
+      };
+      const t = now();
+      for (const s of seed) {
+        const p = (d.products || []).find((x) => x.slug === s.slug && !x.legacy);
+        if (!p) continue;
+        let changed = fillIcons(p.benefits, s.benefits) > 0;
+        const sections = Array.isArray(p.sections) ? p.sections : [];
+        for (const sec of sections) {
+          const src = s.sections.find((x) => x.id === sec.id && x.type === sec.type);
+          if (!src) continue;
+          if (sec.type === 'workflow' || sec.type === 'howItWorks') changed = fillIcons(sec.steps, src.steps) > 0 || changed;
+          if (sec.type === 'problems') {
+            for (const it of sec.items || []) {
+              const fix = (src.items || []).find((x) => x.title === it.title)?.solution;
+              if (fix && !it.solution) { it.solution = fix; changed = true; }
+            }
+          }
+          const old = V4_HERO[s.slug];
+          if (sec.type === 'hero' && old) {
+            if (sec.visual === old.visual && src.visual) { sec.visual = src.visual; changed = true; }
+            if (sec.text === old.text && src.text) { sec.text = src.text; changed = true; }
+          }
+        }
+        // The diagram goes right after the hero, unless the page already has one.
+        const overview = s.sections.find((x) => x.type === 'overview');
+        if (overview && Array.isArray(p.sections) && !sections.some((x) => x.type === 'overview')) {
+          const at = sections.findIndex((x) => x.type === 'hero');
+          sections.splice(at + 1, 0, structuredClone(overview));
+          changed = true;
+        }
+        if (changed) {
+          p.updatedAt = t;
+          console.log(`Added diagrams and icons to the ${p.name} page`);
+        }
+      }
+    }
   }
 ];
 

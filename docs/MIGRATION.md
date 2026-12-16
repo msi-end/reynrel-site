@@ -102,6 +102,11 @@ Each runs once, automatically, the next time the backend starts. `db.json` is ba
   where the sentence is unchanged. `/products/billingos` and `/products/outletos` redirect to the
   product pages. If you had edited either product's text in the admin, compare it with the
   `pre-v4` backup.
+- **v5 — Product page visuals.** Adds the new *How it works* diagram section right after the hero
+  of BillingOS and OutletOS, the fix under each problem, icons for workflow steps and benefits on
+  every product, and the layered hero picture. Only what is empty or still exactly as seeded is
+  filled in: hero text, pictures, problem fixes and icons you changed in the admin stay as they
+  are, and a page that already has a diagram section does not get a second one.
 
 ## Rolling back
 

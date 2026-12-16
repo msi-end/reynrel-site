@@ -1,7 +1,7 @@
 import React from 'react';
 import {
   BarChart3, Boxes, ClipboardList, FileText, LayoutDashboard, Receipt, Search, Settings2, Users, Download, Printer, Plus, Wallet, HardHat,
-  Sparkles, WifiOff, Camera, CheckCircle2, ChefHat, QrCode, Ticket, CalendarDays
+  Sparkles, WifiOff, Camera, CheckCircle2, ChefHat, QrCode, Ticket, CalendarDays, MessageSquare
 } from 'lucide-react';
 import { cx } from './ui';
 
@@ -477,10 +477,103 @@ export function QrMenu({ className }) {
   );
 }
 
+// ---------- Product hero stages: the main screen with a few cards around it ----------
+
+function Float({ className, label, children }) {
+  return (
+    <div role="img" aria-label={label} className={cx('absolute z-10 hidden rounded-2xl border border-white/80 bg-white/95 p-3.5 text-left shadow-[0_28px_56px_-24px_rgba(18,24,51,.38),0_2px_6px_rgba(18,24,51,.05)] backdrop-blur md:block', className)}>
+      <div aria-hidden="true">{children}</div>
+    </div>
+  );
+}
+
+function PhoneBill() {
+  return (
+    <div role="img" aria-label="Phone showing a counter bill, joined over the shop Wi-Fi (sample data)" className="rv-float-late absolute -bottom-1 right-2 z-10 hidden w-[124px] rounded-[22px] border-[5px] border-rv-ink bg-white p-2 shadow-[0_28px_56px_-20px_rgba(18,24,51,.5)] md:block lg:-right-3">
+      <div aria-hidden="true">
+        <div className="mx-auto mb-1.5 h-1 w-8 rounded-full bg-rv-line" />
+        <div className="text-[9.5px] font-semibold text-rv-ink">Bill #51</div>
+        <div className="mt-1 space-y-1 text-[8.5px]">
+          {[['Basmati Rice', 7400], ['Sunflower Oil', 4280], ['Detergent', 3240]].map(([n, p]) => <div key={n} className="flex justify-between gap-1"><span className="truncate text-rv-ink">{n}</span><span className="tabular-nums text-rv-muted">{inr(p)}</span></div>)}
+        </div>
+        <div className="mt-1.5 flex justify-between border-t border-rv-line pt-1 text-[9px] font-semibold text-rv-ink"><span>Total</span><span>{inr(14920)}</span></div>
+        <div className="mt-1.5 rounded-md bg-rv-blue py-1 text-center text-[8.5px] font-medium text-white">Print · Save</div>
+        <div className="mt-1.5 text-center text-[8px] text-rv-muted">On the shop Wi-Fi</div>
+      </div>
+    </div>
+  );
+}
+
+export function BillingStage({ className }) {
+  return (
+    <div className={cx('relative md:px-6 md:pb-16 md:pt-12', className)}>
+      <BillingDashboard />
+      <Float className="rv-float -top-1 right-0 w-[236px] lg:-right-4" label="AI Plus: what to do today, worked out offline (sample data)">
+        <div className="flex items-center justify-between gap-2 text-[11px] font-semibold text-rv-ink">
+          <span className="flex items-center gap-1.5"><Sparkles size={13} className="text-rv-violet" />What to do today</span>
+          <span className="flex items-center gap-1 rounded-full bg-emerald-50 px-1.5 py-0.5 text-[9px] font-medium text-emerald-700"><WifiOff size={10} />Offline</span>
+        </div>
+        <div className="mt-2.5 space-y-2 text-[10px]">
+          {[['amber', 'Collect ₹1,12,400 from 9 customers'], ['blue', 'Order 8 items from 3 suppliers'], ['rose', '4 batches expire in 15 days']].map(([c, t]) => (
+            <div key={t} className="flex items-center gap-2 text-rv-ink"><i className={cx('h-1.5 w-1.5 flex-none rounded-full', DOT[c])} />{t}</div>
+          ))}
+        </div>
+      </Float>
+      <Float className="rv-float-slow bottom-2 left-0 w-[232px] lg:-left-4" label="Payment reminder ready to send on WhatsApp (sample data)">
+        <div className="flex items-center gap-2.5">
+          <span className="flex h-9 w-9 flex-none items-center justify-center rounded-xl bg-emerald-50 text-emerald-600"><MessageSquare size={17} /></span>
+          <span className="min-w-0">
+            <span className="block text-[11px] font-semibold text-rv-ink">Reminder ready</span>
+            <span className="block truncate text-[10px] text-rv-muted">Gupta Distributors · ₹26,900 due</span>
+          </span>
+        </div>
+        <div className="mt-2.5 rounded-lg bg-emerald-600 py-1.5 text-center text-[10px] font-medium text-white">Send on WhatsApp</div>
+      </Float>
+      <PhoneBill />
+    </div>
+  );
+}
+
+export function OutletStage({ className }) {
+  return (
+    <div className={cx('relative md:px-6 md:pb-16 md:pt-12', className)}>
+      <ConsumptionPOS />
+      <Float className="rv-float -top-1 right-0 w-[228px] lg:-right-4" label="Appointment for a salon client (sample data)">
+        <div className="flex items-center gap-2.5">
+          <span className="flex h-9 w-9 flex-none items-center justify-center rounded-xl bg-rv-blue-soft text-rv-blue"><CalendarDays size={17} /></span>
+          <span className="min-w-0">
+            <span className="block text-[11px] font-semibold text-rv-ink">Today, 4:30 PM</span>
+            <span className="block truncate text-[10px] text-rv-muted">Priya · Hair Spa · with Anil</span>
+          </span>
+        </div>
+      </Float>
+      <Float className="rv-float-slow bottom-2 left-0 w-[236px] lg:-left-4" label="Recipe of the billed service taking stock out automatically (sample data)">
+        <div className="flex items-center justify-between text-[11px] font-semibold text-rv-ink">
+          <span className="flex items-center gap-1.5"><Boxes size={13} className="text-rv-violet" />Recipe used up</span>
+          <span className="rounded bg-rv-violet-soft px-1.5 py-0.5 text-[9px] font-medium text-[#5B2BB5]">Hair Spa</span>
+        </div>
+        <div className="mt-2 space-y-1 text-[10px]">
+          {[['Hair spa cream', '−40 g', '1.2 kg left'], ['Conditioner', '−15 ml', '0.4 L left']].map(([n, q, l]) => (
+            <div key={n} className="flex justify-between gap-2"><span className="text-rv-ink">{n} <span className="text-rv-muted">{q}</span></span><span className={cx('tabular-nums', l.startsWith('0.') ? 'font-medium text-amber-700' : 'text-rv-muted')}>{l}</span></div>
+          ))}
+        </div>
+      </Float>
+      <Float className="rv-float-late -bottom-1 right-2 w-[196px] !p-3 lg:-right-3" label="Kitchen order ticket for a restaurant table (sample data)">
+        <div className="flex items-center justify-between text-[11px] font-semibold text-rv-ink">
+          <span className="flex items-center gap-1.5"><ChefHat size={13} className="text-rv-blue" />KOT 12 · Table 4</span>
+          <span className="rounded bg-amber-50 px-1.5 py-0.5 text-[9px] font-medium text-amber-700">Preparing</span>
+        </div>
+        <div className="mt-1.5 space-y-0.5 text-[10px] text-rv-ink"><div>2 × Paneer Butter Masala</div><div>1 × Cold coffee</div></div>
+      </Float>
+    </div>
+  );
+}
+
 export const MOCKUPS = {
   billing: BillingDashboard, invoice: InvoiceDoc, stock: StockTable, consumption: ConsumptionPOS, docgen: DocGenEditor, construction: ConstructionBoard,
   ledger: Ledger, purchases: Purchases, gst: GstReport, expenses: Expenses, customer: CustomerProfile, projects: ProjectList, 'project-expenses': ExpenseLog, items: Templates, documents: SavedDocs, pnl: ProfitLoss,
-  aiplus: AiPlus, 'aiplus-outlet': AiPlusOutlet, billread: BillReader, kitchen: KitchenScreen, recipes: RecipeUsage, qrmenu: QrMenu
+  aiplus: AiPlus, 'aiplus-outlet': AiPlusOutlet, billread: BillReader, kitchen: KitchenScreen, recipes: RecipeUsage, qrmenu: QrMenu,
+  'billing-stage': BillingStage, 'outlet-stage': OutletStage
 };
 
 export function Mockup({ name, className }) {

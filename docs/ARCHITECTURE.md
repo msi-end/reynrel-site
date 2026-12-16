@@ -41,7 +41,7 @@ build** so it loads the new renderer.
 
 ### Content model
 
-`shared/cms-schema.js` defines products (with 19 reorderable page section types), services, articles,
+`shared/cms-schema.js` defines products (with 20 reorderable page section types), services, articles,
 categories, Android apps, redirects, site settings and page SEO. Adding a field there makes it
 appear in the admin form and be accepted by the API. The validator (`backend/lib/validate.js`) drops
 unknown keys, trims and length-limits text, allows only http(s)/mailto/tel/site-relative links, and

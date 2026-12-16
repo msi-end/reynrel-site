@@ -25,6 +25,8 @@ export const FEATURE_STATUS = [['available', 'Available'], ['planned', 'In devel
 
 const titled = [t('title', 'Title', { required: true }), ta('description', 'Description', { max: 600 })];
 const titledIcon = [icon(), ...titled];
+const problemItem = [...titled, ta('solution', 'How the product fixes it', { max: 300, help: 'Optional. Shown under the problem as the fix.' })];
+const shortIcon = [icon(), t('title', 'Text', { required: true, max: 80 })];
 
 // ---------- Product page sections ----------
 // Sections without their own content (industries, screenshots, benefits, use cases, FAQs,
@@ -35,9 +37,16 @@ export const SECTION_TYPES = {
     fields: [t('eyebrow', 'Eyebrow'), t('title', 'Headline', { max: 160 }), ta('text', 'Supporting text', { max: 500 }), strings('points', 'Key points', { maxItems: 4, max: 80 }),
       sel('visual', 'Visual', 'MOCKUPS', { help: 'Shown when the product has no banner image.' })]
   },
+  overview: {
+    label: 'How it works (diagram)',
+    fields: [t('title', 'Title'), ta('subtitle', 'Subtitle', { max: 300 }),
+      t('inputsLabel', 'Left column heading', { max: 40, help: 'Default: “You do”.' }), list('inputs', 'What the team does', titledIcon, { maxItems: 4 }),
+      t('outputsLabel', 'Right column heading', { max: 40, help: 'Default: “<product> does the rest”.' }), list('outputs', 'What the product does', titledIcon, { maxItems: 5 }),
+      list('notes', 'Good to know (badges under the diagram)', shortIcon, { maxItems: 4 })]
+  },
   intro: { label: 'Product introduction', fields: [t('title', 'Title'), md('body', 'Body (Markdown)', { max: 8000, help: 'Defaults to the full description.' })] },
   industries: { label: 'Target business categories', uses: 'industries', fields: [t('title', 'Title'), ta('subtitle', 'Subtitle', { max: 300 })] },
-  problems: { label: 'Problems solved', fields: [t('title', 'Title'), ta('subtitle', 'Subtitle', { max: 300 }), list('items', 'Problems', titled)] },
+  problems: { label: 'Problems solved', fields: [t('title', 'Title'), ta('subtitle', 'Subtitle', { max: 300 }), list('items', 'Problems', problemItem)] },
   capabilities: { label: 'Key capabilities', fields: [t('title', 'Title'), ta('subtitle', 'Subtitle', { max: 300 }), list('items', 'Capabilities', titledIcon)] },
   features: {
     label: 'Detailed features',
@@ -47,8 +56,8 @@ export const SECTION_TYPES = {
       sel('visual', 'Illustration when no screenshot', 'MOCKUPS')
     ], { maxItems: 12 })]
   },
-  howItWorks: { label: 'How it works', fields: [t('title', 'Title'), ta('subtitle', 'Subtitle', { max: 300 }), list('steps', 'Steps', titled, { maxItems: 8 })] },
-  workflow: { label: 'Workflow explanation', fields: [t('title', 'Title'), ta('subtitle', 'Subtitle', { max: 300 }), list('steps', 'Steps', titled, { maxItems: 8 })] },
+  howItWorks: { label: 'How it works', fields: [t('title', 'Title'), ta('subtitle', 'Subtitle', { max: 300 }), list('steps', 'Steps', titledIcon, { maxItems: 8 })] },
+  workflow: { label: 'Workflow explanation', fields: [t('title', 'Title'), ta('subtitle', 'Subtitle', { max: 300 }), list('steps', 'Steps', titledIcon, { maxItems: 8 })] },
   screenshots: { label: 'Product screenshots', uses: 'screenshots', fields: [t('title', 'Title'), ta('subtitle', 'Subtitle', { max: 300 })] },
   benefits: { label: 'Benefits', uses: 'benefits', fields: [t('title', 'Title'), ta('subtitle', 'Subtitle', { max: 300 }), strings('extras', 'Also included', { maxItems: 8 })] },
   useCases: { label: 'Industry use cases', uses: 'useCases', fields: [t('title', 'Title'), ta('subtitle', 'Subtitle', { max: 300 })] },
@@ -69,7 +78,7 @@ export const SECTION_TYPES = {
   related: { label: 'Related products', fields: [t('title', 'Title')] }
 };
 
-export const DEFAULT_SECTION_ORDER = ['hero', 'intro', 'industries', 'problems', 'capabilities', 'features', 'howItWorks', 'workflow', 'screenshots', 'benefits', 'useCases', 'roadmap', 'integrations', 'security', 'pricing', 'faq', 'proof', 'cta', 'related'];
+export const DEFAULT_SECTION_ORDER = ['hero', 'overview', 'intro', 'industries', 'problems', 'capabilities', 'features', 'howItWorks', 'workflow', 'screenshots', 'benefits', 'useCases', 'roadmap', 'integrations', 'security', 'pricing', 'faq', 'proof', 'cta', 'related'];
 
 // ---------- Collections ----------
 export const PRODUCT_CATEGORIES = ['Billing Software', 'Consumption Management', 'Document Management', 'Construction Management', 'Other Business Software'];
@@ -89,7 +98,7 @@ export const PRODUCT_SCHEMA = {
     num('order', 'Display order', { tab: 'Basics', min: 0, max: 9999 }),
     icon('icon', 'Menu icon'),
     // Content
-    list('benefits', 'Main benefits', titled, { tab: 'Content', maxItems: 8 }),
+    list('benefits', 'Main benefits', titledIcon, { tab: 'Content', maxItems: 8 }),
     list('features', 'Features (cards)', [t('title', 'Feature', { required: true }), sel('status', 'Status', FEATURE_STATUS)], { tab: 'Content', maxItems: 12 }),
     list('useCases', 'Use cases', titledIcon, { tab: 'Content', maxItems: 8 }),
     list('industries', 'Target industries', titledIcon, { tab: 'Content', maxItems: 8 }),

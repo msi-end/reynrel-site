@@ -5,9 +5,10 @@ import { useSite } from '../lib/data';
 import { organizationLd } from '../lib/schema';
 import {
   HERO_POINTS, HOME_FAQS, HOME_FOCUS, DEFAULT_MISSION, DEFAULT_VISION, PRINCIPLES, PRIMARY_COPY, BILLING_TABS,
-  CONSUMPTION_EXAMPLES, PROBLEM_SOLUTIONS, STAGES, AI_PLUS, WHY
+  CONSUMPTION_EXAMPLES, PROBLEM_SOLUTIONS, STAGES, AI_PLUS, WHY, CHOOSER
 } from '../data/content';
 import { Mockup } from '../components/Mockups';
+import { OutletScene, ShopScene } from '../components/Illustrations';
 import { HeroStage, ConsumptionFlow, IntelligenceOrb } from '../components/HomeVisuals';
 import { useConsult } from '../components/ConsultModal';
 import { PostCard, ServiceCard } from '../components/blocks';
@@ -74,6 +75,50 @@ function FeatureList({ features, dark }) {
 }
 
 /* ---------- Primary product 1: billing (BillingOS) ---------- */
+/** Two illustrated cards that say which product is for which business. */
+function ProductChooser({ items }) {
+  return (
+    <section id="choose" className="scroll-mt-20 bg-white pb-20 md:pb-28">
+      <Container>
+        <SectionHeading eyebrow="Our products" title="Two products. Pick the one that fits your business." text="Both bill fast, keep stock and money owed in order, and keep working without internet." />
+        <div className={cx('mt-14 grid gap-6', items.length > 1 && 'lg:grid-cols-2')}>
+          {items.map(({ p, key }, i) => {
+            const c = CHOOSER[key];
+            const Scene = key === 'billing' ? ShopScene : OutletScene;
+            return (
+              <Reveal key={p.id} delay={i * 100} className="flex">
+                <SmartLink href={p.href} hard={p.hard} newTab={p.newTab} className="rv-lift group flex w-full flex-col overflow-hidden rounded-[28px] border border-rv-line bg-white">
+                  <div className={cx('px-4 pt-4 md:px-6 md:pt-6', key === 'billing' ? 'bg-gradient-to-b from-rv-blue-soft to-white' : 'bg-gradient-to-b from-rv-violet-soft to-white')}>
+                    <Scene />
+                  </div>
+                  <div className="flex flex-1 flex-col px-6 pb-7 pt-5 md:px-8 md:pb-8">
+                    <div className="flex items-center gap-3.5">
+                      <span className="flex h-12 w-12 flex-none items-center justify-center rounded-2xl bg-white ring-1 ring-rv-line">
+                        {p.logo ? <img src={p.logo} alt="" className="h-8 w-8 object-contain" /> : <Icon name={p.icon} size={22} className="text-rv-blue" />}
+                      </span>
+                      <span>
+                        <span className="block text-[22px] font-semibold tracking-[-0.02em] text-rv-ink">{p.name}</span>
+                        <span className="block text-[14.5px] text-rv-slate">{c.for}</span>
+                      </span>
+                    </div>
+                    <ul className="mt-5 grid gap-2.5 text-[15px] text-rv-ink">{c.points.map((pt) => <CheckItem key={pt}>{pt}</CheckItem>)}</ul>
+                    <ul className="mt-5 flex flex-wrap gap-1.5" aria-label={`${p.name} is built for`}>
+                      {c.who.map((w) => <li key={w} className="rounded-full bg-rv-soft px-2.5 py-1 text-[12.5px] font-medium text-rv-slate">{w}</li>)}
+                    </ul>
+                    <span className="mt-auto inline-flex items-center gap-1.5 pt-7 text-[15px] font-semibold text-rv-blue">
+                      {p.external ? `Visit ${p.name}` : `See how ${shortName(p)} works`}<ArrowRight size={16} className="transition-transform group-hover:translate-x-0.5" />
+                    </span>
+                  </div>
+                </SmartLink>
+              </Reveal>
+            );
+          })}
+        </div>
+      </Container>
+    </section>
+  );
+}
+
 function BillingFeature({ p }) {
   const consult = useConsult();
   const copy = PRIMARY_COPY.billing;
@@ -254,6 +299,7 @@ export default function Home() {
   const consumption = primary.find((p) => p.visual === 'consumption');
   const otherPrimary = primary.filter((p) => p !== billing && p !== consumption);
   const aiProducts = [billing, consumption].filter(Boolean); // AI Plus ships in both
+  const chooser = [billing && { p: billing, key: 'billing' }, consumption && { p: consumption, key: 'consumption' }].filter(Boolean);
   const secondary = products.filter((p) => p.tier !== 'primary');
   const featured = secondary.find((p) => p.visual === 'construction' || /construction/i.test(p.slug)) || secondary[0];
   const rest = secondary.filter((p) => p !== featured);
@@ -280,10 +326,12 @@ export default function Home() {
               <span className="rv-pulse-dot h-1.5 w-1.5 rounded-full bg-rv-blue" />Business software &amp; technology solutions
             </p>
             <h1 className="mt-7 text-[40px] font-semibold leading-[1.04] tracking-[-0.04em] text-rv-ink sm:text-[58px] md:text-[72px]">
-              Smarter software.<br /><span className="rv-brand-text">Better business operations.</span>
+              Billing &amp; POS software<br /><span className="rv-brand-text">that runs your business.</span>
             </h1>
             <p className="mx-auto mt-6 max-w-[660px] text-[18px] leading-relaxed text-rv-slate md:text-[20px]">
-              We build intelligent, practical software that helps businesses manage billing, control operations and simplify everyday workflows.
+              {billing && consumption ? (
+                <><strong className="font-semibold text-rv-ink">{billing.name}</strong> for shops, pharmacies and wholesalers. <strong className="font-semibold text-rv-ink">{consumption.name}</strong> for salons, restaurants and cafés. Bill fast, keep stock and dues right, and see what to do next — even without internet.</>
+              ) : 'Practical software that helps businesses manage billing, stock and everyday operations.'}
             </p>
             <div className="mt-9 flex flex-col justify-center gap-3 sm:flex-row">
               <Button to="/products" size="lg" arrow className="shadow-[0_12px_32px_-12px_rgba(47,107,222,.7)]">Explore Our Products</Button>
@@ -298,8 +346,69 @@ export default function Home() {
         </Container>
       </section>
 
-      {/* 2. Who we are */}
-      <section id="about-us" className="scroll-mt-20 bg-white pb-20 md:pb-28">
+      {/* 2. Which product fits */}
+      {chooser.length > 0 && <ProductChooser items={chooser} />}
+
+      {/* 3. Primary products */}
+      {billing && <BillingFeature p={billing} />}
+      {consumption && <ConsumptionFeature p={consumption} />}
+      {otherPrimary.map((p, i) => <GenericShowcase key={p.id} p={p} i={i} />)}
+
+      {/* 4. More solutions */}
+      {featured && (
+        <Section id="more-solutions" className="relative">
+          <SectionHeading eyebrow="Other products" title="More solutions for specialized business needs." text="Purpose-built software for industries with workflows of their own." />
+          <div className="mt-14"><FeaturedSolution p={featured} /></div>
+          {rest.length > 0 && (
+            <div className={cx('mt-6 grid gap-5', rest.length > 1 && 'sm:grid-cols-2', rest.length >= 3 && 'lg:grid-cols-3')}>
+              {rest.map((p, i) => <Reveal key={p.id} delay={(i % 3) * 80} className="flex [&>*]:w-full"><SolutionTile p={p} wide={rest.length === 1} /></Reveal>)}
+            </div>
+          )}
+          <div className="mt-10 text-center"><Button to="/products" variant="outline" arrow>View all products</Button></div>
+        </Section>
+      )}
+
+      {/* 5. AI Plus — intelligence inside the products */}
+      <section id="innovation" className="relative scroll-mt-20 overflow-hidden bg-rv-night py-20 text-white md:py-28">
+        <Glow className="rv-glow-b -left-32 top-1/3 h-[420px] w-[420px] bg-[#29ABE2]/20" />
+        <Glow className="rv-glow-a right-0 -top-40 h-[480px] w-[480px] bg-[#7B3FE4]/25" />
+        <Container className="relative">
+          <div className="grid items-center gap-12 lg:grid-cols-[1fr_1.25fr] lg:gap-16">
+            <Reveal>
+              <p className="text-[13px] font-semibold uppercase tracking-[0.12em] text-[#8FD3F2]">AI Plus{aiProducts.length ? ` · in ${aiProducts.map((p) => p.name).join(' and ')}` : ''}</p>
+              <h2 className="mt-3 text-[30px] font-semibold leading-[1.1] tracking-[-0.03em] md:text-[42px]">Business software that tells you <span className="rv-brand-text">what to do next.</span></h2>
+              <p className="mt-5 text-[17px] leading-relaxed text-white/70">AI Plus reads the bills you already make and turns them into a short list of what needs doing today. The lists are worked out on your own computer, so they work without internet — and AI Plus online adds AI answers on top when you want them.</p>
+              <div className="mt-8 hidden lg:block"><IntelligenceOrb /></div>
+              <p className="mt-8 rounded-2xl border border-white/10 bg-white/[0.04] p-4 text-[14px] leading-relaxed text-white/65 lg:mt-4">
+                <span className="font-semibold text-white">What leaves your business:</span> nothing, for the offline lists. AI Plus online is an optional subscription and sends only totals — never customer names or phone numbers. If it cannot be reached, billing carries on as normal.
+              </p>
+              {aiProducts.length > 0 && (
+                <div className="mt-7 flex flex-wrap gap-3">
+                  {aiProducts.map((p, i) => <Button key={p.id} to={p.href} hard={p.hard} variant={i ? 'outline-dark' : 'light'} arrow>AI Plus in {p.name}</Button>)}
+                </div>
+              )}
+            </Reveal>
+            <ul className="grid gap-4 sm:grid-cols-2">
+              {AI_PLUS.map((a, i) => (
+                <Reveal as="li" key={a.title} delay={(i % 2) * 90}>
+                  <div className="h-full rounded-2xl border border-white/10 bg-white/[0.04] p-5 transition-colors hover:border-white/20 hover:bg-white/[0.07]">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="flex h-10 w-10 flex-none items-center justify-center rounded-xl bg-gradient-to-br from-[#29ABE2]/25 to-[#7B3FE4]/30 text-white ring-1 ring-white/10"><Icon name={a.icon} size={19} /></span>
+                      <span className={cx('rounded-full px-2 py-0.5 text-[11px] font-medium ring-1', a.online ? 'bg-[#7B3FE4]/20 text-[#D6C5FB] ring-[#B79CF5]/30' : 'bg-emerald-400/10 text-emerald-200 ring-emerald-300/25')}>{a.online ? 'AI Plus online' : 'Works offline'}</span>
+                    </div>
+                    <h3 className="mt-4 text-[16px] font-semibold">{a.title}</h3>
+                    <p className="mt-1.5 text-[14.5px] leading-relaxed text-white/60">{a.text}</p>
+                    {a.only && <p className="mt-2 text-[12.5px] text-white/45">In {a.only}</p>}
+                  </div>
+                </Reveal>
+              ))}
+            </ul>
+          </div>
+        </Container>
+      </section>
+
+      {/* 6. Who we are */}
+      <section id="about-us" className="scroll-mt-20 bg-white py-20 md:py-28">
         <Container>
           <div className="grid gap-12 lg:grid-cols-[1.1fr_1fr] lg:gap-16">
             <Reveal>
@@ -384,26 +493,7 @@ export default function Home() {
         </Container>
       </section>
 
-      {/* 3. Primary products */}
-      {billing && <BillingFeature p={billing} />}
-      {consumption && <ConsumptionFeature p={consumption} />}
-      {otherPrimary.map((p, i) => <GenericShowcase key={p.id} p={p} i={i} />)}
-
-      {/* 4. More solutions */}
-      {featured && (
-        <Section id="more-solutions" className="relative">
-          <SectionHeading eyebrow="Other products" title="More solutions for specialized business needs." text="Purpose-built software for industries with workflows of their own." />
-          <div className="mt-14"><FeaturedSolution p={featured} /></div>
-          {rest.length > 0 && (
-            <div className={cx('mt-6 grid gap-5', rest.length > 1 && 'sm:grid-cols-2', rest.length >= 3 && 'lg:grid-cols-3')}>
-              {rest.map((p, i) => <Reveal key={p.id} delay={(i % 3) * 80} className="flex [&>*]:w-full"><SolutionTile p={p} wide={rest.length === 1} /></Reveal>)}
-            </div>
-          )}
-          <div className="mt-10 text-center"><Button to="/products" variant="outline" arrow>View all products</Button></div>
-        </Section>
-      )}
-
-      {/* 5. Problems we solve */}
+      {/* 7. Problems we solve */}
       <section className="relative overflow-hidden bg-rv-soft py-20 md:py-28">
         <Glow className="-right-40 top-0 h-[380px] w-[380px] bg-[#7B3FE4]/10" />
         <Container className="relative">
@@ -425,7 +515,7 @@ export default function Home() {
         </Container>
       </section>
 
-      {/* 6. Our approach */}
+      {/* 8. Our approach */}
       <Section id="approach">
         <SectionHeading eyebrow="Our approach" title="How we turn business problems into practical software." text="The same four steps behind every product we build — and every project we take on." />
         <ol className="relative mt-16 grid gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
@@ -441,46 +531,7 @@ export default function Home() {
         </ol>
       </Section>
 
-      {/* 7. AI Plus — intelligence inside the products */}
-      <section id="innovation" className="relative scroll-mt-20 overflow-hidden bg-rv-night py-20 text-white md:py-28">
-        <Glow className="rv-glow-b -left-32 top-1/3 h-[420px] w-[420px] bg-[#29ABE2]/20" />
-        <Glow className="rv-glow-a right-0 -top-40 h-[480px] w-[480px] bg-[#7B3FE4]/25" />
-        <Container className="relative">
-          <div className="grid items-center gap-12 lg:grid-cols-[1fr_1.25fr] lg:gap-16">
-            <Reveal>
-              <p className="text-[13px] font-semibold uppercase tracking-[0.12em] text-[#8FD3F2]">AI Plus{aiProducts.length ? ` · in ${aiProducts.map((p) => p.name).join(' and ')}` : ''}</p>
-              <h2 className="mt-3 text-[30px] font-semibold leading-[1.1] tracking-[-0.03em] md:text-[42px]">Business software that tells you <span className="rv-brand-text">what to do next.</span></h2>
-              <p className="mt-5 text-[17px] leading-relaxed text-white/70">AI Plus reads the bills you already make and turns them into a short list of what needs doing today. The lists are worked out on your own computer, so they work without internet — and AI Plus online adds AI answers on top when you want them.</p>
-              <div className="mt-8 hidden lg:block"><IntelligenceOrb /></div>
-              <p className="mt-8 rounded-2xl border border-white/10 bg-white/[0.04] p-4 text-[14px] leading-relaxed text-white/65 lg:mt-4">
-                <span className="font-semibold text-white">What leaves your business:</span> nothing, for the offline lists. AI Plus online is an optional subscription and sends only totals — never customer names or phone numbers. If it cannot be reached, billing carries on as normal.
-              </p>
-              {aiProducts.length > 0 && (
-                <div className="mt-7 flex flex-wrap gap-3">
-                  {aiProducts.map((p, i) => <Button key={p.id} to={p.href} hard={p.hard} variant={i ? 'outline-dark' : 'light'} arrow>AI Plus in {p.name}</Button>)}
-                </div>
-              )}
-            </Reveal>
-            <ul className="grid gap-4 sm:grid-cols-2">
-              {AI_PLUS.map((a, i) => (
-                <Reveal as="li" key={a.title} delay={(i % 2) * 90}>
-                  <div className="h-full rounded-2xl border border-white/10 bg-white/[0.04] p-5 transition-colors hover:border-white/20 hover:bg-white/[0.07]">
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="flex h-10 w-10 flex-none items-center justify-center rounded-xl bg-gradient-to-br from-[#29ABE2]/25 to-[#7B3FE4]/30 text-white ring-1 ring-white/10"><Icon name={a.icon} size={19} /></span>
-                      <span className={cx('rounded-full px-2 py-0.5 text-[11px] font-medium ring-1', a.online ? 'bg-[#7B3FE4]/20 text-[#D6C5FB] ring-[#B79CF5]/30' : 'bg-emerald-400/10 text-emerald-200 ring-emerald-300/25')}>{a.online ? 'AI Plus online' : 'Works offline'}</span>
-                    </div>
-                    <h3 className="mt-4 text-[16px] font-semibold">{a.title}</h3>
-                    <p className="mt-1.5 text-[14.5px] leading-relaxed text-white/60">{a.text}</p>
-                    {a.only && <p className="mt-2 text-[12.5px] text-white/45">In {a.only}</p>}
-                  </div>
-                </Reveal>
-              ))}
-            </ul>
-          </div>
-        </Container>
-      </section>
-
-      {/* 8. Why Reyven */}
+      {/* 9. Why Reyven */}
       <Section id="why">
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           <Reveal className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#123A8F] via-rv-blue to-[#6F2FD6] p-8 text-white sm:col-span-2 md:p-10 lg:col-span-1 lg:row-span-3">
@@ -591,7 +642,7 @@ export default function Home() {
         </Section>
       )}
 
-      {/* 9. Final call to action */}
+      {/* 10. Final call to action */}
       <HomeCta />
     </>
   );

@@ -6,7 +6,7 @@ import {
   BarChart3, FolderOpen, ShieldCheck, Code2, Database, LayoutDashboard, ClipboardList, Eye, Target, Handshake, Clock,
   Globe, Smartphone, Lock, Cloud, Zap, Printer, Wallet, Calculator, GraduationCap, Stethoscope, ShoppingCart, Factory,
   Sparkles, MessageSquare, Bell, CalendarDays, MapPin, Rocket, Lightbulb, Search, Headphones, Plug, BookOpen, Cpu, WifiOff,
-  PenTool, LineChart, ScanText, Keyboard, TrendingUp, BellRing
+  PenTool, LineChart, ScanText, Keyboard, TrendingUp, BellRing, ScanBarcode, IndianRupee, ChefHat, QrCode, HandCoins, PackageCheck, ArrowRightLeft, HardDrive, Monitor, Ticket, ClipboardCheck, Banknote, NotebookPen, ShoppingBag, PiggyBank, Wifi, Tablet, MonitorSmartphone, CookingPot, Percent, UserCheck, Undo2
 } from 'lucide-react';
 
 const ICONS = {
@@ -15,7 +15,7 @@ const ICONS = {
   BarChart3, FolderOpen, ShieldCheck, Code2, Database, LayoutDashboard, ClipboardList, Eye, Target, Handshake, Clock,
   Globe, Smartphone, Lock, Cloud, Zap, Printer, Wallet, Calculator, GraduationCap, Stethoscope, ShoppingCart, Factory,
   Sparkles, MessageSquare, Bell, CalendarDays, MapPin, Rocket, Lightbulb, Search, Headphones, Plug, BookOpen, Cpu, WifiOff,
-  PenTool, LineChart, ScanText, Keyboard, TrendingUp, BellRing
+  PenTool, LineChart, ScanText, Keyboard, TrendingUp, BellRing, ScanBarcode, IndianRupee, ChefHat, QrCode, HandCoins, PackageCheck, ArrowRightLeft, HardDrive, Monitor, Ticket, ClipboardCheck, Banknote, NotebookPen, ShoppingBag, PiggyBank, Wifi, Tablet, MonitorSmartphone, CookingPot, Percent, UserCheck, Undo2
 };
 export const ICON_NAMES = Object.keys(ICONS).filter((n) => n !== 'ArrowRight' && n !== 'Check').sort();
 

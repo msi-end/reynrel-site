@@ -13,18 +13,22 @@
     "visual": "billing",
     "benefits": [
       {
+        "icon": "Layers",
         "title": "One system instead of several",
         "description": "Counter bills, GST invoices, stock and accounts stay in step."
       },
       {
+        "icon": "Calculator",
         "title": "Fewer billing errors",
         "description": "Tax, totals, units, due dates and numbering are worked out for you."
       },
       {
+        "icon": "HandCoins",
         "title": "Money owed, always clear",
         "description": "Customer and supplier balances match the bills, and AI Plus lists who to collect from."
       },
       {
+        "icon": "FileText",
         "title": "Less month-end work",
         "description": "GSTR-1, GSTR-3B and registers are ready when your accountant asks."
       }
@@ -171,14 +175,80 @@
         "enabled": true,
         "eyebrow": "BillingOS",
         "title": "Bill faster, stay GST-ready and know what to do today.",
-        "text": "BillingOS bills walk-in customers on a fast counter and raises GST tax invoices for business buyers from the same system. Switch on stock, warehouses, purchases, business documents and barcode labels when you need them. AI Plus reads your own bills and tells you what to do today — who to collect from, what to order and where profit is slipping. It runs on your own PC, with or without internet.",
+        "text": "Bill at the counter, raise GST invoices, and keep stock, dues and GST reports right — in one system on your own PC. AI Plus reads your bills and tells you what to do today.",
         "points": [
           "Works offline on your own PC",
           "GSTR-1 and GSTR-3B ready",
           "Retail, B2B or both",
           "AI Plus: what to do today"
         ],
-        "visual": "billing"
+        "visual": "billing-stage"
+      },
+      {
+        "id": "overview",
+        "type": "overview",
+        "enabled": true,
+        "title": "How BillingOS works",
+        "subtitle": "You bill, buy and collect as you do today. BillingOS keeps everything else up to date.",
+        "inputsLabel": "",
+        "outputsLabel": "",
+        "inputs": [
+          {
+            "icon": "ScanBarcode",
+            "title": "Bill customers",
+            "description": "Scan or tap items at the counter, or raise a GST invoice."
+          },
+          {
+            "icon": "Truck",
+            "title": "Enter supplier bills",
+            "description": "Type them in, or let AI Plus online read a photo."
+          },
+          {
+            "icon": "Wallet",
+            "title": "Take payments",
+            "description": "Cash, UPI, card, credit or split."
+          }
+        ],
+        "outputs": [
+          {
+            "icon": "Boxes",
+            "title": "Stock updates itself",
+            "description": "Every sale, purchase and return moves stock, by batch, unit and warehouse."
+          },
+          {
+            "icon": "HandCoins",
+            "title": "Dues stay clear",
+            "description": "Customer and supplier ledgers, with WhatsApp reminders."
+          },
+          {
+            "icon": "FileText",
+            "title": "GST reports are ready",
+            "description": "GSTR-1 and GSTR-3B from the same bills."
+          },
+          {
+            "icon": "Sparkles",
+            "title": "AI Plus lists what to do",
+            "description": "Who to collect from, what to order and where profit slips."
+          }
+        ],
+        "notes": [
+          {
+            "icon": "WifiOff",
+            "title": "Works without internet"
+          },
+          {
+            "icon": "Monitor",
+            "title": "Runs on your own PC"
+          },
+          {
+            "icon": "Smartphone",
+            "title": "Phones over the shop Wi-Fi"
+          },
+          {
+            "icon": "ShieldCheck",
+            "title": "Automatic daily backup"
+          }
+        ]
       },
       {
         "id": "industries",
@@ -196,35 +266,43 @@
         "items": [
           {
             "title": "Queues at the counter",
-            "description": "Handwritten bills and searching for prices slow every sale."
+            "description": "Handwritten bills and searching for prices slow every sale.",
+            "solution": "A fast POS with barcode scanning, product cards, and hold and resume."
           },
           {
             "title": "Stock you are never sure about",
-            "description": "Items run out before you notice, expire on the shelf or sit unsold."
+            "description": "Items run out before you notice, expire on the shelf or sit unsold.",
+            "solution": "Stock moves with every bill, with low-stock and expiry alerts, and AI Plus lists what to order."
           },
           {
             "title": "Credit that slips",
-            "description": "Udhar is spread across notebooks and memory."
+            "description": "Udhar is spread across notebooks and memory.",
+            "solution": "Every udhar sits in the customer’s ledger, with a WhatsApp reminder one click away."
           },
           {
             "title": "Invoices with missing details",
-            "description": "Buyer’s order, dispatch and e-way bill details typed separately."
+            "description": "Buyer’s order, dispatch and e-way bill details typed separately.",
+            "solution": "Advanced Billing puts the buyer’s order, dispatch and delivery details on the invoice."
           },
           {
             "title": "Outstanding you cannot see",
-            "description": "Payments received do not clearly close specific bills."
+            "description": "Payments received do not clearly close specific bills.",
+            "solution": "Each receipt settles the chosen bill first, then the oldest open bills."
           },
           {
             "title": "Boxes on the bill, pieces on the shelf",
-            "description": "Wholesale and retail quantities counted in different units."
+            "description": "Wholesale and retail quantities counted in different units.",
+            "solution": "A second unit per product — 1 BOX = 24 PCS — on every bill and purchase."
           },
           {
             "title": "Stock in several places",
-            "description": "Godown and shop stock kept in different registers."
+            "description": "Godown and shop stock kept in different registers.",
+            "solution": "Stock by warehouse, with transfers and low-stock alerts for each location."
           },
           {
             "title": "Problems found too late",
-            "description": "Overdue payments, slow stock and below-cost sales hide in reports nobody opens."
+            "description": "Overdue payments, slow stock and below-cost sales hide in reports nobody opens.",
+            "solution": "AI Plus puts overdue payments, slow stock and below-cost sales on today’s list."
           }
         ]
       },
@@ -345,26 +423,32 @@
         "subtitle": "",
         "steps": [
           {
+            "icon": "Package",
             "title": "Add products",
             "description": "Products with HSN, GST rate, units, prices and opening stock — imported or added."
           },
           {
+            "icon": "Truck",
             "title": "Record purchases",
             "description": "Supplier bills update stock, cost and input tax credit."
           },
           {
+            "icon": "Receipt",
             "title": "Bill customers",
             "description": "POS for the counter, GST invoices for businesses."
           },
           {
+            "icon": "Wallet",
             "title": "Collect payments",
             "description": "Receipts settle bills; dues and advances stay correct."
           },
           {
+            "icon": "Sparkles",
             "title": "Act on AI Plus",
             "description": "Each day: who to collect from, what to order, what to fix."
           },
           {
+            "icon": "BarChart3",
             "title": "Review and file",
             "description": "Profit, stock and GSTR-1 / GSTR-3B from the same data."
           }
@@ -484,18 +568,22 @@
     "visual": "consumption",
     "benefits": [
       {
+        "icon": "Zap",
         "title": "Shorter queues",
         "description": "One touch screen with your popular items up front, and orders sent straight to the kitchen."
       },
       {
+        "icon": "Users",
         "title": "Regulars recognised",
         "description": "Visit history and dues on every bill."
       },
       {
+        "icon": "IndianRupee",
         "title": "Know what each item costs",
         "description": "Recipes use up stock with every bill and show the material cost per item."
       },
       {
+        "icon": "ShieldCheck",
         "title": "Reliable at rush hour",
         "description": "No duplicate bills, and billing continues if the network drops."
       }
@@ -624,14 +712,85 @@
         "enabled": true,
         "eyebrow": "OutletOS",
         "title": "Fast billing for your outlet — and know what every item really costs.",
-        "text": "OutletOS is built around the bill, not the stockroom. Bill fast on a touch screen, recognise regular customers, send orders to the kitchen, book appointments and collect udhaar. Switch on Inventory & recipes and every bill uses up its ingredients or products automatically, so you see what each item really costs and where stock is wasted. Expenses and salaries flow into real profit, and AI Plus lists what to do today.",
+        "text": "Touch billing for salons, restaurants and cafés. Orders go to the kitchen, every bill uses up its recipe, and expenses flow into real profit. AI Plus lists what to do today.",
         "points": [
           "Fast touch billing",
           "KOT, QR menu and appointments",
           "Recipes that track stock use",
           "Desktop, tablet and phone"
         ],
-        "visual": "consumption"
+        "visual": "outlet-stage"
+      },
+      {
+        "id": "overview",
+        "type": "overview",
+        "enabled": true,
+        "title": "How OutletOS works",
+        "subtitle": "Your team bills and serves as usual. OutletOS keeps the kitchen, stock, customers and profit up to date.",
+        "inputsLabel": "",
+        "outputsLabel": "",
+        "inputs": [
+          {
+            "icon": "Receipt",
+            "title": "Bill orders and services",
+            "description": "Tap items on a touch screen, or bill a token or an appointment."
+          },
+          {
+            "icon": "PackageCheck",
+            "title": "Record stock in and waste",
+            "description": "Stock in, used, waste and count entries."
+          },
+          {
+            "icon": "Wallet",
+            "title": "Add expenses and salaries",
+            "description": "Rent, utilities, purchases and staff pay."
+          }
+        ],
+        "outputs": [
+          {
+            "icon": "ChefHat",
+            "title": "The kitchen gets the order",
+            "description": "As a KOT or on the kitchen screen."
+          },
+          {
+            "icon": "Boxes",
+            "title": "Recipes use up stock",
+            "description": "Every bill takes its ingredients or products out of stock."
+          },
+          {
+            "icon": "Users",
+            "title": "Regulars are recognised",
+            "description": "Visits, usual items and udhaar on every bill."
+          },
+          {
+            "icon": "TrendingUp",
+            "title": "You see real profit",
+            "description": "Sales minus material cost and every expense."
+          },
+          {
+            "icon": "Sparkles",
+            "title": "AI Plus lists what to do",
+            "description": "Udhaar to collect, regulars to call and prices to fix."
+          }
+        ],
+        "notes": [
+          {
+            "icon": "WifiOff",
+            "title": "Bills queue offline and sync later"
+          },
+          {
+            "icon": "MonitorSmartphone",
+            "title": "Desktop, tablet and phone"
+          },
+          {
+            "icon": "UserCheck",
+            "title": "Staff roles and sign-in"
+          },
+          {
+            "icon": "ShieldCheck",
+            "title": "Daily backup, last 14 kept"
+          }
+        ]
       },
       {
         "id": "industries",
@@ -649,35 +808,43 @@
         "items": [
           {
             "title": "Regular clients forgotten",
-            "description": "No record of visits, usual services or dues."
+            "description": "No record of visits, usual services or dues.",
+            "solution": "Type a phone number and visits, usual services and dues come up on the bill."
           },
           {
             "title": "Orders lost on the way to the kitchen",
-            "description": "Shouted or handwritten orders get missed at rush hour."
+            "description": "Shouted or handwritten orders get missed at rush hour.",
+            "solution": "Items go to the kitchen as a KOT or on the kitchen screen, from New to Served."
           },
           {
             "title": "Staff pay worked out by hand",
-            "description": "Commission and salaries in a separate notebook."
+            "description": "Commission and salaries in a separate notebook.",
+            "solution": "Monthly, daily, hourly or commission pay, with advances and bonuses, recorded next to sales."
           },
           {
             "title": "Product usage unknown",
-            "description": "Shampoo, colour and ingredients used without tracking."
+            "description": "Shampoo, colour and ingredients used without tracking.",
+            "solution": "Recipes take shampoo, colour and ingredients out of stock with every bill."
           },
           {
             "title": "Rush-hour billing",
-            "description": "Running tables, takeaway and split payments at the same time."
+            "description": "Running tables, takeaway and split payments at the same time.",
+            "solution": "Hold running tables, pick the order type and take split payments on one touch screen."
           },
           {
             "title": "Sales known, profit unknown",
-            "description": "Rent, salaries and purchases kept somewhere else."
+            "description": "Rent, salaries and purchases kept somewhere else.",
+            "solution": "Rent, salaries and purchases flow into net profit, next to your sales."
           },
           {
             "title": "Ingredient wastage",
-            "description": "Spoilage and over-portioning go unrecorded."
+            "description": "Spoilage and over-portioning go unrecorded.",
+            "solution": "Record waste and counts; the stock usage report shows what was used and wasted."
           },
           {
             "title": "Double-booked chairs",
-            "description": "Appointments kept in a diary that only one person can see."
+            "description": "Appointments kept in a diary that only one person can see.",
+            "solution": "An appointment calendar with stylists and services — no double booking."
           }
         ]
       },
@@ -796,22 +963,27 @@
         "subtitle": "",
         "steps": [
           {
+            "icon": "ClipboardList",
             "title": "Set up your menu",
             "description": "Services or items with photos, variants, prices, GST and recipes."
           },
           {
+            "icon": "Receipt",
             "title": "Bill at the counter",
             "description": "Tap, send to the kitchen, take payment, print a receipt."
           },
           {
+            "icon": "PackageCheck",
             "title": "Record stock and expenses",
             "description": "Stock in, waste and counts; rent, utilities and salaries."
           },
           {
+            "icon": "Sparkles",
             "title": "Act on AI Plus",
             "description": "Dues to collect, regulars to call back, prices to fix."
           },
           {
+            "icon": "TrendingUp",
             "title": "See real profit",
             "description": "Sales minus material cost and every expense."
           }
@@ -931,18 +1103,22 @@
     "visual": "docgen",
     "benefits": [
       {
+        "icon": "FileText",
         "title": "Consistent documents",
         "description": "Every document follows the same template."
       },
       {
+        "icon": "Keyboard",
         "title": "Less retyping",
         "description": "Products and services are saved once."
       },
       {
+        "icon": "FolderOpen",
         "title": "Everything in one place",
         "description": "Saved documents are easy to find again."
       },
       {
+        "icon": "Printer",
         "title": "Ready to share",
         "description": "PDFs for print, email or WhatsApp."
       }
@@ -1122,18 +1298,22 @@
         "subtitle": "",
         "steps": [
           {
+            "icon": "Building2",
             "title": "Add your details",
             "description": "Business details and your products and services."
           },
           {
+            "icon": "LayoutDashboard",
             "title": "Pick a template",
             "description": "Invoice, sales order or another document."
           },
           {
+            "icon": "ClipboardList",
             "title": "Fill in the items",
             "description": "Choose from your saved lists."
           },
           {
+            "icon": "Printer",
             "title": "Save and download",
             "description": "Keep it in saved documents and get the PDF."
           }
@@ -1246,18 +1426,22 @@
     "visual": "construction",
     "benefits": [
       {
+        "icon": "Database",
         "title": "One source of truth",
         "description": "Projects, people and expenses together."
       },
       {
+        "icon": "Wallet",
         "title": "Spend under control",
         "description": "Expenses recorded against each project."
       },
       {
+        "icon": "Users",
         "title": "Clear responsibility",
         "description": "Everyone knows which project they are on."
       },
       {
+        "icon": "BarChart3",
         "title": "Progress you can see",
         "description": "Phase-wise status without phone calls."
       }
@@ -1435,18 +1619,22 @@
         "subtitle": "",
         "steps": [
           {
+            "icon": "HardHat",
             "title": "Create the project",
             "description": "Basic details and the team."
           },
           {
+            "icon": "Layers",
             "title": "Plan phases",
             "description": "Phases and subphases for the work."
           },
           {
+            "icon": "Wallet",
             "title": "Record expenses",
             "description": "Costs as they happen, against the project."
           },
           {
+            "icon": "BarChart3",
             "title": "Track progress",
             "description": "Progress and spend in one view."
           }

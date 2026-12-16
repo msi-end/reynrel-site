@@ -70,6 +70,20 @@ export const PRIMARY_COPY = {
 };
 
 // Billing preview tabs: built-in interface illustrations (sample data). The hero already shows the dashboard.
+// Homepage "which product fits" cards, keyed by the product's built-in visual.
+export const CHOOSER = {
+  billing: {
+    for: 'For shops, pharmacies and wholesalers',
+    points: ['Counter bills and GST invoices from one system', 'Stock with batches, expiry and boxes and pieces', 'Dues, GSTR-1 / GSTR-3B and AI Plus'],
+    who: ['Kirana', 'Supermarkets', 'Pharmacies', 'Distributors', 'Electronics & hardware']
+  },
+  consumption: {
+    for: 'For salons, restaurants and cafés',
+    points: ['Touch billing, KOT and appointments', 'Recipes use up stock with every bill', 'Real profit after expenses and salaries'],
+    who: ['Salons', 'Restaurants', 'Cafés', 'Bakeries']
+  }
+};
+
 export const BILLING_TABS = [
   { key: 'aiplus', label: 'AI Plus' },
   { key: 'stock', label: 'Inventory' },
