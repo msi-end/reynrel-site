@@ -18,7 +18,7 @@ export function ProductsIndex() {
   return (
     <>
       <Seo page="products" title="Business Software Products" path="/products"
-        description="Billing, consumption management, document generation and other business software from Reyven Technologies. Compare products and book a demo."
+        description="BillingOS for billing and GST, OutletOS for salons, restaurants and cafés, DocGen and other business software from Reyven Technologies. Compare products and book a demo."
         jsonLd={[breadcrumbLd(base, crumbs), {
           '@context': 'https://schema.org', '@type': 'ItemList', name: 'Products',
           itemListElement: products.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: p.external ? p.href : `${base}${p.href}`, name: p.name }))

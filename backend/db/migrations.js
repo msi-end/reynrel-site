@@ -100,6 +100,71 @@ const steps = [
       if (p.order === 3) p.order = 11;
       p.updatedAt = now();
     }
+  },
+  {
+    version: 4,
+    name: 'BillingOS and OutletOS: product names and content follow the current releases',
+    run(d) {
+      // The two primary products were renamed (General Billing Software → BillingOS, Consumption
+      // Management Software → OutletOS) and gained AI Plus, recipes, KOT and more. Their written
+      // content is replaced from the seed; what only the admin can know is kept: placement,
+      // publishing, media (logo if set, screenshots, videos, banner), destination, header/footer,
+      // pricing plans, testimonials and any section added in the admin. URLs do not change.
+      const seed = JSON.parse(fs.readFileSync(path.join(__dirname, 'seed', 'products.json'), 'utf8'));
+      const CONTENT = ['name', 'tagline', 'shortDescription', 'fullDescription', 'benefits', 'features', 'useCases', 'industries', 'faqs'];
+      const KEEP_SECTIONS = ['pricing', 'proof']; // filled in the admin
+      const RETIRED_SECTIONS = ['roadmap']; // consumption tracking shipped; the old roadmap no longer applies
+      const t = now();
+      for (const slug of ['billing-software', 'consumption-management']) {
+        const p = (d.products || []).find((x) => x.slug === slug && !x.legacy);
+        const s = seed.find((x) => x.slug === slug);
+        if (!p || !s) continue;
+        const was = p.name;
+        for (const k of CONTENT) p[k] = structuredClone(s[k]);
+        if (!p.logo) p.logo = s.logo;
+        p.seo = { ...(p.seo || {}), title: s.seo.title, description: s.seo.description };
+
+        const old = Array.isArray(p.sections) ? p.sections : [];
+        const seedIds = new Set(s.sections.map((x) => x.id));
+        const sections = s.sections.map((x) => {
+          const mine = old.find((o) => o.id === x.id);
+          if (mine && KEEP_SECTIONS.includes(x.id)) return mine;
+          return { ...structuredClone(x), enabled: mine ? mine.enabled !== false : x.enabled };
+        });
+        // Sections added in the admin go just before pricing, in their original order.
+        const added = old.filter((o) => !seedIds.has(o.id) && !RETIRED_SECTIONS.includes(o.id));
+        const at = sections.findIndex((x) => x.id === 'pricing');
+        sections.splice(at < 0 ? sections.length : at, 0, ...added);
+        p.sections = sections;
+        p.updatedAt = t;
+        console.log(was === p.name ? `Updated product content: ${p.name}` : `Renamed product "${was}" to "${p.name}" and updated its content (/products/${slug})`);
+      }
+
+      // Seeded articles that named the old products or called consumption tracking "in development".
+      // A sentence is swapped only where it is still word for word as seeded.
+      const POST_FIXES = [
+        ['Our [General Billing Software](/products/billing-software) is one example of this approach: counter billing, GST invoices and inventory share one set of data.',
+          'Our billing software, [BillingOS](/products/billing-software), is one example of this approach: counter billing, GST invoices and inventory share one set of data.'],
+        ['Software can deduct materials automatically with every bill and produce the comparison for you. Material consumption and wastage tracking are in development in our [Consumption Management Software](/products/consumption-management); billing, customers, expenses and profit reports are available today.',
+          'Software can deduct materials automatically with every bill, so the stock record shows what should be left and a count shows what is. In [OutletOS](/products/consumption-management) each product can have a recipe: every bill uses up its materials, waste and counts are recorded, and the stock usage report shows what each item used.'],
+        ['- Where [consumption management software](/products/consumption-management) fits (note: consumption tracking is in development)',
+          '- Where recipe-based stock in [OutletOS](/products/consumption-management) fits'],
+        ['- Software support (consumption tracking in development in our product)',
+          '- Software support: recipes per service in [OutletOS](/products/consumption-management)']
+      ];
+      for (const post of d.posts || []) {
+        if (typeof post.content !== 'string') continue;
+        const before = post.content;
+        for (const [from, to] of POST_FIXES) post.content = post.content.split(from).join(to);
+        if (post.content !== before) post.updatedAt = t;
+      }
+
+      // The product names as URLs, for people who type them.
+      for (const [from, to] of [['/products/billingos', '/products/billing-software'], ['/products/outletos', '/products/consumption-management']]) {
+        if (d.redirects.some((x) => x.from === from)) continue;
+        d.redirects.push({ id: nanoid(), from, to, code: '301', enabled: true, note: 'Product name', hits: 0, createdAt: t, updatedAt: t });
+      }
+    }
   }
 ];
 

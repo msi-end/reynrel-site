@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { AlertTriangle, Boxes, CheckCircle2, Receipt, TrendingUp } from 'lucide-react';
+import { Boxes, CheckCircle2, Lightbulb, Receipt, TrendingUp } from 'lucide-react';
 import { BillingDashboard } from './Mockups';
 import { Icon, cx } from './ui';
 
@@ -106,7 +106,7 @@ export function HeroStage() {
   );
 }
 
-/** Concept illustration: a sale linked to the materials it is expected to use. */
+/** OutletOS recipes: a bill uses up the materials in its recipe (Inventory & recipes module). Sample data. */
 export function ConsumptionFlow({ examples }) {
   const keys = Object.keys(examples);
   const [active, setActive] = useState(keys[0]);
@@ -122,7 +122,7 @@ export function ConsumptionFlow({ examples }) {
             </button>
           ))}
         </div>
-        <span className="rounded-full bg-amber-400/15 px-2.5 py-1 text-[11.5px] font-medium text-amber-200 ring-1 ring-amber-300/30">Concept · in development</span>
+        <span className="rounded-full bg-emerald-400/10 px-2.5 py-1 text-[11.5px] font-medium text-emerald-200 ring-1 ring-emerald-300/25">Available · Inventory &amp; recipes</span>
       </div>
 
       <div id="rv-consumption-panel" role="tabpanel" key={active} className="rv-fade-panel mt-5 grid gap-3 text-white">
@@ -133,30 +133,27 @@ export function ConsumptionFlow({ examples }) {
         </div>
         <div className="flex justify-center" aria-hidden="true"><span className="rv-line-flow h-7 w-[2px] rounded-full" /></div>
         <div className="rounded-2xl border border-white/10 bg-white/[0.06] p-4">
-          <p className="text-[11.5px] font-medium uppercase tracking-[0.08em] text-white/55">2 · Materials linked to the sale</p>
+          <p className="text-[11.5px] font-medium uppercase tracking-[0.08em] text-white/55">2 · Recipe used up automatically</p>
           <table className="mt-3 w-full text-[13.5px]">
-            <thead><tr className="text-left text-[12px] text-white/50"><th className="pb-2 font-medium">Material</th><th className="pb-2 text-right font-medium">Expected</th><th className="pb-2 text-right font-medium">Actual</th></tr></thead>
+            <thead><tr className="text-left text-[12px] text-white/50"><th className="pb-2 font-medium">Material</th><th className="pb-2 text-right font-medium">This bill</th><th className="pb-2 text-right font-medium">Stock left</th></tr></thead>
             <tbody>
-              {ex.materials.map(([m, e, a]) => {
-                const over = e !== a;
-                return (
-                  <tr key={m} className="border-t border-white/10">
-                    <td className="py-2 text-white/90">{m}</td>
-                    <td className="py-2 text-right tabular-nums text-white/70">{e}</td>
-                    <td className={cx('py-2 text-right tabular-nums', over ? 'font-semibold text-amber-300' : 'text-white/90')}>{a}</td>
-                  </tr>
-                );
-              })}
+              {ex.materials.map(([m, used, left, flag]) => (
+                <tr key={m} className="border-t border-white/10">
+                  <td className="py-2 text-white/90">{m}</td>
+                  <td className="py-2 text-right tabular-nums text-white/70">−{used}</td>
+                  <td className={cx('py-2 text-right tabular-nums', flag ? 'font-semibold text-amber-300' : 'text-white/90')}>{left}</td>
+                </tr>
+              ))}
             </tbody>
           </table>
         </div>
         <div className="flex justify-center" aria-hidden="true"><span className="rv-line-flow h-7 w-[2px] rounded-full" /></div>
         <div className="flex items-start gap-3 rounded-2xl border border-amber-300/25 bg-amber-300/10 p-4">
-          <AlertTriangle size={18} className="mt-0.5 flex-none text-amber-300" aria-hidden="true" />
+          <Lightbulb size={18} className="mt-0.5 flex-none text-amber-300" aria-hidden="true" />
           <p className="text-[14px] leading-relaxed text-white/85"><span className="block text-[11.5px] font-medium uppercase tracking-[0.08em] text-amber-200/80">3 · What the owner sees</span>{ex.insight}</p>
         </div>
       </div>
-      <p className="mt-4 text-[12.5px] leading-relaxed text-white/50">Illustration of how consumption-linked billing is designed to work. Quantities are examples.</p>
+      <p className="mt-4 text-[12.5px] leading-relaxed text-white/50">Interface illustration with sample data. Voids and returns put the stock back. Waste and stock counts are recorded too, and the stock usage report shows what each item used, with its value.</p>
     </div>
   );
 }

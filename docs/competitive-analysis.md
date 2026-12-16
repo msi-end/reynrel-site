@@ -4,7 +4,7 @@ Desk research on how competing products present themselves online. Prices change
 disagree, so figures below are indicative only — check the vendor's own pricing page before quoting
 any of them. Sources are listed at the end.
 
-## Billing & GST software (General Billing Software)
+## Billing & GST software (BillingOS)
 
 | Competitor | How they sell | What stands out |
 | --- | --- | --- |
