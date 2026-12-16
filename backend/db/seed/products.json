@@ -473,7 +473,7 @@
   {
     "name": "OutletOS",
     "slug": "consumption-management",
-    "tagline": "Point of sale for salons, restaurants and cafés — with recipe-based stock",
+    "tagline": "Point of sale for salons, restaurants and cafés — with recipe-based stock and AI Plus",
     "shortDescription": "Touch-first billing for salons, restaurants, cafés and beverage shops, with KOT, QR menu, appointments, recipe-based stock and wastage, expenses, staff and AI Plus.",
     "fullDescription": "OutletOS is built around the bill, not the stockroom. Bill fast on a touch screen, recognise regular customers, send orders to the kitchen, book appointments and collect udhaar. Switch on Inventory & recipes and every bill uses up its ingredients or products automatically, so you see what each item really costs and where stock is wasted. Expenses and salaries flow into real profit, and AI Plus lists what to do today.",
     "category": "Consumption Management",
@@ -519,6 +519,10 @@
       },
       {
         "title": "AI Plus: what to do today",
+        "status": "available"
+      },
+      {
+        "title": "AI Plus online: Ask AI, AI tips and offer ideas (optional)",
         "status": "available"
       },
       {
@@ -592,7 +596,7 @@
       },
       {
         "q": "What is AI Plus?",
-        "a": "A daily helper page that turns your own bills into a short to-do list: udhaar to collect, regulars who are late or lost, menu or service items selling more or less than before, items priced below cost, slow hours, staff figures and the day close. It works fully offline. AI Plus online is optional and adds Ask AI, AI tips for today and offer ideas; only totals leave the business — no customer names, phone numbers, staff names or bills."
+        "a": "A daily helper page that turns your own bills into a short to-do list: udhaar to collect, regulars who are late or lost, menu or service items selling more or less than before, items priced below cost, slow hours, staff figures and the day close. Each size or option (for example Half / Full) is checked with its own price, and the recipe gives the cost when none is set. It works fully offline. AI Plus online is optional and adds Ask AI, AI tips for today and offer ideas; only totals leave the business — no customer names, phone numbers, staff names or bills."
       },
       {
         "q": "Does it work on a tablet or phone?",
@@ -744,7 +748,7 @@
             "points": [
               "Collect udhaar with a ready WhatsApp reminder in English or Hindi",
               "Regulars late for their usual visit, and customers you have lost",
-              "Items selling more or less than before, not selling, or priced below cost",
+              "Items selling more or less than before, not selling, or priced below cost — each size with its own price",
               "Slow hours heat map with a happy-hour idea, staff figures and the day close",
               "Optional AI Plus online: Ask AI, tips for today and offer ideas"
             ],
