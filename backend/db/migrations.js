@@ -207,6 +207,128 @@ const steps = [
         console.log(`Updated product content: ${p.name}`);
       }
     }
+  },
+  {
+    version: 6,
+    name: 'BillingOS and OutletOS: screenshots, new OutletOS logo, and what each release added',
+    run(d) {
+      // Text changes only where it is still word for word as seeded, and a new line is added only
+      // next to a line that is still there, so edits made in the admin stay. Screenshots are added
+      // only to a product that has none, and the logo only if it is still the old drawing.
+      const shot = (file, alt, caption) => ({ src: `/assets/products/screens/${file}.webp`, alt, caption });
+      const PRODUCTS = {
+        'billing-software': {
+          screenshots: [
+            shot('billingos-pos', 'BillingOS POS counter: product cards and the current bill',
+              'POS counter: tap or scan items, then take cash, UPI, card or credit.'),
+            shot('billingos-gst-invoice', 'BillingOS Advanced Billing: a GST tax invoice for a business buyer',
+              'Advanced Billing: a GST tax invoice with payment terms, due date and CGST / SGST worked out.'),
+            shot('billingos-ai-plus', 'BillingOS AI Plus: today’s list of jobs',
+              'AI Plus: what to do today, worked out from your own bills — even without internet.'),
+            shot('billingos-stocks', 'BillingOS stock register with low, out-of-stock and expiring counts',
+              'Stock: stock value, low and out-of-stock items, and batches about to expire.')
+          ],
+          groups: {
+            'Billing and invoicing': {
+              after: ['Long bills across pages with carried-forward totals', [
+                'Original, Duplicate and Triplicate copies; back-dated bills only for staff you allow',
+                'Download a bill as a PDF, or share it from a phone to WhatsApp or email'
+              ]]
+            },
+            'AI Plus — what to do today': {
+              replace: ['Slow hours, a staff check and the day-close summary for the owner', [
+                'Staff check: each person’s discounts, and their voided, deleted and edited bills',
+                'Slow hours, the day close, and a “Needs your attention” card on the Dashboard'
+              ]]
+            },
+            'Reports and GST': {
+              after: ['Sales and purchase registers with Excel-ready CSV', [
+                'Export for your CA: one Excel workbook, a sheet per topic, for any month or year'
+              ]]
+            }
+          },
+          extras: [
+            ['Staff roles and permissions with login hours', [
+              'Ten wrong passwords lock that login for 15 minutes',
+              'Every void, delete and edit recorded with who did it'
+            ]],
+            ['Works on desktop, tablet and phone over the shop network', ['One-step Windows installer with its own database']]
+          ]
+        },
+        'consumption-management': {
+          logo: ['/assets/products/outletos.svg', '/assets/products/outletos-logo.svg'],
+          screenshots: [
+            shot('outletos-pos', 'OutletOS restaurant billing with menu items and a dine-in bill',
+              'Restaurant billing: Half / Full sizes, dine-in table, KOT and Save & Print.'),
+            shot('outletos-kitchen', 'OutletOS kitchen screen with New, Preparing and Ready tickets',
+              'Kitchen screen: tickets move from New to Preparing, Ready and Served.'),
+            shot('outletos-ai-plus', 'OutletOS AI Plus: today’s list for a restaurant',
+              'AI Plus: regulars to call, udhaar to collect and menu prices to fix.'),
+            shot('outletos-appointments', 'OutletOS salon appointments with a month calendar',
+              'Salon appointments: the day’s bookings, stylists and services, billed in a tap.')
+          ],
+          heroPoints: [['Desktop, tablet and phone', ['AI Plus: what to do today']]],
+          extrasSwap: [['Roles: Admin, Manager, Cashier, Accountant, Employee',
+            'Roles: Admin, Manager, Cashier, Accountant, Employee — or custom access per person']],
+          extras: [
+            ['Bills cannot be edited after issue; voids need a reason', ['A double tap or a slow network never makes the same bill twice']],
+            ['Automatic daily backup, keeping the last 14', ['Tested with a year of a busy outlet’s bills (110,000 bills)']],
+            ['Colours and words that follow your business type', ['Sign-in screen with your own logo, address and phone']]
+          ]
+        }
+      };
+
+      // Puts `items` just after `anchor` in `list`, leaving out any already there.
+      const addAfter = (list, anchor, items) => {
+        const at = Array.isArray(list) ? list.indexOf(anchor) : -1;
+        const fresh = at < 0 ? [] : items.filter((x) => !list.includes(x));
+        if (fresh.length) list.splice(at + 1, 0, ...fresh);
+        return fresh.length > 0;
+      };
+      const t = now();
+      for (const [slug, c] of Object.entries(PRODUCTS)) {
+        const p = (d.products || []).find((x) => x.slug === slug && !x.legacy);
+        if (!p) continue;
+        let changed = false;
+        const sec = (id) => (Array.isArray(p.sections) ? p.sections : []).find((x) => x && x.id === id);
+
+        if (!Array.isArray(p.screenshots) || !p.screenshots.length) { p.screenshots = structuredClone(c.screenshots); changed = true; }
+        if (c.logo) {
+          const [from, to] = c.logo;
+          if (p.logo === from) { p.logo = to; changed = true; }
+          if (p.shell && p.shell.logo === from) { p.shell.logo = to; changed = true; }
+        }
+
+        const groups = (sec('features') && Array.isArray(sec('features').groups) && sec('features').groups) || [];
+        for (const [title, g] of Object.entries(c.groups || {})) {
+          const pts = groups.find((x) => x && x.title === title)?.points;
+          if (!Array.isArray(pts)) continue;
+          if (g.after && addAfter(pts, ...g.after)) changed = true;
+          if (g.replace) {
+            const [from, to] = g.replace;
+            const i = pts.indexOf(from);
+            if (i >= 0) { pts.splice(i, 1, ...to.filter((x) => !pts.includes(x))); changed = true; }
+          }
+        }
+
+        const hero = sec('hero');
+        for (const [anchor, items] of c.heroPoints || []) if (hero && addAfter(hero.points, anchor, items)) changed = true;
+
+        const extras = sec('benefits')?.extras;
+        if (Array.isArray(extras)) {
+          for (const [from, to] of c.extrasSwap || []) {
+            const i = extras.indexOf(from);
+            if (i >= 0 && !extras.includes(to)) { extras[i] = to; changed = true; }
+          }
+          for (const [anchor, items] of c.extras || []) if (addAfter(extras, anchor, items)) changed = true;
+        }
+
+        if (changed) {
+          p.updatedAt = t;
+          console.log(`Updated product content: ${p.name}`);
+        }
+      }
+    }
   }
 ];
 
