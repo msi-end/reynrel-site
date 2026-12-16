@@ -165,6 +165,48 @@ const steps = [
         d.redirects.push({ id: nanoid(), from, to, code: '301', enabled: true, note: 'Product name', hits: 0, createdAt: t, updatedAt: t });
       }
     }
+  },
+  {
+    version: 5,
+    name: 'OutletOS: AI Plus in the headline, AI Plus online as a feature, sizes and recipes in AI Plus',
+    run(d) {
+      // Only text that is still word for word as seeded changes, so edits made in the admin stay.
+      const p = (d.products || []).find((x) => x.slug === 'consumption-management' && !x.legacy);
+      if (!p) return;
+      let changed = false;
+      const swap = (obj, key, from, to) => { if (obj && obj[key] === from) { obj[key] = to; changed = true; } };
+
+      swap(p, 'tagline', 'Point of sale for salons, restaurants and cafés — with recipe-based stock',
+        'Point of sale for salons, restaurants and cafés — with recipe-based stock and AI Plus');
+
+      const ONLINE = 'AI Plus online: Ask AI, AI tips and offer ideas (optional)';
+      const features = Array.isArray(p.features) ? p.features : [];
+      const at = features.findIndex((f) => f && f.title === 'AI Plus: what to do today');
+      if (at >= 0 && !features.some((f) => f && f.title === ONLINE)) {
+        features.splice(at + 1, 0, { title: ONLINE, status: 'available' });
+        changed = true;
+      }
+
+      const faq = (p.faqs || []).find((f) => f && f.q === 'What is AI Plus?');
+      if (faq && typeof faq.a === 'string') {
+        const from = 'items priced below cost, slow hours, staff figures and the day close. It works fully offline.';
+        const to = 'items priced below cost, slow hours, staff figures and the day close. Each size or option (for example Half / Full) is checked with its own price, and the recipe gives the cost when none is set. It works fully offline.';
+        if (faq.a.includes(from)) { faq.a = faq.a.replace(from, to); changed = true; }
+      }
+
+      const section = (p.sections || []).find((x) => x && x.id === 'features');
+      const items = (section && Array.isArray(section.groups) && section.groups) || [];
+      const ai = items.find((x) => x && x.title === 'AI Plus — what to do today');
+      if (ai && Array.isArray(ai.points)) {
+        const i = ai.points.indexOf('Items selling more or less than before, not selling, or priced below cost');
+        if (i >= 0) { ai.points[i] = 'Items selling more or less than before, not selling, or priced below cost — each size with its own price'; changed = true; }
+      }
+
+      if (changed) {
+        p.updatedAt = now();
+        console.log(`Updated product content: ${p.name}`);
+      }
+    }
   }
 ];
 

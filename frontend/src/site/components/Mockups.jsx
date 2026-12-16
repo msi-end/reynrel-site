@@ -333,7 +333,7 @@ function AiPlusToday({ className, outlet }) {
   const jobs = outlet ? [
     ['amber', 'Collect udhaar', '₹6,850 from 4 customers · oldest bill 23 days', 'Remind on WhatsApp'],
     ['blue', 'Regulars late for a visit', 'Priya S. comes every 14 days — last visit 24 days ago', 'Send message'],
-    ['rose', 'Priced below cost', 'Cold Coffee (Large): cost ₹96, price ₹90', 'Set ₹120'],
+    ['rose', 'Priced below cost', 'Cold Coffee: cost ₹96, price ₹90', 'Use ₹120'],
     ['violet', 'Quiet hours', 'Tue–Thu, 3–5 pm: 40% below your average', 'Happy-hour idea']
   ] : [
     ['amber', 'Collect money', '₹1,12,400 due · 3 bills past their due date', 'Remind on WhatsApp'],
