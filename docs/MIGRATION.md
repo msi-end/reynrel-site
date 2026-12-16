@@ -102,6 +102,18 @@ Each runs once, automatically, the next time the backend starts. `db.json` is ba
   where the sentence is unchanged. `/products/billingos` and `/products/outletos` redirect to the
   product pages. If you had edited either product's text in the admin, compare it with the
   `pre-v4` backup.
+- **v5 — OutletOS and AI Plus.** AI Plus joins the OutletOS tagline, *AI Plus online* is added as
+  a feature, and the AI Plus FAQ and feature list mention that each size (Half / Full) is checked
+  with its own price. Only text still exactly as first written is changed.
+- **v6 — Screenshots, the new OutletOS logo and the latest features.** BillingOS and OutletOS get
+  four real screenshots each, with a caption (only if the product has no screenshots yet). The
+  OutletOS logo becomes the new drawing (`/assets/products/outletos-logo.svg`, only if the logo
+  was still the old one). New lines: invoice copies, back-dated bills, PDF sharing from a phone,
+  the staff check, the Dashboard's "Needs your attention" card, export for your CA, login lock,
+  the Windows installer and the record of voids, deletes and edits (BillingOS); AI Plus in the
+  headline points, custom access per person, the sign-in screen with your logo, one bill per tap,
+  and a year of bills tested (OutletOS). A line is changed only if it is still exactly as first
+  written, and a new line is added only next to a line that is still there.
 
 ## Rolling back
 
