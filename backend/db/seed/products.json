@@ -166,7 +166,28 @@
     "thumbnail": "",
     "banner": "",
     "bannerAlt": "",
-    "screenshots": [],
+    "screenshots": [
+      {
+        "src": "/assets/products/screens/billingos-pos.webp",
+        "alt": "BillingOS POS counter: product cards and the current bill",
+        "caption": "POS counter: tap or scan items, then take cash, UPI, card or credit."
+      },
+      {
+        "src": "/assets/products/screens/billingos-gst-invoice.webp",
+        "alt": "BillingOS Advanced Billing: a GST tax invoice for a business buyer",
+        "caption": "Advanced Billing: a GST tax invoice with payment terms, due date and CGST / SGST worked out."
+      },
+      {
+        "src": "/assets/products/screens/billingos-ai-plus.webp",
+        "alt": "BillingOS AI Plus: today’s list of jobs",
+        "caption": "AI Plus: what to do today, worked out from your own bills — even without internet."
+      },
+      {
+        "src": "/assets/products/screens/billingos-stocks.webp",
+        "alt": "BillingOS stock register with low, out-of-stock and expiring counts",
+        "caption": "Stock: stock value, low and out-of-stock items, and batches about to expire."
+      }
+    ],
     "videos": [],
     "sections": [
       {
@@ -322,7 +343,9 @@
               "CGST/SGST or IGST worked out from the buyer’s state",
               "Normal, Classic, Tally Standard and Tally Professional templates",
               "Payment terms with automatic due dates",
-              "Long bills across pages with carried-forward totals"
+              "Long bills across pages with carried-forward totals",
+              "Original, Duplicate and Triplicate copies; back-dated bills only for staff you allow",
+              "Download a bill as a PDF, or share it from a phone to WhatsApp or email"
             ],
             "status": "available",
             "visual": "invoice"
@@ -335,7 +358,8 @@
               "Customers who are late for their usual visit, and customers who stopped coming",
               "Order today, grouped by supplier in whole packs; expiring and slow-moving stock",
               "Profit guard: sales below cost, buying prices that went up, thin margins",
-              "Slow hours, a staff check and the day-close summary for the owner"
+              "Staff check: each person’s discounts, and their voided, deleted and edited bills",
+              "Slow hours, the day close, and a “Needs your attention” card on the Dashboard"
             ],
             "status": "available",
             "visual": "aiplus"
@@ -407,6 +431,7 @@
             "points": [
               "GSTR-1 and GSTR-3B side by side",
               "Sales and purchase registers with Excel-ready CSV",
+              "Export for your CA: one Excel workbook, a sheet per topic, for any month or year",
               "Profit, top products, top customers and payments due",
               "Stock by reason: damaged, expired, theft and more"
             ],
@@ -469,7 +494,10 @@
         "subtitle": "",
         "extras": [
           "Staff roles and permissions with login hours",
+          "Ten wrong passwords lock that login for 15 minutes",
+          "Every void, delete and edit recorded with who did it",
           "Works on desktop, tablet and phone over the shop network",
+          "One-step Windows installer with its own database",
           "Automatic daily backup and one-click restore",
           "Thermal 2\" / 3\" and A4 printing",
           "Tested with five years of a busy shop’s bills",
@@ -557,7 +585,7 @@
   {
     "name": "OutletOS",
     "slug": "consumption-management",
-    "tagline": "Point of sale for salons, restaurants and cafés — with recipe-based stock",
+    "tagline": "Point of sale for salons, restaurants and cafés — with recipe-based stock and AI Plus",
     "shortDescription": "Touch-first billing for salons, restaurants, cafés and beverage shops, with KOT, QR menu, appointments, recipe-based stock and wastage, expenses, staff and AI Plus.",
     "fullDescription": "OutletOS is built around the bill, not the stockroom. Bill fast on a touch screen, recognise regular customers, send orders to the kitchen, book appointments and collect udhaar. Switch on Inventory & recipes and every bill uses up its ingredients or products automatically, so you see what each item really costs and where stock is wasted. Expenses and salaries flow into real profit, and AI Plus lists what to do today.",
     "category": "Consumption Management",
@@ -607,6 +635,10 @@
       },
       {
         "title": "AI Plus: what to do today",
+        "status": "available"
+      },
+      {
+        "title": "AI Plus online: Ask AI, AI tips and offer ideas (optional)",
         "status": "available"
       },
       {
@@ -680,7 +712,7 @@
       },
       {
         "q": "What is AI Plus?",
-        "a": "A daily helper page that turns your own bills into a short to-do list: udhaar to collect, regulars who are late or lost, menu or service items selling more or less than before, items priced below cost, slow hours, staff figures and the day close. It works fully offline. AI Plus online is optional and adds Ask AI, AI tips for today and offer ideas; only totals leave the business — no customer names, phone numbers, staff names or bills."
+        "a": "A daily helper page that turns your own bills into a short to-do list: udhaar to collect, regulars who are late or lost, menu or service items selling more or less than before, items priced below cost, slow hours, staff figures and the day close. Each size or option (for example Half / Full) is checked with its own price, and the recipe gives the cost when none is set. It works fully offline. AI Plus online is optional and adds Ask AI, AI tips for today and offer ideas; only totals leave the business — no customer names, phone numbers, staff names or bills."
       },
       {
         "q": "Does it work on a tablet or phone?",
@@ -699,11 +731,32 @@
         "a": "Yes. Roles come with an editable permission matrix, and each person can have custom access, working hours, weekly offs and leave. Admins are never locked out."
       }
     ],
-    "logo": "/assets/products/outletos.svg",
+    "logo": "/assets/products/outletos-logo.svg",
     "thumbnail": "",
     "banner": "",
     "bannerAlt": "",
-    "screenshots": [],
+    "screenshots": [
+      {
+        "src": "/assets/products/screens/outletos-pos.webp",
+        "alt": "OutletOS restaurant billing with menu items and a dine-in bill",
+        "caption": "Restaurant billing: Half / Full sizes, dine-in table, KOT and Save & Print."
+      },
+      {
+        "src": "/assets/products/screens/outletos-kitchen.webp",
+        "alt": "OutletOS kitchen screen with New, Preparing and Ready tickets",
+        "caption": "Kitchen screen: tickets move from New to Preparing, Ready and Served."
+      },
+      {
+        "src": "/assets/products/screens/outletos-ai-plus.webp",
+        "alt": "OutletOS AI Plus: today’s list for a restaurant",
+        "caption": "AI Plus: regulars to call, udhaar to collect and menu prices to fix."
+      },
+      {
+        "src": "/assets/products/screens/outletos-appointments.webp",
+        "alt": "OutletOS salon appointments with a month calendar",
+        "caption": "Salon appointments: the day’s bookings, stylists and services, billed in a tap."
+      }
+    ],
     "videos": [],
     "sections": [
       {
@@ -717,7 +770,8 @@
           "Fast touch billing",
           "KOT, QR menu and appointments",
           "Recipes that track stock use",
-          "Desktop, tablet and phone"
+          "Desktop, tablet and phone",
+          "AI Plus: what to do today"
         ],
         "visual": "outlet-stage"
       },
@@ -911,7 +965,7 @@
             "points": [
               "Collect udhaar with a ready WhatsApp reminder in English or Hindi",
               "Regulars late for their usual visit, and customers you have lost",
-              "Items selling more or less than before, not selling, or priced below cost",
+              "Items selling more or less than before, not selling, or priced below cost — each size with its own price",
               "Slow hours heat map with a happy-hour idea, staff figures and the day close",
               "Optional AI Plus online: Ask AI, tips for today and offer ideas"
             ],
@@ -1005,10 +1059,13 @@
         "extras": [
           "Thermal receipts with logo, GST breakup and optional UPI QR",
           "Bills cannot be edited after issue; voids need a reason",
-          "Roles: Admin, Manager, Cashier, Accountant, Employee",
+          "A double tap or a slow network never makes the same bill twice",
+          "Roles: Admin, Manager, Cashier, Accountant, Employee — or custom access per person",
           "Bills queue offline and sync when the network returns",
           "Automatic daily backup, keeping the last 14",
-          "Colours and words that follow your business type"
+          "Tested with a year of a busy outlet’s bills (110,000 bills)",
+          "Colours and words that follow your business type",
+          "Sign-in screen with your own logo, address and phone"
         ]
       },
       {
