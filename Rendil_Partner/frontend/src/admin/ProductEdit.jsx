@@ -60,9 +60,9 @@ function Details({ p, apply }) {
       <Card title="Product details" className="lg:col-span-2">
         <div className="grid sm:grid-cols-2 gap-4">
           <Field label="Name" required error={bind('name').error}><Input {...bind('name')} /></Field>
-          <Field label="Slug" error={bind('slug').error} hint="Used in links, e.g. reynrel.in/products/{slug}"><Input {...bind('slug')} /></Field>
+          <Field label="Slug" error={bind('slug').error} hint="Used in links, e.g. reyven.in/products/{slug}"><Input {...bind('slug')} /></Field>
           <Field label="Category"><Input {...bind('category')} /></Field>
-          <Field label="Website page"><Input placeholder="https://reynrel.in/products/…" {...bind('websiteUrl')} /></Field>
+          <Field label="Website page"><Input placeholder="https://reyven.in/products/…" {...bind('websiteUrl')} /></Field>
           <Field label="Tagline" className="sm:col-span-2"><Input {...bind('tagline')} /></Field>
           <Field label="Description" className="sm:col-span-2"><Textarea rows={6} {...bind('description')} /></Field>
         </div>

@@ -3,7 +3,7 @@ export const DEFAULT_PROGRAM = {
   companyName: 'Reyven Technologies',
   supportPhone: '+91 98647 73099',
   supportEmail: 'info.reynrel@gmail.com',
-  mainSiteUrl: 'https://reynrel.in',
+  mainSiteUrl: 'https://reyven.in',
   registrationOpen: true,
   minWithdrawal: 5000,
   tdsPercent: 2,
@@ -96,7 +96,7 @@ export const SEED_PRODUCTS = [
     tagline: 'Offline-first POS & inventory for kirana, FMCG and pharmacy stores',
     description:
       'Desktop POS and inventory system for Indian retail. Fast GST billing, batch and expiry tracking, purchases, vendor ledger and customer udhar (khatabook). Works offline with a local or cloud MySQL database.',
-    website_url: 'https://reynrel.in/products/billing-software',
+    website_url: 'https://reyven.in/products/billing-software',
     default_commission_pct: 20,
     renewal_commission_pct: 10,
     plans: [
@@ -124,7 +124,7 @@ export const SEED_PRODUCTS = [
     tagline: 'Offline GST billing, POS and B2B invoicing for Indian businesses',
     description:
       'Offline-first billing software for retail and small businesses: a fast POS counter and formal GST invoicing in one app, with B2B documents, customer ledger and GSTR-1 / GSTR-3B reports. Inventory, warehouses, purchases and barcode labels are optional modules.',
-    website_url: 'https://reynrel.in/products/billing-software',
+    website_url: 'https://reyven.in/products/billing-software',
     default_commission_pct: 20,
     renewal_commission_pct: 10,
     plans: [],

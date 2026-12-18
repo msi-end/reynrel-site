@@ -50,6 +50,28 @@ const MIGRATIONS = [
         await db.run('INSERT INTO product_features (id, product_id, group_name, title, description, sort_order) VALUES (?, ?, ?, ?, ?, ?)', [nanoid(), p.id, group, title, desc, i]);
       }
     }
+  },
+  // v5: the main site moved from reynrel.in to reyven.in. Rewrites the saved links (the program's
+  // main site link and each product's website page). Email addresses (…@reynrel.in) are left alone.
+  {
+    version: 5,
+    up: async (db) => {
+      const OLD = /(?<![@\w-])reynrel\.in(?![\w-])/gi;
+      const row = await db.get("SELECT v FROM settings WHERE k = 'program'");
+      if (row) {
+        const program = JSON.parse(row.v);
+        if (typeof program.mainSiteUrl === 'string' && OLD.test(program.mainSiteUrl)) {
+          program.mainSiteUrl = program.mainSiteUrl.replace(OLD, 'reyven.in');
+          await db.run("UPDATE settings SET v = ? WHERE k = 'program'", [JSON.stringify(program)]);
+        }
+        OLD.lastIndex = 0;
+      }
+      for (const p of await db.all('SELECT id, website_url FROM products', [])) {
+        const url = p.website_url || '';
+        const next = url.replace(OLD, 'reyven.in');
+        if (next !== url) await db.run('UPDATE products SET website_url = ?, updated_at = ? WHERE id = ?', [next, now(), p.id]);
+      }
+    }
   }
 ];
 

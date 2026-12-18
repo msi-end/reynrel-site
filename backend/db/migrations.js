@@ -394,6 +394,32 @@ const steps = [
   },
   {
     version: 8,
+    name: 'New web address: reynrel.in becomes reyven.in',
+    run(d) {
+      // The site moved to reyven.in. Rewrite the address wherever the site's own content uses it
+      // (website address for SEO and the sitemap, links in settings, products, services, apps,
+      // blog posts and redirects). Leads, clients, subscriptions and logs are records of what
+      // happened and stay as they are. An address ending in @reynrel.in (an email) is left alone.
+      const OLD = /(?<![@\w-])reynrel\.in(?![\w-])/gi;
+      let count = 0;
+      const fix = (v) => {
+        if (typeof v === 'string') {
+          const out = v.replace(OLD, 'reyven.in');
+          if (out !== v) count += 1;
+          return out;
+        }
+        if (Array.isArray(v)) return v.map(fix);
+        if (isObj(v)) { for (const k of Object.keys(v)) v[k] = fix(v[k]); return v; }
+        return v;
+      };
+      for (const key of ['settings', 'products', 'services', 'androidApps', 'posts', 'categories', 'redirects']) {
+        if (d[key] !== undefined) d[key] = fix(d[key]);
+      }
+      if (count) console.log(`Web address changed to reyven.in in ${count} place(s)`);
+    }
+  },
+  {
+    version: 9,
     name: 'Partner program: partner accounts, commission per product, payouts',
     run(d) {
       d.partners ||= [];

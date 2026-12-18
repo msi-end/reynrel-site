@@ -232,4 +232,4 @@ export async function renderHtmlProduct(file, product) {
   return dev ? dev.transformIndexHtml(`/products/${product.slug}`, html) : html;
 }
 
-export const siteUrl = () => (db.data.settings?.seo?.siteUrl || process.env.SITE_URL || 'https://reynrel.in').replace(/\/+$/, '');
+export const siteUrl = () => (db.data.settings?.seo?.siteUrl || process.env.SITE_URL || 'https://reyven.in').replace(/\/+$/, '');
