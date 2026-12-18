@@ -139,6 +139,11 @@ Each runs once, automatically, the next time the backend starts. `db.json` is ba
   rules). Partner inquiries from the old form are copied into Applications (the leads stay). The
   partner page introduction is updated only if it is still the original text, and the old
   "partner portal link" setting is removed.
+- **v10 — Records from the earlier partner system.** The partner system that was added and removed
+  in November 2026 left partner records in an older format in the database. They caused an
+  *Internal server error* on partner login. They are moved, unchanged, into `legacyPartners`, and
+  each one with a valid mobile number becomes an application in Admin → Partners → Applications.
+  Approving it creates a new password for the partner.
 
 ## Rolling back
 

@@ -59,7 +59,7 @@ router.post('/login', async (req, res) => {
   if (!id || !password) return res.status(400).json({ error: 'Enter your mobile number and password.' });
   if (loginByIp(req.ip) || loginById(id)) return res.status(429).json({ error: 'Too many sign-in attempts. Please wait 15 minutes.' });
   const digits = id.replace(/\D/g, '').slice(-10);
-  const p = db.data.partners.find((x) => (digits.length === 10 && x.phone === digits) || (x.email && x.email === id) || x.code.toLowerCase() === id);
+  const p = db.data.partners.find((x) => (digits.length === 10 && x.phone === digits) || (x.email && x.email === id) || String(x.code || '').toLowerCase() === id);
   const ok = comparePassword(password, p?.passwordHash || DUMMY_HASH);
   if (!p || !p.passwordHash || !ok) return res.status(401).json({ error: 'Wrong mobile number or password.' });
   if (p.status === 'applied') return res.status(403).json({ error: 'Your application is still being reviewed. We will call you soon.' });

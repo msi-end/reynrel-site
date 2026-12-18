@@ -459,6 +459,41 @@ const steps = [
       }
       if (moved) console.log(`Moved ${moved} partner inquiries into Partners → Applications`);
     }
+  },
+  {
+    version: 10,
+    name: 'Partner program: move records left by the earlier, removed partner system out of the way',
+    run(d) {
+      // The partner system added and then reverted in November 2026 stored partners in the same
+      // `partners` list, in a different shape (partnerCode, contact.mobile, …). Those records broke
+      // partner login and the admin list. Keep them untouched in `legacyPartners`, and turn each one
+      // with a valid mobile number into an application so it can be reviewed in Partners → Applications.
+      const all = d.partners || [];
+      const legacy = all.filter((p) => !p || typeof p.code !== 'string' || !p.code);
+      if (!legacy.length) return;
+      d.legacyPartners = [...(d.legacyPartners || []), ...legacy];
+      d.partners = all.filter((p) => !legacy.includes(p));
+      const alphabet = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+      const taken = new Set(d.partners.map((p) => p.code));
+      const code = () => { for (;;) { const c = 'RV' + Array.from({ length: 5 }, () => alphabet[Math.floor(Math.random() * alphabet.length)]).join(''); if (!taken.has(c)) { taken.add(c); return c; } } };
+      const TYPES = ['referral', 'reseller', 'accountant', 'consultant', 'agency', 'other'];
+      let moved = 0;
+      for (const o of legacy) {
+        if (!o || typeof o !== 'object') continue;
+        const phone = String(o.phone || o.contact?.mobile || '').replace(/\D/g, '').slice(-10);
+        if (!/^[6-9]\d{9}$/.test(phone) || d.partners.some((p) => p.phone === phone)) continue;
+        d.partners.push({
+          id: nanoid(), code: code(), name: String(o.name || o.personal?.fullName || o.business?.name || 'Partner').slice(0, 80), phone,
+          email: String(o.email || o.contact?.email || '').toLowerCase(), city: String(o.city || o.address?.city || ''), state: String(o.state || o.address?.state || ''),
+          businessName: String(o.businessName || o.business?.name || ''), type: TYPES.includes(o.type || o.partnerType) ? (o.type || o.partnerType) : 'other',
+          about: '', status: 'applied', showOnSite: false, rates: {}, payout: { method: 'upi' },
+          source: 'old-partner-system', utm: {}, landingPage: '', referrer: '', consentAt: o.createdAt || now(),
+          notes: [], tokenVersion: 0, createdAt: o.createdAt || now(), legacyId: o.id || ''
+        });
+        moved++;
+      }
+      console.log(`Moved ${legacy.length} record(s) from the old partner system to legacyPartners; ${moved} became applications`);
+    }
   }
 ];
 
