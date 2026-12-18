@@ -22,6 +22,11 @@ const Account = lazy(() => import('./pages/Account'));
 const ClientsAdmin = lazy(() => import('../pages/admin/ClientsAdmin'));
 const ClientDetail = lazy(() => import('../pages/admin/ClientDetail'));
 const RenewalsAdmin = lazy(() => import('../pages/admin/RenewalsAdmin'));
+const PartnersList = lazy(() => import('./pages/partners/PartnersList'));
+const PartnerDetail = lazy(() => import('./pages/partners/PartnerDetail'));
+const PartnerSales = lazy(() => import('./pages/partners/PartnerSales'));
+const PartnerPayouts = lazy(() => import('./pages/partners/PartnerPayouts'));
+const PartnerProgram = lazy(() => import('./pages/partners/PartnerProgram'));
 
 function Guard({ perm, children }) {
   const { can } = useAuth();
@@ -58,6 +63,11 @@ function Protected() {
           <Route path="clients" element={<Guard perm="*"><ClientsAdmin /></Guard>} />
           <Route path="clients/:id" element={<Guard perm="*"><ClientDetail /></Guard>} />
           <Route path="renewals" element={<Guard perm="*"><RenewalsAdmin /></Guard>} />
+          <Route path="partners" element={<Guard perm="partners"><PartnersList /></Guard>} />
+          <Route path="partners/:id" element={<Guard perm="partners"><PartnerDetail /></Guard>} />
+          <Route path="partner-sales" element={<Guard perm="partners"><PartnerSales /></Guard>} />
+          <Route path="partner-payouts" element={<Guard perm="*"><PartnerPayouts /></Guard>} />
+          <Route path="partner-program" element={<Guard perm="*"><PartnerProgram /></Guard>} />
           <Route path="*" element={<Navigate to="/admin" replace />} />
         </Routes>
       </Suspense>

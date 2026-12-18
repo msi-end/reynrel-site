@@ -156,62 +156,6 @@ export function BookConsultation() {
   );
 }
 
-const PARTNER_TYPES = [
-  { icon: 'Calculator', title: 'Accountants and tax consultants', text: 'You advise businesses on GST and books and see which ones need better billing.' },
-  { icon: 'Cpu', title: 'IT resellers and system integrators', text: 'You supply computers, printers and networks to shops and offices.' },
-  { icon: 'Briefcase', title: 'Business consultants', text: 'You help businesses improve operations and processes.' },
-  { icon: 'Code2', title: 'Agencies and developers', text: 'You build websites or apps and want products or development capacity for your clients.' }
-];
-const MODELS = [
-  { title: 'Referral partner', text: 'Introduce businesses that could use our software. We handle the demo, setup and support.' },
-  { title: 'Implementation partner', text: 'Help customers in your area with installation, data entry and first-level support.' },
-  { title: 'Technology partner', text: 'Integrate your product or service with ours, or collaborate on custom projects.' }
-];
-
-export function Partners() {
-  const { settings: s } = useSite();
-  const crumbs = crumbsFor('Partner Program', '/partners');
-  if (s.partner?.enabled === false) return <SiteNotFound />;
-  return (
-    <>
-      <Seo page="partners" title="Partner Program" path="/partners" description={`Work with ${s.company?.name || 'Reyven Technologies'} as a referral, implementation or technology partner.`}
-        jsonLd={breadcrumbLd(s.seo?.siteUrl || '', crumbs)} />
-      <PageHero breadcrumbs={<Breadcrumbs items={crumbs} />} eyebrow="Partner Program" title={s.pages?.partners?.h1 || 'Grow with us as a partner.'} text={s.partner?.intro}>
-        {s.partner?.portalUrl && <Button href={s.partner.portalUrl} variant="outline" className="mt-8">Partner sign in</Button>}
-      </PageHero>
-      <Section tone="soft">
-        <SectionHeading eyebrow="Who can partner" title="People who already work with businesses." />
-        <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {PARTNER_TYPES.map((x) => <div key={x.title} className="rounded-2xl border border-rv-line bg-white p-6"><IconBox name={x.icon} /><h3 className="mt-5 font-semibold text-rv-ink">{x.title}</h3><p className="mt-2 text-[15px] text-rv-slate">{x.text}</p></div>)}
-        </div>
-      </Section>
-      <Section>
-        <SectionHeading eyebrow="Partnership models" title="Ways we can work together." text="The terms of each partnership — including any referral fees — are agreed in writing before we start. We don’t promise earnings or business volumes." />
-        <div className="mt-12 grid gap-5 md:grid-cols-3">
-          {MODELS.map((m, i) => <div key={m.title} className="rounded-2xl border border-rv-line p-7"><span className="text-[13px] font-semibold text-rv-blue">0{i + 1}</span><h3 className="mt-3 text-[17px] font-semibold text-rv-ink">{m.title}</h3><p className="mt-2 text-[15px] text-rv-slate">{m.text}</p></div>)}
-        </div>
-      </Section>
-      <Section tone="soft" id="apply">
-        <div className="mx-auto grid max-w-[1000px] gap-10 lg:grid-cols-[0.9fr_1.1fr]">
-          <div>
-            <SectionHeading align="left" eyebrow="Partner inquiry" title="Tell us about yourself." text="We’ll get in touch to understand your work and discuss whether a partnership makes sense for both of us." />
-            <ul className="mt-8 grid gap-3 text-[15px] text-rv-ink">
-              <CheckItem>Product training for you and your team</CheckItem>
-              <CheckItem>Demo support for your customers</CheckItem>
-              <CheckItem>A direct contact in our team</CheckItem>
-            </ul>
-          </div>
-          <div className="rounded-2xl border border-rv-line bg-white p-6 md:p-8">
-            <LeadForm source="partner-program" type="partner" fields={{ company: 'required', email: 'required', country: 'optional', message: 'required' }}
-              messageLabel="About you and your customers" messagePlaceholder="What you do, the businesses you work with and your city or region" submitLabel="Send partner inquiry"
-              successText="Thank you. Our partnerships team will contact you within a few working days." />
-          </div>
-        </div>
-      </Section>
-    </>
-  );
-}
-
 export function FaqsPage() {
   const { settings: s } = useSite();
   const crumbs = crumbsFor('FAQs', '/faqs');

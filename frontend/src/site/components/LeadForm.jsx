@@ -2,7 +2,7 @@ import React, { useEffect, useId, useRef, useState } from 'react';
 import { CircleCheck, Loader2, AlertCircle } from 'lucide-react';
 import { publicApi } from '../../lib/apiClient';
 import { useSite, whatsappLink } from '../lib/data';
-import { track, attribution } from '../analytics';
+import { track, attribution, partnerRef } from '../analytics';
 import { Button, cx } from './ui';
 
 export const COUNTRIES = [
@@ -93,7 +93,7 @@ export default function LeadForm({
         name: v.name.trim(), phone: phoneDigits(), email: v.email.trim(), company: v.company.trim(), country: v.country,
         service: opt?.[1] || '', productId: productId || opt?.[2] || '', message: v.message.trim(),
         type: productId || opt?.[2] ? (type === 'general' ? 'product' : type) : type, source,
-        page: window.location.pathname, landingPage: a.landingPage || window.location.pathname, referrer: a.referrer || '', utm: a.utm || {},
+        page: window.location.pathname, landingPage: a.landingPage || window.location.pathname, referrer: a.referrer || '', utm: a.utm || {}, ref: partnerRef(),
         consent: v.consent, consentVersion: s.consent?.version || '', requireEmail: f.email === 'required',
         website: v.website, elapsedMs: Date.now() - startedAt.current
       });

@@ -119,6 +119,12 @@ Each runs once, automatically, the next time the backend starts. `db.json` is ba
   every product, and the layered hero picture. Only what is empty or still exactly as seeded is
   filled in: hero text, pictures, problem fixes and icons you changed in the admin stay as they
   are, and a page that already has a diagram section does not get a second one.
+- **v8 — Partner program.** Adds partner accounts, referrals and payouts, and the program settings:
+  ₹5,000 minimum withdrawal, payment within 7 days, and starting commission of ₹1,000 per BillingOS
+  sale and ₹1,500 per OutletOS sale (to be confirmed in Admin → Partner program → Commission &
+  rules). Partner inquiries from the old form are copied into Applications (the leads stay). The
+  partner page introduction is updated only if it is still the original text, and the old
+  "partner portal link" setting is removed.
 
 ## Rolling back
 

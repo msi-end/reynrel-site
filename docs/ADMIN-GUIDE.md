@@ -14,7 +14,48 @@ Sign in at **/admin**. What you see depends on your role (Administrator, Content
 - Each lead shows where it came from: the form, the page, the first page of the visit, the referring
   site and any UTM campaign tags — and when the person gave consent, with which consent text version.
 - Delete a lead only if it is spam or the person asks for their data to be removed (Administrators).
-- **Partner inquiries** is the same list filtered to partner program applications.
+- Leads that came through a partner's referral link show the partner under *Source & consent*.
+- Partner inquiries sent with the old partner form are still under `/admin/partner-inquiries`;
+  they were also copied into **Partner program → Applications**.
+
+## Partner program
+
+The menu group **Partner program** runs the whole program. Partners apply on the website, you
+approve them, they refer businesses, and you pay their commission once their balance reaches the
+minimum (₹5,000 by default).
+
+1. **Commission & rules** (Administrators). Before running ads, set for each product what a partner
+   earns: a fixed ₹ amount per sale, or a % of the sale (then enter the usual sale price so the
+   website can show it in rupees). Untick a product to keep it out of the program. Here you also set
+   the minimum withdrawal, how many days you take to pay, the partner page headline, and whether the
+   "Our partners" list is shown. The page also has the links to use in Facebook and Instagram ads.
+   Until you save this page once, the dashboard reminds you that the amounts are only starting numbers.
+2. **Applications.** Everyone who applies on `/partners` or the ad page `/partners/apply` appears
+   here, with the ad (UTM source and campaign) they came from. Call or WhatsApp them, then
+   **Approve**: a temporary password is created and shown once, with a ready WhatsApp message
+   containing the sign-in link `/partner`. **Reject** if they are not a fit.
+3. **Add partner** (on Applications or Partners) adds someone you signed up yourself. They are active
+   straight away and you get their temporary password.
+4. **Partners → a partner** shows their balance and progress to the minimum, their referrals and
+   payouts, profile, payout details (UPI or bank, PAN), internal notes, and:
+   - *Commission for this partner*: a special rate per product, used instead of the standard rate.
+   - *Show on the website*: list them under "Our partners" with their business name, one line,
+     website and logo. Ask them first. Phone numbers and emails are never shown.
+   - *Reset password*, *Pause* (signs them out; they cannot sign in) and *Make active*.
+   - A partner who has earned commission cannot be deleted; pause them instead.
+5. **Referrals & sales.** Businesses partners added in their dashboard, enquiries from a partner's
+   referral link, and ones you add. Move each along: *New → Demo / talking → Paid* or *Did not buy*.
+   Mark **Paid** when the customer has paid: enter the amount (without GST) and the commission is
+   worked out from the partner's rate, or type a different commission. The rate is fixed at that
+   moment; changing rates later does not change it.
+6. **Payouts** (Administrators). Partners press *Withdraw* once their balance reaches the minimum.
+   Send the money by UPI or bank transfer, then **Mark paid** with the reference (UTR), which the
+   partner sees. *Rejected* puts the amount back in their balance (say why in the note). *Record a
+   payment* on a partner's page records money you sent without a request.
+
+The Sales role can handle applications, partners and referrals; payouts and commission rules are
+for Administrators. To count applications from ads, add your **Meta Pixel ID** in
+Website → SEO & tracking (it loads only after a visitor accepts cookies).
 
 ## Content
 
@@ -63,7 +104,7 @@ The website hides the Insights section from search engines until at least one ar
 | Pages | search title/description/H1 for fixed pages (home, about, contact…) |
 | Redirects | old URL → new URL (301 permanent / 302 temporary), with hit counts |
 | Customer proof | testimonials, customer names, case studies — only with permission; empty = hidden |
-| Partner program | show/hide the partner page, intro text, partner portal link |
+| Partner program | moved to Partner program → Commission & rules |
 | General settings | company details, contact details, social links, form consent text |
 
 ## Users, audit log, backups (Administrators)

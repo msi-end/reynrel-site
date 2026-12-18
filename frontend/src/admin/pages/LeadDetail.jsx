@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { useNavigate, useParams } from 'react-router-dom';
+import { Link, useNavigate, useParams } from 'react-router-dom';
 import { LEAD_STATUSES, LEAD_TYPES } from '@shared/cms-schema.js';
 import { api, apiError, fmtDate } from '../api';
 import { useAuth } from '../auth';
@@ -114,6 +114,7 @@ export default function LeadDetail() {
           </Card>
           <Card title="Source & consent">
             <dl className="grid grid-cols-[110px_1fr] gap-x-4 gap-y-2 p-5 text-sm">
+              {lead.partnerId && <Row label="Partner"><Link to={`/admin/partners/${lead.partnerId}`} className="font-medium text-rv-blue">{lead.partnerName || 'Open partner'}</Link> (came from their link)</Row>}
               <Row label="Form">{lead.source}</Row>
               <Row label="Form page">{lead.page}</Row>
               <Row label="Landing page">{lead.landingPage}</Row>

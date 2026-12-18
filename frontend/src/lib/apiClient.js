@@ -4,6 +4,7 @@ import axios from 'axios';
 export const BASE_URL = import.meta.env.VITE_API_URL || '/api';
 export const ADMIN_TOKEN_KEY = 'rv_admin_token';
 export const CLIENT_TOKEN_KEY = 'rv_client_token';
+export const PARTNER_TOKEN_KEY = 'rv_partner_token';
 
 export const publicApi = axios.create({ baseURL: BASE_URL });
 
@@ -36,3 +37,4 @@ function createAuthedApi(tokenKey, loginPath) {
 
 export const adminApi = createAuthedApi(ADMIN_TOKEN_KEY, '/admin/login');
 export const clientApi = createAuthedApi(CLIENT_TOKEN_KEY, '/client/login');
+export const partnerApi = createAuthedApi(PARTNER_TOKEN_KEY, '/partner/login');

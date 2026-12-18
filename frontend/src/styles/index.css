@@ -99,3 +99,9 @@ body {
   .rv-tilt { transform: none; transition: none; }
   .rv-lift, .rv-lift:hover { transform: none; transition: none; }
 }
+
+/* Range slider (partner earnings calculator) */
+.rv-range { -webkit-appearance: none; appearance: none; height: 8px; border-radius: 999px; background: #E6E8F0; outline: none; cursor: pointer; }
+.rv-range::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 24px; height: 24px; border-radius: 999px; background: #fff; border: 2px solid rgb(var(--rv-blue)); box-shadow: 0 2px 6px rgba(18,24,51,.2); }
+.rv-range::-moz-range-thumb { width: 22px; height: 22px; border-radius: 999px; background: #fff; border: 2px solid rgb(var(--rv-blue)); box-shadow: 0 2px 6px rgba(18,24,51,.2); }
+.rv-range:focus-visible { box-shadow: 0 0 0 4px rgb(var(--rv-blue) / .2); }

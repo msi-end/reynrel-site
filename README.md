@@ -28,4 +28,5 @@ The port is `PORT` in `backend/.env` (default 4000). Restart `npm start` after p
 
 Folders: `frontend/` (React), `backend/` (Express API, server rendering, database in
 `backend/db.json`), `shared/` (content schema used by both), `docs/` (architecture, deployment,
-admin guide), `Rendil_Partner/` (separate partner platform with its own setup).
+admin guide), `Rendil_Partner/` (an older, separate partner platform with its own setup; the partner
+program now runs inside this project: `/partners`, `/partner` and Admin → Partner program).

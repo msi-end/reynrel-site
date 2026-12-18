@@ -220,7 +220,7 @@ export const REDIRECT_SCHEMA = {
 export const ROLES = {
   admin: { label: 'Administrator', can: ['*'] },
   editor: { label: 'Content editor', can: ['dashboard', 'products', 'services', 'posts', 'categories', 'media', 'apps', 'pages', 'redirects'] },
-  sales: { label: 'Sales', can: ['dashboard', 'leads', 'leads.export'] }
+  sales: { label: 'Sales', can: ['dashboard', 'leads', 'leads.export', 'partners'] }
 };
 
 export const LEAD_STATUSES = [['new', 'New'], ['contacted', 'Contacted'], ['qualified', 'Qualified'], ['follow-up', 'Follow-up'], ['converted', 'Converted'], ['lost', 'Lost']];
@@ -280,7 +280,7 @@ export const SETTINGS_SCHEMAS = {
     fields: [url('siteUrl', 'Website address', { help: 'Used for canonical URLs and the sitemap, e.g. https://reyven.in' }), t('titleTemplate', 'Title template', { help: '%s is replaced with the page title' }),
       t('defaultTitle', 'Home page title', { max: 90 }), ta('defaultDescription', 'Default meta description', { max: 170 }), img('defaultOgImage', 'Default social image (1200×630)'),
       t('googleVerification', 'Google Search Console verification code', { max: 100 }), t('bingVerification', 'Bing verification code', { max: 100 }),
-      t('gaMeasurementId', 'Google Analytics 4 ID (G-…)', { max: 20 }), bool('allowIndexing', 'Allow search engines to index the site'),
+      t('gaMeasurementId', 'Google Analytics 4 ID (G-…)', { max: 20 }), t('metaPixelId', 'Meta (Facebook) Pixel ID', { max: 20, help: 'Digits only. Counts form sign-ups from Facebook and Instagram ads. Loads only after the visitor accepts cookies.' }), bool('allowIndexing', 'Allow search engines to index the site'),
       strings('serviceAreas', 'Areas you genuinely serve', { max: 60, maxItems: 20 }), strings('sameAs', 'Official profiles (for Organization schema)', { max: 300, maxItems: 10 })]
   },
   trust: {
@@ -289,7 +289,7 @@ export const SETTINGS_SCHEMAS = {
       strings('clientNames', 'Customers you have permission to name', { max: 80, maxItems: 30 }),
       list('caseStudies', 'Case studies', [t('title', 'Title', { required: true }), ta('summary', 'Summary', { max: 500 }), t('industry', 'Industry'), url('url', 'Link')], { maxItems: 12 })]
   },
-  partner: { label: 'Partner program', fields: [bool('enabled', 'Show the Partner Program page'), ta('intro', 'Introduction', { max: 600 }), url('portalUrl', 'Partner portal link (optional)')] },
+  partner: { label: 'Partner program', fields: [bool('enabled', 'Show the Partner Program page'), ta('intro', 'Introduction', { max: 600 })] },
   consent: { label: 'Form consent', fields: [ta('text', 'Consent text shown on forms', { max: 400, required: true }), t('version', 'Version', { max: 20, help: 'Change when the text changes; stored with each lead.' })] }
 };
 

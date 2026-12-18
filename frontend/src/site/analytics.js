@@ -13,12 +13,28 @@ export function track(event, params = {}) {
 }
 
 const KEY = 'rv_attr';
+const REF_KEY = 'rv_ref';
+const REF_DAYS = 30;
+
+/** Partner referral code from a shared link (?ref=RV…), remembered for 30 days on this device. */
+function captureRef(q) {
+  const ref = (q.get('ref') || '').trim().toUpperCase();
+  if (/^RV[A-Z0-9]{5}$/.test(ref)) localStorage.setItem(REF_KEY, JSON.stringify({ code: ref, at: Date.now() }));
+}
+export function partnerRef() {
+  if (typeof window === 'undefined') return '';
+  try {
+    const r = JSON.parse(localStorage.getItem(REF_KEY) || 'null');
+    return r && Date.now() - r.at < REF_DAYS * 864e5 ? r.code : '';
+  } catch { return ''; }
+}
 
 /** First page, external referrer and UTM tags of this visit (kept for the browser session only). */
 export function captureAttribution() {
   if (typeof window === 'undefined') return;
   try {
     const q = new URLSearchParams(window.location.search);
+    try { captureRef(q); } catch { /* storage blocked */ }
     const utm = Object.fromEntries(['source', 'medium', 'campaign', 'term', 'content'].map((k) => [k, q.get(`utm_${k}`) || '']).filter(([, v]) => v));
     const prev = JSON.parse(sessionStorage.getItem(KEY) || 'null');
     if (prev && !Object.keys(utm).length) return;

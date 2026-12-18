@@ -391,6 +391,48 @@ const steps = [
         }
       }
     }
+  },
+  {
+    version: 8,
+    name: 'Partner program: partner accounts, commission per product, payouts',
+    run(d) {
+      d.partners ||= [];
+      d.partnerSales ||= [];
+      d.partnerPayouts ||= [];
+      // Starting commission for the two main products. Placeholders until an administrator
+      // confirms them in Admin → Partners → Commission & rules (the dashboard reminds them).
+      const rates = {};
+      for (const [slug, value] of [['billing-software', 1000], ['consumption-management', 1500]]) {
+        const p = (d.products || []).find((x) => x.slug === slug);
+        if (p) rates[p.id] = { enabled: true, type: 'fixed', value, price: 0 };
+      }
+      d.partnerProgram ||= {
+        minWithdrawal: 5000, payoutDays: 7, showPartners: true, rates, reviewed: false,
+        headline: 'Earn money for every business you bring to Reyven.',
+        subheadline: 'Know a shop, restaurant or salon that still bills by hand? Refer them. We give the demo, install the software and support them. You earn a commission on every sale.'
+      };
+      d.settings ||= {};
+      d.settings.partner ||= { enabled: true };
+      const OLD_INTRO = 'We work with consultants, accountants, IT resellers and implementation partners who serve growing businesses.';
+      if (!d.settings.partner.intro || d.settings.partner.intro === OLD_INTRO) d.settings.partner.intro = DEFAULT_SETTINGS.partner.intro;
+      delete d.settings.partner.portalUrl;
+      // Earlier partner inquiries (from the old form) become applications, so they are reviewed in one place.
+      const alphabet = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+      const taken = new Set(d.partners.map((p) => p.code));
+      const code = () => { for (;;) { const c = 'RV' + Array.from({ length: 5 }, () => alphabet[Math.floor(Math.random() * alphabet.length)]).join(''); if (!taken.has(c)) { taken.add(c); return c; } } };
+      let moved = 0;
+      for (const l of d.leads || []) {
+        if (l.type !== 'partner' || !/^[6-9]\d{9}$/.test(l.phone || '') || d.partners.some((p) => p.phone === l.phone)) continue;
+        d.partners.push({
+          id: nanoid(), code: code(), name: l.name, phone: l.phone, email: l.email || '', city: l.city || '', state: '', businessName: l.company || '',
+          type: 'other', about: l.message || '', status: 'applied', showOnSite: false, rates: {}, payout: { method: 'upi' },
+          source: 'old-partner-form', utm: l.utm || {}, landingPage: l.landingPage || '', referrer: l.referrer || '', consentAt: l.consentAt || l.createdAt,
+          notes: [], tokenVersion: 0, createdAt: l.createdAt || now(), leadId: l.id
+        });
+        moved++;
+      }
+      if (moved) console.log(`Moved ${moved} partner inquiries into Partners → Applications`);
+    }
   }
 ];
 

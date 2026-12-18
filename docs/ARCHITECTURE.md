@@ -1,7 +1,7 @@
 # Architecture
 
 ```
-frontend/   React 18 + Vite + Tailwind. Public website, admin panel, client portal.
+frontend/   React 18 + Vite + Tailwind. Public website, admin panel, client portal, partner dashboard.
 backend/    Express + lowdb (db.json). API, server-side rendering, sitemap, uploads, backups.
 shared/     cms-schema.js — content schemas used by the admin forms AND the API validator.
 Rendil_Partner/  Separate partner platform (own backend, frontend and database).
@@ -17,7 +17,7 @@ Browser ─► Express (backend/server.js)
             ├─ /sitemap.xml, /robots.txt   generated from published content
             ├─ redirects          from Admin → Redirects (301/302)
             ├─ /products/<slug>   external → 302; custom HTML → served with shared header/footer
-            ├─ /admin, /client    browser-only app shell
+            ├─ /admin, /client, /partner    browser-only app shell
             └─ everything else    server-rendered React (backend/lib/ssr.js)
 ```
 

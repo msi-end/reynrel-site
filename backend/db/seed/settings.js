@@ -90,8 +90,7 @@ export const DEFAULT_SETTINGS = {
   },
   partner: {
     enabled: true,
-    portalUrl: '',
-    intro: 'We work with consultants, accountants, IT resellers and implementation partners who serve growing businesses.'
+    intro: 'Refer shops, restaurants, salons and other businesses to Reyven. We give the demo, install the software and support the customer. You earn a commission on every sale.'
   },
   consent: {
     text: 'I agree to be contacted by Reyven Technologies about this request. My details are used only to respond, as described in the privacy policy.',

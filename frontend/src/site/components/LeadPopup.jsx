@@ -23,7 +23,7 @@ export default function LeadPopup({ pathname }) {
   const [open, setOpen] = useState(false);
   const shown = useRef(false);
 
-  const excluded = /^\/(admin|client)(\/|$)/.test(pathname || '') || (cfg.excludePaths || []).some((p) => p && (pathname || '').startsWith(p));
+  const excluded = /^\/(admin|client|partner)(\/|$)/.test(pathname || '') || (cfg.excludePaths || []).some((p) => p && (pathname || '').startsWith(p));
 
   useEffect(() => {
     if (!cfg.enabled || excluded || shown.current) return undefined;

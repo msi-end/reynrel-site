@@ -3,6 +3,7 @@
 import { customPage } from './customPages.js';
 import { db } from '../db/lowdb.js';
 import { renderMarkdown, headings, readingMinutes } from './markdown.js';
+import { publicProgram } from './partners.js';
 
 const byOrder = (a, b) => (a.order ?? 999) - (b.order ?? 999) || String(a.name || a.title).localeCompare(String(b.name || b.title));
 
@@ -14,7 +15,7 @@ export function publicSettings() {
     popup: s.popup, pages: s.pages || {}, trust: s.trust, partner: s.partner, consent: s.consent,
     seo: {
       siteUrl: (seo.siteUrl || '').replace(/\/+$/, ''), titleTemplate: seo.titleTemplate, defaultTitle: seo.defaultTitle,
-      defaultDescription: seo.defaultDescription, defaultOgImage: seo.defaultOgImage, gaMeasurementId: seo.gaMeasurementId,
+      defaultDescription: seo.defaultDescription, defaultOgImage: seo.defaultOgImage, gaMeasurementId: seo.gaMeasurementId, metaPixelId: seo.metaPixelId || '',
       serviceAreas: seo.serviceAreas || [], sameAs: seo.sameAs || [], allowIndexing: seo.allowIndexing !== false
     }
   };
@@ -144,6 +145,7 @@ export function resolvePublic(rawPath) {
     case 'posts': return b ? getPost(b) : listPosts({ category: q.category, tag: q.tag, limit: Number(q.limit) || undefined });
     case 'categories': return b ? getCategory(b) : listCategories();
     case 'apps': return b ? null : listApps();
+    case 'partner-program': return b || db.data.settings?.partner?.enabled === false ? null : publicProgram();
     default: return null;
   }
 }

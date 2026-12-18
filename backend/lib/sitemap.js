@@ -39,5 +39,5 @@ export function sitemapXml() {
 export function robotsTxt() {
   const allow = db.data.settings?.seo?.allowIndexing !== false;
   if (!allow) return 'User-agent: *\nDisallow: /\n';
-  return `User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /client\nDisallow: /api/\n\nSitemap: ${siteUrl()}/sitemap.xml\n`;
+  return `User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /client\nDisallow: /partner/\nDisallow: /partner$\nDisallow: /api/\n\nSitemap: ${siteUrl()}/sitemap.xml\n`;
 }

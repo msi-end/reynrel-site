@@ -8,6 +8,7 @@ module.exports = {
     "./src/layouts/**/*.{js,jsx}",
     "./src/site/**/*.{js,jsx}",
     "./src/admin/**/*.{js,jsx}",
+    "./src/partner/**/*.{js,jsx}",
     "./src/products/**/*.{js,jsx,html}",
     "./index.html",
   ] },

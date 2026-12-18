@@ -9,7 +9,7 @@ import { requirePerm, requireAdmin } from '../middleware/auth.js';
 import { cmsRouter } from './cms.routes.js';
 import {
   PRODUCT_SCHEMA, SERVICE_SCHEMA, POST_SCHEMA, CATEGORY_SCHEMA, APP_SCHEMA, REDIRECT_SCHEMA,
-  SETTINGS_SCHEMAS, PAGE_SEO_SCHEMA, ROLES, LEAD_STATUSES
+  SETTINGS_SCHEMAS, PAGE_SEO_SCHEMA, ROLES, LEAD_STATUSES, can
 } from '../../shared/cms-schema.js';
 import { validate, ValidationError } from '../lib/validate.js';
 import { audit } from '../lib/audit.js';
@@ -212,6 +212,17 @@ router.delete('/users/:id', requireAdmin, async (req, res) => {
 });
 // Names for lead assignment (available to sales users too).
 router.get('/team', requirePerm('leads'), (req, res) => res.json(db.data.admins.filter((a) => a.active !== false).map((a) => ({ id: a.id, name: a.name || a.username, role: a.role }))));
+
+// Counts shown next to menu items (only what the signed-in user may open).
+router.get('/badges', requirePerm('dashboard'), (req, res) => {
+  const r = (perm) => can(req.admin.role, perm);
+  res.json({
+    leads: r('leads') ? db.data.leads.filter((l) => l.status === 'new').length : 0,
+    applications: r('partners') ? db.data.partners.filter((p) => p.status === 'applied').length : 0,
+    referrals: r('partners') ? db.data.partnerSales.filter((s) => s.status === 'new').length : 0,
+    payouts: r('*') ? db.data.partnerPayouts.filter((p) => p.status === 'requested').length : 0
+  });
+});
 
 // ---------- Dashboard ----------
 router.get('/dashboard', requirePerm('dashboard'), (req, res) => {

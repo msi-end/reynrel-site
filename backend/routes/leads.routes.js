@@ -73,6 +73,20 @@ router.post('/', async (req, res) => {
   }
 
   const lead = { id: nanoid(), ...fields, status: 'new', notes: [], assignedTo: '', createdAt: new Date().toISOString() };
+  // Came through a partner's link: credit the partner (Admin → Referrals & sales).
+  const ref = clean(b.ref, 10).toUpperCase();
+  const partner = ref ? db.data.partners.find((p) => p.code === ref && p.status === 'active') : null;
+  if (partner) {
+    lead.partnerId = partner.id;
+    lead.partnerName = partner.name;
+    if (!db.data.partnerSales.some((s) => s.customerPhone === phone && s.status !== 'lost')) {
+      db.data.partnerSales.push({
+        id: nanoid(), partnerId: partner.id, customerName: name, customerPhone: phone, businessName: fields.company, city: fields.city,
+        productId: product?.id || '', productName: product?.name || 'Not chosen yet', note: fields.message ? `Enquiry: ${fields.message.slice(0, 300)}` : '',
+        status: 'new', amount: 0, commission: 0, addedBy: 'link', leadId: lead.id, createdAt: lead.createdAt
+      });
+    }
+  }
   db.data.leads.push(lead);
   await db.write();
   res.status(201).json({ ok: true, id: lead.id });
