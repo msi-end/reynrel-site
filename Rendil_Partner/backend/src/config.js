@@ -32,7 +32,7 @@ export const config = {
   jwtSecret: required('JWT_SECRET', 'dev-only-insecure-secret'),
   dataKeyHex: required('DATA_ENCRYPTION_KEY', '0'.repeat(64)),
   admin: {
-    email: (env.ADMIN_EMAIL || 'admin@reynrel.in').toLowerCase(),
+    email: (env.ADMIN_EMAIL || 'admin@reyven.in').toLowerCase(),
     password: env.ADMIN_PASSWORD || 'admin12345',
     name: env.ADMIN_NAME || 'Rendil Admin'
   },

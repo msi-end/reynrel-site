@@ -81,7 +81,7 @@ For a quick start without MySQL, set `DB_CLIENT=sqlite` in `.env`. Data then liv
    Back up `DATA_ENCRYPTION_KEY`: without it, stored PAN and bank numbers cannot be decrypted.
 3. Build the frontend: `cd frontend && npm ci && npm run build`. The backend serves `frontend/dist` itself.
 4. Start the backend: `cd backend && npm ci --omit=dev && npm start` (use pm2/systemd). Tables are created on first start.
-5. Serve it on its own subdomain, e.g. `partners.reynrel.in`, with nginx proxying to `127.0.0.1:5100`. Set `TRUST_PROXY=1`.
+5. Serve it on its own subdomain, e.g. `partners.reyven.in`, with nginx proxying to `127.0.0.1:5100`. Set `TRUST_PROXY=1`.
    Use `client_max_body_size 40m;` for product image and document uploads.
 6. Back up the MySQL database, `backend/storage/documents/` (private KYC files, never web-served) and `backend/public/uploads/`.
 7. Log in at `/admin` with `ADMIN_EMAIL` / `ADMIN_PASSWORD`, then change the password under Settings → My account.

@@ -73,9 +73,19 @@ npm run build
    production without it.
 2. Start the backend and check the log for `Backed up db.json to backups/…` and `Migrated database to v2: …`.
 3. Sign in at `/admin`, change the password when asked.
-4. Admin → **SEO**: confirm the *Website address* (currently `https://reynrel.in`). When the site moves
-   to a new domain, change it here **and** add a domain-level 301 redirect from the old domain in
-   nginx so search rankings carry over.
+4. Admin → **SEO**: confirm the *Website address* (now `https://reyven.in`; update step 8 changes a
+   saved `https://reynrel.in` to it automatically). Keep the old domain pointing at the server with a
+   domain-level 301 redirect from `reynrel.in` to `reyven.in` in nginx, so old links and search
+   rankings carry over:
+
+   ```nginx
+   server {
+     listen 80; listen 443 ssl;
+     server_name reynrel.in www.reynrel.in;
+     # ssl_certificate … (a certificate for reynrel.in is still needed for https:// links)
+     return 301 https://reyven.in$request_uri;
+   }
+   ```
 5. Admin → **General settings**: review company, contact email and social links (carried over from the
    old site and still using the old name).
 6. Admin → **Customer proof**: confirm you have permission to show each customer name listed.
@@ -119,6 +129,10 @@ Each runs once, automatically, the next time the backend starts. `db.json` is ba
   every product, and the layered hero picture. Only what is empty or still exactly as seeded is
   filled in: hero text, pictures, problem fixes and icons you changed in the admin stay as they
   are, and a page that already has a diagram section does not get a second one.
+- **v8 — New web address.** `reynrel.in` becomes `reyven.in` wherever the site's own content uses it:
+  the *Website address* under SEO (so the sitemap, canonical links and share previews use the new
+  domain), and links in settings, products, services, apps, blog posts and redirects. Leads,
+  clients, subscriptions and logs stay as they were recorded, and email addresses are not changed.
 
 ## Rolling back
 

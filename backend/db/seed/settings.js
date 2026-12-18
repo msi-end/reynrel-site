@@ -70,7 +70,7 @@ export const DEFAULT_SETTINGS = {
     excludePaths: ['/contact', '/book-a-consultation', '/partners']
   },
   seo: {
-    siteUrl: 'https://reynrel.in',
+    siteUrl: 'https://reyven.in',
     titleTemplate: '%s | Reyven Technologies',
     defaultTitle: 'Reyven Technologies — Business Software for Billing, Consumption & Documents',
     defaultDescription: 'Reyven Technologies builds billing, consumption management and document generation software for growing businesses in India, plus websites, apps and custom software.',
