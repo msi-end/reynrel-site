@@ -144,6 +144,8 @@ Each runs once, automatically, the next time the backend starts. `db.json` is ba
   *Internal server error* on partner login. They are moved, unchanged, into `legacyPartners`, and
   each one with a valid mobile number becomes an application in Admin → Partners → Applications.
   Approving it creates a new password for the partner.
+- **v11 — DocGen icon.** DocGen gets its product icon, unless a logo was already chosen in
+  Admin → Products.
 
 ## Rolling back
 

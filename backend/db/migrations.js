@@ -494,6 +494,15 @@ const steps = [
       }
       console.log(`Moved ${legacy.length} record(s) from the old partner system to legacyPartners; ${moved} became applications`);
     }
+  },
+  {
+    version: 11,
+    name: 'DocGen: product icon',
+    run(d) {
+      // Only when no logo was chosen in Admin → Products.
+      const p = (d.products || []).find((x) => x.slug === 'docgen' && !x.legacy);
+      if (p && !p.logo) { p.logo = '/assets/products/docgen.webp'; p.updatedAt = now(); }
+    }
   }
 ];
 
