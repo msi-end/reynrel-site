@@ -30,20 +30,25 @@ export default function PartnerProgram() {
     try {
       const r = await api.put('/admin/partners/program', v);
       setV((x) => ({ ...x, ...r.data.program, rates: x.rates, reviewed: true }));
-      toast('Saved. The partner page shows the new amounts now.');
+      setData((d) => ({ ...d, estimate: r.data.estimate }));
+      toast('Saved. The partner page uses the new numbers now.');
     } catch (e) { setErrors(apiError(e).fields); toast(apiError(e).message, 'error'); }
     setBusy(false);
   };
   const live = data.products.filter((p) => p.status === 'published');
+  // What the website will show: an override, else the average of the commission amounts.
+  const amounts = live.map((p) => perSale(v.rates[p.id])).filter((n) => n > 0);
+  const average = amounts.length ? Math.round(amounts.reduce((a, n) => a + n, 0) / amounts.length) : 0;
+  const shownPerSale = Number(v.estimatePerSale) > 0 ? Math.round(Number(v.estimatePerSale)) : !v.reviewed ? 3000 : average;
   const other = data.products.filter((p) => p.status !== 'published');
 
   return (
     <>
-      <PageHeader title="Commission & rules" text="What partners earn for each product and when they can withdraw. The partner page, the earnings calculator and every partner’s dashboard use these numbers."
+      <PageHeader title="Commission & rules" text="What partners earn for each product, when they can withdraw, the earnings estimate on the website and the partnership agreement. The commission per product is shown only to approved partners in their dashboard, never on the website."
         actions={<><Btn icon="ExternalLink" onClick={() => window.open('/partners', '_blank', 'noopener')}>View partner page</Btn><Btn variant="primary" disabled={busy} onClick={save}>Save</Btn></>} />
       {!v.reviewed && (
         <div className="mb-6 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900">
-          <b>Check these amounts before you run ads.</b> They are starting numbers (₹1,000 per BillingOS sale, ₹1,500 per OutletOS sale), not decisions you made. Change them and press Save.
+          <b>Check these amounts before you run ads.</b> They are starting numbers (₹1,000 per BillingOS sale, ₹1,500 per OutletOS sale), not decisions you made. Until you press Save, the website estimate uses ₹3,000 per sale (10 sales ≈ ₹30,000 a month).
         </div>
       )}
       <div className="grid gap-6 xl:grid-cols-[1.5fr_1fr]">
@@ -93,6 +98,27 @@ export default function PartnerProgram() {
               </Field>
             </div>
           </Card>
+          <Card title="Earnings estimate on the website">
+            <div className="grid gap-4 p-5">
+              <div className="rounded-lg bg-emerald-50 p-3 text-sm text-emerald-900">
+                The partner page shows <b>10 sales a month ≈ {inr(shownPerSale * 10)}</b> and a calculator based on <b>{inr(shownPerSale)}</b> per sale.
+                <span className="mt-1 block text-xs text-emerald-800/80">{Number(v.estimatePerSale) > 0 ? 'Using the amount you entered below.' : !v.reviewed ? 'The ₹3,000 example, until you save this page. After that: the average of the commission amounts, or the amount below.' : amounts.length ? `The average of the ${amounts.length} product commission${amounts.length === 1 ? '' : 's'} above.` : 'Set a commission above, or enter an amount below.'}</span>
+              </div>
+              <Field label="Average earning per sale for the estimate (₹)" error={errors.estimatePerSale} help="Leave empty to use the average of the commission amounts above. Enter an amount (e.g. 3000) when your usual product mix earns more or less than the plain average.">
+                <input className={inputCls} type="number" min="0" placeholder={average ? `${average} (average)` : 'e.g. 3000'} value={v.estimatePerSale || ''} onChange={set('estimatePerSale')} />
+              </Field>
+            </div>
+          </Card>
+          <Card title="Emails">
+            <div className="grid gap-4 p-5 text-sm">
+              <p className={cx('rounded-lg px-3 py-2', data.emailConfigured ? 'bg-emerald-50 text-emerald-800' : 'bg-amber-50 text-amber-900')}>
+                {data.emailConfigured ? 'Email is set up. Applicants get emails when they apply, are approved, get the verification link, send documents and are onboarded.' : 'Email is not set up yet. Emails are saved (see each partner’s page) but not sent. Add the SMTP settings to backend/.env to start sending: see docs/ADMIN-GUIDE.md (Partner program → Email).'}
+              </p>
+              <Field label="Send new applications and documents to" error={errors.notifyEmail} help={`Leave empty to use the contact email (${'Company & contact'}).`}>
+                <input className={inputCls} type="email" value={v.notifyEmail || ''} onChange={set('notifyEmail')} placeholder="partners@yourcompany.com" />
+              </Field>
+            </div>
+          </Card>
           <Card title="Partner page">
             <div className="grid gap-4 p-5">
               <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={!!v.enabled} onChange={set('enabled')} /> Show the partner page on the website</label>
@@ -115,6 +141,18 @@ export default function PartnerProgram() {
           </Card>
         </div>
       </div>
+      <Card title="Partnership agreement" className="mt-6" actions={<Btn size="sm" icon="ExternalLink" onClick={() => window.open('/partners/terms', '_blank', 'noopener')}>View on website</Btn>}>
+        <div className="grid gap-3 p-5">
+          <p className="text-sm text-slate-600">Applicants read and accept this during verification. It is also on the website at /partners/terms. Each change you save becomes a new version (now <b>version {v.agreementVersion || 1}</b>); each partner’s page shows the version they accepted. Have it checked by your legal adviser.</p>
+          <Field label="Agreement text" error={errors.agreement} help="Markdown: ## for headings, - for lists, **bold**.">
+            <textarea rows={18} className={cx(inputCls, 'font-mono text-xs leading-relaxed')} value={v.agreement || ''} onChange={set('agreement')} />
+          </Field>
+          <div className="flex justify-between">
+            <Btn size="sm" variant="ghost" onClick={() => setV((x) => ({ ...x, agreement: data.defaultAgreement }))}>Restore the default text</Btn>
+            <Btn variant="primary" disabled={busy} onClick={save}>Save</Btn>
+          </div>
+        </div>
+      </Card>
     </>
   );
 }

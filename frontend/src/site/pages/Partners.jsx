@@ -1,135 +1,84 @@
 import React from 'react';
 import Seo from '../../components/Seo';
 import { useResource, useSite } from '../lib/data';
-import { Breadcrumbs, Button, CheckItem, Container, FAQ, Icon, Section, SectionHeading, breadcrumbLd, cx, faqLd } from '../components/ui';
-import { EarningsCalculator, PartnerApplyForm, WalletPhone, inr, perSaleText } from '../components/PartnerKit';
+import { Breadcrumbs, Button, CheckItem, Container, FAQ, Icon, PageLoading, Section, SectionHeading, breadcrumbLd, cx, faqLd } from '../components/ui';
+import { EXAMPLE_SALES, EarningsCalculator, EarningsExample, PartnerApplyForm, ProductMark, about, inr } from '../components/PartnerKit';
+import { DayTimeline, PartnerHeroArt } from '../components/PartnerArt';
 import { SiteNotFound } from './Company';
 
 const crumbs = [{ label: 'Home', href: '/' }, { label: 'Partner Program', href: '/partners' }];
-
-const STEPS = [
-  { icon: 'UserPlus', title: 'Apply free', text: 'Fill the 1-minute form. We call you, explain everything and open your partner dashboard.' },
-  { icon: 'Share2', title: 'Refer a business', text: 'Add the shop’s name and number in your dashboard, or share your own link on WhatsApp.' },
-  { icon: 'Presentation', title: 'We do the selling', text: 'Our team gives the demo, installs the software, trains the staff and supports them.' },
-  { icon: 'Wallet', title: 'You get paid', text: 'When the customer pays, your commission is added. Withdraw to UPI or bank.' }
-];
+const APPLY = '/partners/apply';
 
 const WHO = [
-  { icon: 'Cpu', title: 'Computer & mobile shops', text: 'Your customers ask you which billing software to use.' },
-  { icon: 'Printer', title: 'Printer & billing machine dealers', text: 'Every printer you sell needs billing software.' },
-  { icon: 'Calculator', title: 'Accountants & tax consultants', text: 'You see which clients struggle with GST and stock.' },
-  { icon: 'Briefcase', title: 'Business consultants', text: 'You help businesses run better. Software is part of it.' },
-  { icon: 'Users', title: 'Sales agents & distributors', text: 'You visit shops, restaurants and salons every day.' },
-  { icon: 'GraduationCap', title: 'Freelancers & students', text: 'You know local business owners and want to earn on the side.' }
+  { icon: 'Route', title: 'Field sales executives', text: 'You already visit shops every day.' },
+  { icon: 'BriefcaseBusiness', title: 'Private job professionals', text: 'Earn extra in the evenings and on weekends.' },
+  { icon: 'Laptop', title: 'Freelancers', text: 'Add software sales to the work you do for clients.' },
+  { icon: 'Store', title: 'Business owners', text: 'Offer software to the businesses you deal with.' },
+  { icon: 'Megaphone', title: 'Marketing professionals', text: 'Turn your network and skills into extra income.' },
+  { icon: 'GraduationCap', title: 'Students', text: 'Learn real sales and earn while you study.' },
+  { icon: 'Handshake', title: 'Independent sales representatives', text: 'Add a product range with ongoing demand.' }
 ];
 
-const PERKS = [
-  { icon: 'Presentation', title: 'We give the demo', text: 'You don’t need to know software. Bring us in and we explain it to the customer.' },
-  { icon: 'Headphones', title: 'We install and support', text: 'Setup, staff training and support after the sale are done by our team.' },
-  { icon: 'LayoutDashboard', title: 'Your own dashboard', text: 'See every referral, what you have earned and your payouts, on your phone.' },
-  { icon: 'Link2', title: 'Your own referral link', text: 'Share it on WhatsApp. When someone enquires through it, they are counted as yours.' },
-  { icon: 'GraduationCap', title: 'Free product training', text: 'Learn what each product does and which businesses need it.' },
-  { icon: 'MessageCircle', title: 'A direct contact', text: 'One person at Reyven to call or WhatsApp when you have a lead.' }
+const STEPS = [
+  { icon: 'FileText', title: 'Submit the application', text: 'A short form. Takes 2 minutes.' },
+  { icon: 'ClipboardCheck', title: 'We review it', text: 'Our team checks every application.' },
+  { icon: 'PhoneCall', title: 'We contact you', text: 'If approved, by phone or email.' },
+  { icon: 'IdCard', title: 'Verification', text: 'Aadhaar and a selfie. PAN if you have it.' },
+  { icon: 'FileSignature', title: 'Accept the agreement', text: 'Read and accept it online.' },
+  { icon: 'Rocket', title: 'Get onboarded', text: 'Your partner dashboard and training.' }
 ];
 
-function faqs(min, days) {
+const WHY = (min) => [
+  { icon: 'PiggyBank', title: 'No investment', text: 'Free to join. Nothing to buy, no targets.' },
+  { icon: 'Clock', title: 'Your own hours', text: 'Work alongside your job, business or studies.' },
+  { icon: 'Headphones', title: 'We support every sale', text: 'Our team gives demos, installs the software and trains the customer.' },
+  { icon: 'Wallet', title: 'Easy payouts', text: `Track earnings in your dashboard. Withdraw from ${inr(min)} to UPI or bank.` }
+];
+
+function faqs(p) {
   return [
-    { q: 'How much can I earn?', a: 'You earn a commission on every sale. The amount for each product is shown on this page. There is no limit on how many businesses you can refer.' },
-    { q: 'When do I get paid?', a: `Your commission is added to your balance when the customer pays. Once your balance reaches ${inr(min)}, press “Withdraw” in your dashboard and we send the money to your UPI or bank account within ${days} working days.` },
-    { q: `Why is the minimum withdrawal ${inr(min)}?`, a: `It keeps payouts simple and on time. Your balance never expires, and you can see how far you are from ${inr(min)} at any time in your dashboard.` },
-    { q: 'Does it cost anything to join?', a: 'No. Applying is free and there is nothing to buy.' },
-    { q: 'Do I need to know about software?', a: 'No. You introduce the business. Our team gives the demo, installs the software and supports the customer.' },
-    { q: 'How do you know the customer came from me?', a: 'Add the customer in your dashboard before they buy, or send them your own referral link. If two partners refer the same business, the first one to add it gets the commission.' },
-    { q: 'Who can become a partner?', a: 'Anyone in India who knows business owners: shop owners, IT and printer dealers, accountants, consultants, sales agents, freelancers and students.' },
-    { q: 'Do I need to share documents?', a: 'Not to apply. Before your first payout we ask for your UPI ID or bank account, and your PAN for tax records.' }
+    { q: 'Who can become a partner?', a: 'Anyone in India aged 18 or over with a mobile phone and an Aadhaar card: salaried professionals, business owners, freelancers, students, sales and marketing people.' },
+    { q: 'Can I do this alongside my job or business?', a: 'Yes. Most partners do. There are no fixed hours and no targets. You introduce businesses whenever it suits you, and our team handles the demo, installation and support.' },
+    { q: 'How much can I earn?', a: `It depends on how many sales you make. As an example, ${EXAMPLE_SALES} sales a month across our products would add up to about ${inr(about(EXAMPLE_SALES * p.estimatePerSale))} a month. These are estimates, not guaranteed income. Your exact commission for each product is shared with you after you are approved.` },
+    { q: 'How and when do I get paid?', a: `You earn once the customer has paid. Your earnings show in your partner dashboard. When your balance reaches ${inr(p.minWithdrawal)}, you can withdraw it to your UPI ID or bank account. We pay within ${p.payoutDays} working days. Tax (TDS) is deducted where the law requires it.` },
+    { q: 'What happens after I apply?', a: 'Our team reviews your application. If it is approved, we call or email you to explain the program. Then you complete a short online verification and accept the partnership agreement, and we set up your partner dashboard.' },
+    { q: 'Which documents do I need for verification?', a: 'Only your Aadhaar card and a recent photo of yourself (a selfie is fine). Your PAN card is optional, but we need it before paying out larger amounts. You upload them from your phone. Nothing is needed to apply.' },
+    { q: 'Does it cost anything to join?', a: 'No. Joining is free and there is nothing to buy.' }
   ];
 }
 
-function useProgram() {
+function usePartnerProgram() {
   const { data } = useResource('/partner-program');
   return data || null;
 }
 
-function HowItWorks() {
+/** Fixed "Apply now" bar at the bottom of the screen on phones (the page adds space for it). */
+function StickyApply({ label = 'Apply now — it’s free' }) {
   return (
-    <div className="relative mt-14">
-      <svg className="pointer-events-none absolute left-[12.5%] right-[12.5%] top-8 hidden h-2 w-[75%] lg:block" viewBox="0 0 100 2" preserveAspectRatio="none" aria-hidden="true">
-        <line x1="0" y1="1" x2="100" y2="1" stroke="#C9D6F5" strokeWidth="2" vectorEffect="non-scaling-stroke" />
-        <line x1="0" y1="1" x2="100" y2="1" stroke="rgb(47 107 222)" strokeWidth="2" strokeDasharray="6 10" vectorEffect="non-scaling-stroke" className="rv-dash" />
-      </svg>
-      <ol className="relative grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-        {STEPS.map((s, i) => (
-          <li key={s.title} className="text-center">
-            <span className={cx('relative mx-auto flex h-16 w-16 items-center justify-center rounded-2xl shadow-[0_10px_24px_-12px_rgba(47,107,222,.6)]', i === 3 ? 'bg-emerald-500 text-white' : 'bg-rv-blue text-white')}>
-              <Icon name={s.icon} size={28} />
-              <span className="absolute -right-2 -top-2 flex h-6 w-6 items-center justify-center rounded-full bg-white text-xs font-bold text-rv-ink ring-1 ring-rv-line">{i + 1}</span>
-            </span>
-            <h3 className="mt-5 text-lg font-semibold text-rv-ink">{s.title}</h3>
-            <p className="mx-auto mt-2 max-w-[260px] text-[15px] leading-relaxed text-rv-slate">{s.text}</p>
-          </li>
-        ))}
-      </ol>
+    <div className="fixed inset-x-0 bottom-0 z-[950] border-t border-rv-line bg-white/95 px-4 pb-[max(12px,env(safe-area-inset-bottom))] pt-3 backdrop-blur md:hidden">
+      <Button to={APPLY} size="lg" className="w-full" arrow>{label}</Button>
     </div>
   );
 }
 
-function ProductRates({ products }) {
-  if (!products.length) return null;
+function Steps() {
   return (
-    <div className={cx('mt-12 grid gap-5', products.length === 1 ? 'mx-auto max-w-md' : products.length === 2 ? 'mx-auto max-w-4xl md:grid-cols-2' : 'md:grid-cols-3')}>
-      {products.map((p) => (
-        <div key={p.id} className="flex flex-col rounded-2xl border border-rv-line bg-white p-6 shadow-[0_1px_2px_rgba(18,24,51,.04)]">
-          <div className="flex items-center gap-3">
-            {p.logo ? <img src={p.logo} alt="" className="h-11 w-11 rounded-xl object-contain" loading="lazy" /> : <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-rv-blue-soft text-rv-blue"><Icon name={p.icon} size={22} /></span>}
-            <div><h3 className="text-lg font-semibold text-rv-ink">{p.name}</h3>{p.tagline && <p className="text-[13px] text-rv-muted">{p.tagline}</p>}</div>
+    <ol className="relative mt-12 grid gap-4 lg:grid-cols-6 lg:gap-3">
+      <span className="pointer-events-none absolute left-[8.33%] right-[8.33%] top-7 hidden h-0.5 bg-[repeating-linear-gradient(90deg,#C9D6F5_0_8px,transparent_8px_14px)] lg:block" aria-hidden="true" />
+      <span className="pointer-events-none absolute bottom-6 left-[27px] top-6 w-0.5 bg-[repeating-linear-gradient(180deg,#C9D6F5_0_8px,transparent_8px_14px)] lg:hidden" aria-hidden="true" />
+      {STEPS.map((s, i) => (
+        <li key={s.title} className="relative flex items-start gap-4 lg:flex-col lg:items-center lg:text-center">
+          <span className={cx('relative flex h-14 w-14 flex-none items-center justify-center rounded-2xl text-white shadow-[0_10px_24px_-12px_rgba(47,107,222,.7)]', i === STEPS.length - 1 ? 'bg-emerald-500' : 'bg-rv-blue')}>
+            <Icon name={s.icon} size={24} />
+            <span className="absolute -right-1.5 -top-1.5 flex h-6 w-6 items-center justify-center rounded-full bg-white text-xs font-bold text-rv-ink ring-1 ring-rv-line">{i + 1}</span>
+          </span>
+          <div className="pt-1 lg:pt-3">
+            <h3 className="font-semibold text-rv-ink">{s.title}</h3>
+            <p className="mt-0.5 text-[14px] leading-snug text-rv-slate">{s.text}</p>
           </div>
-          <div className="mt-5 rounded-xl bg-emerald-50 px-4 py-4 ring-1 ring-emerald-100">
-            <p className="text-[13px] font-medium text-emerald-800">You earn</p>
-            <p className="text-[32px] font-semibold leading-tight tracking-tight text-emerald-700">{p.type === 'percent' ? `${p.value}%` : inr(p.perSale)}</p>
-            <p className="text-[13px] text-emerald-800/80">{p.type === 'percent' ? `of every sale${p.price ? ` — about ${inr(p.perSale)}` : ''}` : 'for every business that buys'}</p>
-          </div>
-          <a href={`/products/${p.slug}`} className="mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-rv-blue hover:underline">What {p.name} does <Icon name="ArrowRight" size={15} /></a>
-        </div>
+        </li>
       ))}
-    </div>
-  );
-}
-
-function PayoutRules({ min, days }) {
-  const items = [
-    { icon: 'HandCoins', title: 'Commission is added', text: 'Each time a customer you referred pays, your commission goes into your balance.' },
-    { icon: 'Target', title: `Reach ${inr(min)}`, text: `A progress bar shows how close you are. Once you have ${inr(min)} or more, “Withdraw” unlocks.` },
-    { icon: 'Banknote', title: 'Money in your account', text: `We send it to your UPI or bank within ${days} working days, with a payment reference.` }
-  ];
-  return (
-    <div className="mt-12 grid items-center gap-10 lg:grid-cols-[1fr_1.1fr]">
-      <svg viewBox="0 0 360 240" className="mx-auto w-full max-w-[420px]" role="img" aria-label={`Your balance fills up with each sale until it reaches ${inr(min)}, then you withdraw`}>
-        <defs>
-          <linearGradient id="pw-fill" x1="0" x2="1"><stop offset="0" stopColor="#34D399" /><stop offset="1" stopColor="#10B981" /></linearGradient>
-          <linearGradient id="pw-card" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stopColor="#2F6BDE" /><stop offset="1" stopColor="#4F46E5" /></linearGradient>
-        </defs>
-        <rect x="20" y="30" width="320" height="150" rx="22" fill="url(#pw-card)" />
-        <circle cx="300" cy="60" r="60" fill="#fff" opacity=".06" />
-        <text x="44" y="66" fontSize="13" fill="#fff" opacity=".75">Your balance</text>
-        <text x="44" y="100" fontSize="30" fontWeight="600" fill="#fff">{inr(min)}</text>
-        <rect x="44" y="122" width="272" height="12" rx="6" fill="#fff" opacity=".25" />
-        <rect x="44" y="122" width="272" height="12" rx="6" fill="url(#pw-fill)" />
-        {[0.2, 0.4, 0.6, 0.8].map((f) => <line key={f} x1={44 + 272 * f} x2={44 + 272 * f} y1="122" y2="134" stroke="#fff" strokeOpacity=".7" strokeWidth="1.5" />)}
-        <text x="44" y="156" fontSize="11" fill="#fff" opacity=".8">Each mark = one sale</text>
-        <text x="316" y="156" fontSize="11" fill="#fff" opacity=".9" textAnchor="end">Ready to withdraw</text>
-        <rect x="104" y="196" width="152" height="36" rx="18" fill="#0A1024" />
-        <text x="180" y="219" fontSize="13" fontWeight="600" fill="#fff" textAnchor="middle">Withdraw to UPI</text>
-        <circle cx="300" cy="214" r="16" fill="#10B981" /><path d="M292 214l5 5 10-10" stroke="#fff" strokeWidth="2.5" fill="none" strokeLinecap="round" strokeLinejoin="round" />
-      </svg>
-      <ol className="space-y-4">
-        {items.map((x, i) => (
-          <li key={x.title} className="flex gap-4 rounded-2xl border border-rv-line bg-white p-5">
-            <span className="flex h-11 w-11 flex-none items-center justify-center rounded-xl bg-rv-blue-soft text-rv-blue"><Icon name={x.icon} size={22} /></span>
-            <div><p className="text-xs font-semibold text-rv-muted">Step {i + 1}</p><h3 className="font-semibold text-rv-ink">{x.title}</h3><p className="mt-1 text-[15px] text-rv-slate">{x.text}</p></div>
-          </li>
-        ))}
-      </ol>
-    </div>
+    </ol>
   );
 }
 
@@ -137,13 +86,13 @@ function OurPartners({ partners }) {
   if (!partners.length) return null;
   return (
     <Section>
-      <SectionHeading eyebrow="Our partners" title="Businesses already working with us." />
+      <SectionHeading eyebrow="Our partners" title="Already selling with us." />
       <div className={cx('mt-12 grid gap-5', partners.length < 3 ? 'mx-auto max-w-3xl sm:grid-cols-2' : 'sm:grid-cols-2 lg:grid-cols-3')}>
         {partners.map((p) => {
           const body = (
             <>
               {p.logo ? <img src={p.logo} alt={`${p.name} logo`} className="h-14 w-14 rounded-xl border border-rv-line object-contain" loading="lazy" />
-                : <span className="flex h-14 w-14 items-center justify-center rounded-xl bg-rv-blue-soft text-lg font-semibold text-rv-blue">{p.name.split(/\s+/).map((w) => w[0]).slice(0, 2).join('').toUpperCase()}</span>}
+                : <span className="flex h-14 w-14 flex-none items-center justify-center rounded-xl bg-rv-blue-soft text-lg font-semibold text-rv-blue">{p.name.split(/\s+/).map((w) => w[0]).slice(0, 2).join('').toUpperCase()}</span>}
               <div className="min-w-0">
                 <h3 className="font-semibold text-rv-ink">{p.name}</h3>
                 <p className="text-[13px] text-rv-muted">{[p.city, p.state].filter(Boolean).join(', ')}</p>
@@ -160,178 +109,210 @@ function OurPartners({ partners }) {
   );
 }
 
-function ApplyBlock({ program, source }) {
-  return (
-    <Section tone="soft" id="apply">
-      <div className="mx-auto grid max-w-[1040px] gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
-        <div>
-          <SectionHeading align="left" eyebrow="Apply" title="Become a Reyven partner." text="Tell us a little about yourself. We call you within 1–2 working days." />
-          <ul className="mt-8 grid gap-3 text-[15px] text-rv-ink">
-            <CheckItem>Free to apply, nothing to buy</CheckItem>
-            <CheckItem>Earn on every business that buys</CheckItem>
-            <CheckItem>Withdraw from {inr(program.minWithdrawal)} to UPI or bank</CheckItem>
-            <CheckItem>We give the demo, install and support</CheckItem>
-          </ul>
-          <p className="mt-8 text-sm text-rv-slate">Already a partner? <a href="/partner" className="font-medium text-rv-blue hover:underline">Sign in to your dashboard</a></p>
-        </div>
-        <div className="rounded-3xl border border-rv-line bg-white p-6 shadow-[0_20px_50px_-30px_rgba(18,24,51,.35)] md:p-8">
-          <PartnerApplyForm types={program.types} source={source} />
-        </div>
-      </div>
-    </Section>
-  );
-}
-
 export function Partners() {
   const { settings: s } = useSite();
-  const program = useProgram();
+  const program = usePartnerProgram();
   if (s.partner?.enabled === false) return <SiteNotFound />;
-  if (!program) return <div className="min-h-[60vh]" />;
+  if (!program) return <PageLoading />;
   const base = s.seo?.siteUrl || '';
-  const top = program.products.reduce((a, p) => Math.max(a, p.perSale), 0);
-  const items = faqs(program.minWithdrawal, program.payoutDays);
+  const items = faqs(program);
+  const perSale = program.estimatePerSale;
+  const example = about(EXAMPLE_SALES * perSale);
   return (
     <>
-      <Seo page="partners" title="Partner Program — Earn by Referring Businesses" path="/partners"
-        description={`Join the Reyven Partner Program. Refer shops, restaurants and salons to our billing software and earn${top ? ` up to ${inr(top)}` : ''} per sale. Withdraw from ${inr(program.minWithdrawal)} to UPI or bank.`}
+      <Seo page="partners" title="Partner Program — Earn Extra Income Selling Business Software" path="/partners"
+        description={`Become a Reyven software sales partner alongside your job or business.${perSale ? ` ${EXAMPLE_SALES} sales a month could add about ${inr(example)} to your monthly income (estimate).` : ''} Free to join.`}
         jsonLd={[breadcrumbLd(base, crumbs), faqLd(items)]} />
 
+      {/* Hero */}
       <section className="relative overflow-hidden border-b border-rv-line bg-white">
         <div className="rv-grid-bg pointer-events-none absolute inset-0 [mask-image:radial-gradient(ellipse_at_top_left,black_25%,transparent_70%)]" />
-        <Container className="relative pb-16 pt-10 md:pb-24 lg:pt-14">
+        <Container className="relative pb-14 pt-8 md:pb-20 lg:pt-12">
           <Breadcrumbs items={crumbs} />
-          <div className="mt-8 grid items-center gap-14 lg:grid-cols-[1.1fr_1fr]">
+          <div className="mt-6 grid items-center gap-10 lg:mt-8 lg:grid-cols-[1.05fr_1fr] lg:gap-14">
             <div>
-              <p className="inline-flex items-center gap-2 rounded-full bg-emerald-50 px-3 py-1 text-[13px] font-semibold text-emerald-700 ring-1 ring-emerald-200"><Icon name="HandCoins" size={15} /> Reyven Partner Program</p>
-              <h1 className="mt-5 text-[36px] font-semibold leading-[1.08] tracking-[-0.03em] text-rv-ink md:text-[54px]">{s.pages?.partners?.h1 || program.headline}</h1>
-              <p className="mt-5 max-w-[560px] text-[18px] leading-relaxed text-rv-slate">{program.subheadline}</p>
-              <div className="mt-7 flex flex-wrap gap-2.5 text-[14px]">
-                {[top > 0 && ['IndianRupee', `Earn up to ${inr(top)} per sale`], ['Wallet', `Withdraw from ${inr(program.minWithdrawal)}`], ['BadgeCheck', 'Free to apply']].filter(Boolean).map(([icon, label]) => (
-                  <span key={label} className="inline-flex items-center gap-1.5 rounded-full bg-white px-3.5 py-1.5 font-medium text-rv-ink ring-1 ring-rv-line"><Icon name={icon} size={15} className="text-emerald-600" />{label}</span>
-                ))}
+              <p className="inline-flex items-center gap-2 rounded-full bg-emerald-50 px-3 py-1 text-[13px] font-semibold text-emerald-700 ring-1 ring-emerald-200"><Icon name="Handshake" size={15} /> Reyven Partner Program</p>
+              <h1 className="mt-5 text-[34px] font-semibold leading-[1.08] tracking-[-0.03em] text-rv-ink md:text-[52px]">{s.pages?.partners?.h1 || program.headline}</h1>
+              <p className="mt-5 max-w-[560px] text-[17px] leading-relaxed text-rv-slate md:text-[18px]">{program.subheadline}</p>
+              {perSale > 0 && (
+                <div className="mt-6 inline-flex items-center gap-3 rounded-2xl border border-emerald-200 bg-emerald-50/70 px-4 py-3">
+                  <span className="flex h-10 w-10 flex-none items-center justify-center rounded-xl bg-emerald-500 text-white"><Icon name="TrendingUp" size={20} /></span>
+                  <p className="text-[14px] leading-snug text-emerald-900"><b className="text-[17px]">≈ {inr(example)} / month</b> extra<span className="block text-emerald-900/70">from {EXAMPLE_SALES} software sales · estimate</span></p>
+                </div>
+              )}
+              <div className="mt-7 flex flex-col gap-3 sm:flex-row">
+                <Button to={APPLY} size="lg" arrow>Apply now</Button>
+                {perSale > 0 && <Button href="#earnings" size="lg" variant="outline">Calculate your earnings</Button>}
               </div>
-              <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-                <Button href="#apply" size="lg" arrow>Apply in 1 minute</Button>
-                <Button href="#calculator" size="lg" variant="outline">Calculate your earnings</Button>
-              </div>
-              <p className="mt-5 text-sm text-rv-muted">Already a partner? <a href="/partner" className="font-medium text-rv-blue hover:underline">Sign in</a></p>
+              <ul className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-[14px] text-rv-slate">
+                {['Free to join', 'No targets', 'Work from anywhere in India'].map((t) => <li key={t} className="flex items-center gap-1.5"><Icon name="Check" size={16} className="text-emerald-600" />{t}</li>)}
+              </ul>
             </div>
-            <WalletPhone products={program.products} min={program.minWithdrawal} />
+            <PartnerHeroArt className="mx-auto w-full max-w-[560px]" />
           </div>
         </Container>
       </section>
 
-      <Section>
-        <SectionHeading eyebrow="How it works" title="You bring the business. We do the rest." text="No selling skills or technical knowledge needed. Most partners simply introduce us to shop owners they already know." />
-        <HowItWorks />
-      </Section>
-
+      {/* Products to sell */}
       {program.products.length > 0 && (
-        <Section tone="soft">
-          <SectionHeading eyebrow="What you earn" title="A commission on every sale." text="Same commission whether the business is in your town or anywhere in India." />
-          <ProductRates products={program.products} />
+        <div className="border-b border-rv-line bg-rv-soft">
+          <Container className="flex flex-col items-center gap-4 py-6 md:flex-row md:justify-center md:gap-8">
+            <p className="text-[13px] font-semibold uppercase tracking-[0.12em] text-rv-muted">Software you will sell</p>
+            <ul className="flex flex-wrap justify-center gap-3">
+              {program.products.map((p) => (
+                <li key={p.id}><a href={`/products/${p.slug}`} className="flex items-center gap-2.5 rounded-xl bg-white px-3.5 py-2 ring-1 ring-rv-line transition-colors hover:ring-rv-blue/40">
+                  <ProductMark p={p} size="h-7 w-7" icon={16} /><span className="text-[14px] font-semibold text-rv-ink">{p.name}</span>
+                </a></li>
+              ))}
+            </ul>
+          </Container>
+        </div>
+      )}
+
+      {/* Earnings */}
+      {perSale > 0 && (
+        <Section id="earnings">
+          <SectionHeading eyebrow="Your earning potential" title="Extra income, on top of what you earn today." text="See what a few software sales a month could add up to. All figures are estimates." />
+          <div className="mx-auto mt-12 grid max-w-[1040px] gap-6 lg:grid-cols-2">
+            <EarningsExample products={program.products} perSale={perSale} />
+            <EarningsCalculator perSale={perSale} min={program.minWithdrawal} payoutDays={program.payoutDays} applyHref={APPLY} />
+          </div>
         </Section>
       )}
 
-      {program.products.length > 0 && (
-        <Section id="calculator">
-          <SectionHeading eyebrow="Earnings calculator" title="See what you could earn." text="Move the sliders to the number of businesses you think you could bring each month." />
-          <div className="mt-12"><EarningsCalculator products={program.products} min={program.minWithdrawal} /></div>
-        </Section>
-      )}
-
+      {/* Who can join */}
       <Section tone="soft">
-        <SectionHeading eyebrow="Getting paid" title={`Withdraw once you reach ${inr(program.minWithdrawal)}.`} text="Your balance never expires. Watch it fill up in your dashboard." />
-        <PayoutRules min={program.minWithdrawal} days={program.payoutDays} />
+        <SectionHeading eyebrow="Who can become a partner" title="Almost anyone. Keep your job or business." text="You do not need to work full-time with us. Sell our software whenever it suits you." />
+        <div className="mx-auto mt-10 max-w-[760px] rounded-2xl border border-rv-line bg-white p-4 md:p-6"><DayTimeline className="w-full" /></div>
+        <ul className="mt-8 grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4">
+          {WHO.map((x, i) => (
+            <li key={x.title} className={cx('rounded-2xl border border-rv-line bg-white p-4 md:p-5', i === WHO.length - 1 && 'col-span-2 md:col-span-1')}>
+              <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-rv-blue-soft text-rv-blue"><Icon name={x.icon} size={22} /></span>
+              <h3 className="mt-3 text-[15px] font-semibold leading-snug text-rv-ink">{x.title}</h3>
+              <p className="mt-1 text-[13px] leading-snug text-rv-slate md:text-[14px]">{x.text}</p>
+            </li>
+          ))}
+        </ul>
       </Section>
 
+      {/* Why */}
       <Section>
-        <SectionHeading eyebrow="Who can join" title="Anyone who knows business owners." />
-        <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {WHO.map((x) => (
-            <div key={x.title} className="flex gap-4 rounded-2xl border border-rv-line bg-white p-5">
-              <span className="flex h-11 w-11 flex-none items-center justify-center rounded-xl bg-rv-blue-soft text-rv-blue"><Icon name={x.icon} size={22} /></span>
-              <div><h3 className="font-semibold text-rv-ink">{x.title}</h3><p className="mt-1 text-[15px] text-rv-slate">{x.text}</p></div>
-            </div>
+        <SectionHeading eyebrow="Why partner with Reyven" title="You introduce. We handle the rest." />
+        <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {WHY(program.minWithdrawal).map((x) => (
+            <li key={x.title} className="rounded-2xl border border-rv-line bg-white p-5">
+              <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600"><Icon name={x.icon} size={22} /></span>
+              <h3 className="mt-3 font-semibold text-rv-ink">{x.title}</h3>
+              <p className="mt-1 text-[14px] leading-relaxed text-rv-slate">{x.text}</p>
+            </li>
           ))}
-        </div>
+        </ul>
       </Section>
 
-      <Section tone="dark">
-        <SectionHeading dark eyebrow="What you get" title="Everything you need to earn." />
-        <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {PERKS.map((x) => (
-            <div key={x.title} className="rounded-2xl bg-white/[.05] p-6 ring-1 ring-white/10">
-              <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-white/10 text-[#8FB2F5]"><Icon name={x.icon} size={22} /></span>
-              <h3 className="mt-4 font-semibold text-white">{x.title}</h3>
-              <p className="mt-1.5 text-[15px] leading-relaxed text-white/65">{x.text}</p>
-            </div>
-          ))}
-        </div>
+      {/* How to join */}
+      <Section tone="soft">
+        <SectionHeading eyebrow="How to join" title="Six simple steps." text="Applying is free and takes 2 minutes. No documents are needed until your application is approved." />
+        <Steps />
+        <div className="mt-12 text-center"><Button to={APPLY} size="lg" arrow>Start your application</Button></div>
       </Section>
 
       <OurPartners partners={program.partners} />
 
-      <Section tone={program.partners.length ? 'soft' : 'white'}>
+      {/* Final call to action */}
+      <section className="bg-rv-night text-white">
+        <Container className="relative overflow-hidden py-14 md:py-16">
+          <div className="pointer-events-none absolute inset-0 opacity-70 [background:radial-gradient(600px_260px_at_15%_0%,rgb(var(--rv-blue)/.5),transparent_70%)]" />
+          <div className="relative flex flex-col items-start gap-6 md:flex-row md:items-center md:justify-between">
+            <div>
+              <h2 className="text-[28px] font-semibold tracking-[-0.02em] md:text-[34px]">Ready to earn extra income?</h2>
+              <p className="mt-2 text-white/70">Apply in 2 minutes. We review every application within 1–2 working days.</p>
+            </div>
+            <Button to={APPLY} size="lg" variant="light" arrow>Apply now</Button>
+          </div>
+        </Container>
+      </section>
+
+      {/* FAQ: last on the page */}
+      <Section>
         <SectionHeading eyebrow="Questions" title="Partner program FAQs" />
         <div className="mx-auto mt-10 max-w-3xl"><FAQ items={items} /></div>
+        <p className="mt-8 text-center text-sm text-rv-muted">Already a partner? <a href="/partner" className="font-medium text-rv-blue hover:underline">Sign in to your dashboard</a> · <a href="/partners/terms" className="font-medium text-rv-blue hover:underline">Partner Program Terms</a></p>
       </Section>
-
-      <ApplyBlock program={program} source="partner-page" />
+      <StickyApply />
     </>
   );
 }
 
-/** Short page for Facebook and Instagram ads: the form comes first. */
+/** Separate application page (the "Apply now" buttons and the Facebook / Instagram ads link here). */
 export function PartnerApply() {
   const { settings: s } = useSite();
-  const program = useProgram();
+  const program = usePartnerProgram();
+  const [sent, setSent] = React.useState(false);
   if (s.partner?.enabled === false) return <SiteNotFound />;
-  if (!program) return <div className="min-h-[60vh]" />;
-  const top = program.products.reduce((a, p) => Math.max(a, p.perSale), 0);
-  const items = faqs(program.minWithdrawal, program.payoutDays);
+  if (!program) return <PageLoading />;
+  const perSale = program.estimatePerSale;
+  const next = ['We review your application', 'If approved, we call or email you', 'Short verification: Aadhaar and a selfie', 'Accept the agreement online and start'];
   return (
     <>
-      <Seo title="Become a Reyven Partner" path="/partners/apply" noindex description="Apply to the Reyven Partner Program and earn on every business you refer." />
-      <section className="relative overflow-hidden bg-rv-night text-white">
-        <div className="pointer-events-none absolute inset-0 opacity-70 [background:radial-gradient(700px_320px_at_15%_0%,rgb(var(--rv-blue)/.5),transparent_70%)]" />
-        <Container className="relative py-10 md:py-16">
-          <div className="grid gap-10 lg:grid-cols-[1fr_1fr] lg:items-center">
-            <div>
-              <p className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-[13px] font-semibold text-emerald-300"><Icon name="HandCoins" size={15} /> Reyven Partner Program</p>
-              <h1 className="mt-4 text-[32px] font-semibold leading-[1.1] tracking-[-0.03em] md:text-[48px]">
-                {top ? <>Earn up to <span className="text-emerald-300">{inr(top)}</span> for every shop you refer.</> : program.headline}
-              </h1>
-              <p className="mt-4 max-w-[520px] text-[17px] leading-relaxed text-white/75">We give the demo, install the software and support the customer. You just introduce them.</p>
-              <ul className="mt-6 grid gap-2.5 text-[15px]">
-                {program.products.map((p) => <CheckItem key={p.id} dark>{p.name}: {perSaleText(p)}</CheckItem>)}
-                <CheckItem dark>Withdraw from {inr(program.minWithdrawal)} to UPI or bank</CheckItem>
-                <CheckItem dark>Free to apply. No documents needed.</CheckItem>
+      <Seo title="Apply to Become a Reyven Partner" path="/partners/apply" noindex description="Apply to the Reyven Partner Program: sell business software alongside your job or business and earn extra income." />
+      <section className="bg-rv-soft">
+        <Container className="py-8 md:py-14">
+          <div className="mx-auto grid max-w-[1080px] gap-8 lg:grid-cols-[1fr_1.25fr] lg:items-start lg:gap-12">
+            <div className={cx(sent && 'hidden lg:block')}>
+              <a href="/partners" className="inline-flex items-center gap-1.5 text-sm font-medium text-rv-slate hover:text-rv-ink"><Icon name="ArrowRight" size={15} className="rotate-180" /> About the partner program</a>
+              <p className="mt-5 inline-flex items-center gap-2 rounded-full bg-emerald-50 px-3 py-1 text-[13px] font-semibold text-emerald-700 ring-1 ring-emerald-200"><Icon name="Handshake" size={15} /> Reyven Partner Program</p>
+              <h1 className="mt-4 text-[30px] font-semibold leading-[1.1] tracking-[-0.03em] text-rv-ink md:text-[42px]">Partner application</h1>
+              <p className="mt-3 text-[16px] leading-relaxed text-rv-slate md:text-[17px]">Sell Reyven software alongside your job or business{perSale > 0 ? <> and earn <b className="text-rv-ink">≈ {inr(about(EXAMPLE_SALES * perSale))} a month</b> extra from {EXAMPLE_SALES} sales (estimate)</> : null}.</p>
+              <div className="mt-6 hidden rounded-2xl border border-rv-line bg-white p-5 lg:block">
+                <p className="text-sm font-semibold text-rv-ink">After you apply</p>
+                <ol className="mt-3 space-y-3">
+                  {next.map((t, i) => (
+                    <li key={t} className="flex items-center gap-3 text-[14px] text-rv-slate">
+                      <span className="flex h-7 w-7 flex-none items-center justify-center rounded-full bg-rv-blue-soft text-xs font-bold text-rv-blue">{i + 2}</span>{t}
+                    </li>
+                  ))}
+                </ol>
+              </div>
+              <ul className="mt-5 grid gap-2 text-[14px] text-rv-slate">
+                <CheckItem>Free to join. No targets.</CheckItem>
+                <CheckItem>We give the demos and support your customers.</CheckItem>
               </ul>
             </div>
-            <div id="apply" className="scroll-mt-24 rounded-3xl bg-white p-6 text-rv-ink shadow-2xl md:p-8">
-              <h2 className="text-xl font-semibold">Apply in 1 minute</h2>
-              <p className="mb-5 mt-1 text-sm text-rv-slate">We call you within 1–2 working days.</p>
-              <PartnerApplyForm types={program.types} source="partner-ads" />
+            <div id="apply" className="scroll-mt-24 rounded-3xl border border-rv-line bg-white p-5 shadow-[0_20px_50px_-30px_rgba(18,24,51,.35)] sm:p-7">
+              {!sent && <>
+                <p className="text-xs font-semibold uppercase tracking-[0.12em] text-rv-blue">Step 1 of 6</p>
+                <h2 className="mt-1 text-xl font-semibold text-rv-ink">Your details</h2>
+                <p className="mb-5 mt-1 text-sm text-rv-slate">Takes about 2 minutes.</p>
+              </>}
+              <PartnerApplyForm occupations={program.occupations} states={program.states} source={s && typeof window !== 'undefined' && /utm_/.test(window.location.search) ? 'partner-ads' : 'partner-apply'} onDone={() => setSent(true)} />
             </div>
           </div>
+          <p className="mt-8 text-center text-sm text-rv-muted">Already a partner? <a href="/partner" className="font-medium text-rv-blue hover:underline">Sign in</a></p>
         </Container>
       </section>
-      <Section>
-        <SectionHeading eyebrow="How it works" title="You bring the business. We do the rest." />
-        <HowItWorks />
-      </Section>
-      {program.products.length > 0 && (
-        <Section tone="soft">
-          <SectionHeading eyebrow="Earnings calculator" title="See what you could earn." />
-          <div className="mx-auto mt-10 max-w-5xl"><EarningsCalculator products={program.products} min={program.minWithdrawal} /></div>
-        </Section>
-      )}
-      <Section>
-        <SectionHeading title="Questions" />
-        <div className="mx-auto mt-8 max-w-3xl"><FAQ items={items.slice(0, 6)} /></div>
-        <div className="mt-10 text-center"><Button href="#apply" size="lg" arrow>Apply now — it’s free</Button></div>
-      </Section>
+    </>
+  );
+}
+
+/** The partnership agreement (also shown inside the verification form). */
+export function PartnerTerms() {
+  const { settings: s } = useSite();
+  const { data } = useResource('/partner-terms');
+  if (s.partner?.enabled === false) return <SiteNotFound />;
+  if (!data) return <PageLoading />;
+  const c = [...crumbs, { label: 'Terms', href: '/partners/terms' }];
+  return (
+    <>
+      <Seo title="Partner Program Terms" path="/partners/terms" description="The partnership agreement for the Reyven Partner Program." />
+      <Container className="py-10 md:py-16">
+        <div className="mx-auto max-w-[760px]">
+          <Breadcrumbs items={c} />
+          <h1 className="mt-6 text-[32px] font-semibold tracking-[-0.02em] text-rv-ink md:text-[42px]">Partner Program Terms</h1>
+          <p className="mt-2 text-sm text-rv-muted">Partnership agreement, version {data.version}{data.updatedAt ? ` · updated ${new Date(data.updatedAt).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })}` : ''}</p>
+          <div className="rv-prose mt-8" dangerouslySetInnerHTML={{ __html: data.html }} />
+          <div className="mt-10 rounded-2xl bg-rv-soft p-5 text-[15px] text-rv-slate">You accept this agreement online during verification, after your application is approved. <a href={APPLY} className="font-medium text-rv-blue hover:underline">Apply to become a partner</a></div>
+        </div>
+      </Container>
     </>
   );
 }

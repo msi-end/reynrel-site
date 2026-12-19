@@ -20,42 +20,93 @@ Sign in at **/admin**. What you see depends on your role (Administrator, Content
 
 ## Partner program
 
-The menu group **Partner program** runs the whole program. Partners apply on the website, you
-approve them, they refer businesses, and you pay their commission once their balance reaches the
-minimum (₹5,000 by default).
+The menu group **Partner program** runs the whole program. People apply on the website, you review
+them, they verify their identity and accept the agreement online, and then they sell, refer
+businesses and get paid once their balance reaches the minimum (₹5,000 by default).
 
-1. **Commission & rules** (Administrators). Before running ads, set for each product what a partner
-   earns: a fixed ₹ amount per sale, or a % of the sale (then enter the usual sale price so the
-   website can show it in rupees). Untick a product to keep it out of the program. Here you also set
-   the minimum withdrawal, how many days you take to pay, the partner page headline, and whether the
-   "Our partners" list is shown. The page also has the links to use in Facebook and Instagram ads.
-   Until you save this page once, the dashboard reminds you that the amounts are only starting numbers.
-2. **Applications.** Everyone who applies on `/partners` or the ad page `/partners/apply` appears
-   here, with the ad (UTM source and campaign) they came from. Call or WhatsApp them, then
-   **Approve**: a temporary password is created and shown once, with a ready WhatsApp message
-   containing the sign-in link `/partner`. **Reject** if they are not a fit.
-3. **Add partner** (on Applications or Partners) adds someone you signed up yourself. They are active
-   straight away and you get their temporary password.
-4. **Partners → a partner** shows their balance and progress to the minimum, their referrals and
-   payouts, profile, payout details (UPI or bank, PAN), internal notes, and:
+**The website.** `/partners` explains the program and shows an *estimated* extra income (10 sales a
+month ≈ ₹30,000 by default) with a calculator. The commission per product is never shown on the
+website, only to approved partners in their dashboard. Every "Apply now" button opens the separate
+application page `/partners/apply` (also the page to use in ads). `/partners/terms` shows the
+partnership agreement. On phones, `/partners` has an "Apply now" bar fixed at the bottom.
+
+### From application to partner
+
+1. **Applications → 1. New applications.** Name, mobile, email, address, what they do now (job,
+   business, freelancer, student, other) with business name or job details, and the ad they came
+   from. Call them if you need to, then **Approve** (they get an approval email) or **Reject**.
+2. **Applications → 2. Waiting for documents.** After your call, open the applicant and press
+   **Send verification link**. They get a personal link (valid 14 days) by email, and you get a
+   ready WhatsApp message with the same link. On that page they upload their Aadhaar card (front;
+   back optional), a selfie and optionally their PAN card, and read and accept the partnership
+   agreement by typing their name. Sending a new link makes the old one stop working.
+3. **Applications → 3. Documents to check.** Open the applicant: the documents are shown on their
+   page (click one to open it full size), with the agreement version, time, IP address and the
+   name they typed. If everything is fine, press **Documents OK: onboard partner**. If not,
+   **Ask to send again** with a note (the note is shown to them).
+4. **Onboarded.** The partner gets a welcome email with a link to set their own password (valid 7
+   days). You also get a WhatsApp message with that link and a temporary password as a fallback.
+   *Send welcome link again* on their page makes a new link.
+
+*Onboard without verification* (on a new or approved applicant) skips the documents and agreement,
+for people you already know. **Add partner** (on Partners) adds someone you signed up yourself and
+makes them active straight away.
+
+Verification documents are kept in `backend/private/partner-docs/` (outside the public website) and
+only staff with the partner permission can open them. **Back up that folder with `db.json`.**
+Deleting a partner deletes their documents.
+
+### Running the program
+
+1. **Commission & rules** (Administrators):
+   - *Commission per product*: a fixed ₹ amount per sale, or a % of the sale (then enter the usual
+     sale price). Untick a product to keep it out of the program.
+   - *Earnings estimate on the website*: the website multiplies an average earning per sale by the
+     number of sales. Until you save this page once it uses ₹3,000 per sale (10 sales ≈ ₹30,000).
+     After that it uses the average of the product commissions, unless you enter your own amount
+     (e.g. 3000 when your usual mix of products earns about that).
+   - *Emails*: whether email is set up, and where new applications and documents are announced.
+   - *Withdrawals*, the partner page headline, the "Our partners" list, and the links for your ads.
+   - *Partnership agreement*: the text applicants accept. Each saved change becomes a new version;
+     each partner's page shows the version they accepted. Have it checked by your legal adviser.
+2. **Partners → a partner** shows their balance and progress to the minimum, referrals, payouts,
+   profile, payout details (UPI or bank, PAN), internal notes, emails sent to them, and:
    - *Commission for this partner*: a special rate per product, used instead of the standard rate.
-   - *Show on the website*: list them under "Our partners" with their business name, one line,
-     website and logo. Ask them first. Phone numbers and emails are never shown.
-   - *Reset password*, *Pause* (signs them out; they cannot sign in) and *Make active*.
+   - *Show on the website*: list them under "Our partners". Ask them first. Phone numbers and
+     emails are never shown.
+   - *Reset password*, *Pause* (signs them out) and *Make active*.
    - A partner who has earned commission cannot be deleted; pause them instead.
-5. **Referrals & sales.** Businesses partners added in their dashboard, enquiries from a partner's
-   referral link, and ones you add. Move each along: *New → Demo / talking → Paid* or *Did not buy*.
+3. **Referrals & sales.** Move each referral along: *New → Demo / talking → Paid* or *Did not buy*.
    Mark **Paid** when the customer has paid: enter the amount (without GST) and the commission is
    worked out from the partner's rate, or type a different commission. The rate is fixed at that
    moment; changing rates later does not change it.
-6. **Payouts** (Administrators). Partners press *Withdraw* once their balance reaches the minimum.
-   Send the money by UPI or bank transfer, then **Mark paid** with the reference (UTR), which the
-   partner sees. *Rejected* puts the amount back in their balance (say why in the note). *Record a
-   payment* on a partner's page records money you sent without a request.
+4. **Payouts** (Administrators). Partners press *Withdraw* once their balance reaches the minimum.
+   Send the money, then **Mark paid** with the reference (UTR), which the partner sees.
 
-The Sales role can handle applications, partners and referrals; payouts and commission rules are
-for Administrators. To count applications from ads, add your **Meta Pixel ID** in
-Website → SEO & tracking (it loads only after a visitor accepts cookies).
+The Sales role can handle applications, partners and referrals; payouts, commission rules and the
+agreement are for Administrators. To count applications from ads, add your **Meta Pixel ID** in
+Website → SEO & tracking.
+
+### Email
+
+Emails go to applicants when they apply, are approved, get the verification link, send their
+documents and are onboarded; and to you for each new application and each set of documents. Every
+email is listed on the partner's page. Until email is set up they show **Not sent**: nothing is
+lost, but use the WhatsApp buttons instead.
+
+To send them, add your mail provider's SMTP details to `backend/.env` and restart:
+
+```
+SMTP_HOST=smtp.example.com
+SMTP_PORT=587
+SMTP_USER=partners@yourdomain.in
+SMTP_PASS=your-smtp-password
+MAIL_FROM=Reyven Partners <partners@yourdomain.in>
+```
+
+Any SMTP service works (Google Workspace, Zoho Mail, Amazon SES, Brevo…). The wording of each email
+is in `backend/lib/mailer.js` (`TEMPLATES`); to use a provider's HTTP API instead of SMTP, change
+`deliver()` in the same file.
 
 ## Content
 

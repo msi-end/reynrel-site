@@ -1,8 +1,8 @@
 // Partner dashboard (/partner): balance and withdrawals, referring businesses, payout details.
 // Built for phones first: most partners use it on mobile.
 import React, { createContext, useContext, useEffect, useId, useState } from 'react';
-import { Link, NavLink, Navigate, Route, Routes, useNavigate } from 'react-router-dom';
-import { PARTNER_TOKEN_KEY, partnerApi as api } from '../lib/apiClient';
+import { Link, NavLink, Navigate, Route, Routes, useNavigate, useParams } from 'react-router-dom';
+import { PARTNER_TOKEN_KEY, partnerApi as api, publicApi } from '../lib/apiClient';
 import { useSite, whatsappLink } from '../site/lib/data';
 import { Icon, cx } from '../site/components/ui';
 
@@ -45,6 +45,61 @@ function Btn({ children, className, variant = 'primary', ...p }) {
 }
 const Box = ({ className, children }) => <section className={cx('rounded-2xl border border-rv-line bg-white p-5', className)}>{children}</section>;
 const Alert = ({ children, tone = 'red' }) => (children ? <p role="alert" className={cx('rounded-xl px-3.5 py-2.5 text-sm', tone === 'red' ? 'bg-red-50 text-red-700' : 'bg-emerald-50 text-emerald-800')}>{children}</p> : null);
+
+// ---------- Set your password (link in the welcome email) ----------
+function SetPasswordLink() {
+  const { token } = useParams();
+  const { signedIn } = usePartner();
+  const navigate = useNavigate();
+  const [info, setInfo] = useState(undefined);
+  const [error, setError] = useState('');
+  const [v, setV] = useState({ password: '', confirm: '' });
+  const [fields, setFields] = useState({});
+  const [busy, setBusy] = useState(false);
+  useEffect(() => {
+    publicApi.get(`/partner/set-password/${encodeURIComponent(token)}`).then((r) => setInfo(r.data)).catch((e) => { setInfo(null); setError(errOf(e).message); });
+  }, [token]);
+  const submit = async (e) => {
+    e.preventDefault();
+    const f = {};
+    if (v.password.length < 8) f.password = 'Use at least 8 characters.';
+    else if (v.password !== v.confirm) f.confirm = 'The two passwords are different.';
+    setFields(f);
+    if (Object.keys(f).length) return;
+    setBusy(true); setError('');
+    try {
+      const r = await publicApi.post('/partner/set-password', { token, password: v.password });
+      signedIn(r.data);
+      navigate('/partner', { replace: true });
+    } catch (ex) { setError(errOf(ex).message); setFields(errOf(ex).fields); }
+    setBusy(false);
+  };
+  return (
+    <div className="flex min-h-screen items-center justify-center bg-rv-soft px-4 py-10">
+      <div className="w-full max-w-sm">
+        <Link to="/" className="mb-8 flex items-center justify-center gap-2 text-lg font-semibold text-rv-ink"><img src="/assets/brand/reyven-mark.png" alt="" className="h-8 w-8" />Reyven Partners</Link>
+        {info === undefined ? <p className="text-center text-rv-muted">Loading…</p> : !info ? (
+          <div className="space-y-4 rounded-3xl border border-rv-line bg-white p-6 text-center shadow-sm">
+            <h1 className="text-xl font-semibold">This link does not work</h1>
+            <p className="text-sm text-rv-slate">{error}</p>
+            <Link to="/partner/login" className="inline-block font-medium text-rv-blue">Go to sign in</Link>
+          </div>
+        ) : (
+          <form onSubmit={submit} className="space-y-4 rounded-3xl border border-rv-line bg-white p-6 shadow-sm">
+            <div>
+              <h1 className="text-xl font-semibold text-rv-ink">Welcome, {info.name.split(/\s+/)[0]}!</h1>
+              <p className="mt-1 text-sm text-rv-slate">Choose a password for your partner dashboard. You sign in with your mobile number <b>{info.phone}</b> and this password.</p>
+            </div>
+            <F label="New password" error={fields.password} help="At least 8 characters."><input className={input(fields.password)} type="password" autoComplete="new-password" value={v.password} onChange={(e) => setV((x) => ({ ...x, password: e.target.value }))} /></F>
+            <F label="Type it again" error={fields.confirm}><input className={input(fields.confirm)} type="password" autoComplete="new-password" value={v.confirm} onChange={(e) => setV((x) => ({ ...x, confirm: e.target.value }))} /></F>
+            <Alert>{error}</Alert>
+            <Btn type="submit" className="w-full" disabled={busy}>{busy ? 'Saving…' : 'Set password and open dashboard'}</Btn>
+          </form>
+        )}
+      </div>
+    </div>
+  );
+}
 
 // ---------- Sign in ----------
 function Login() {
@@ -422,6 +477,7 @@ export default function PartnerApp() {
       store.set(r.data.token);
       setMe(r.data.partner);
     },
+    signedIn(data) { store.set(data.token); setMe(data.partner); },
     signOut() { store.clear(); setMe(null); }
   };
   return (
@@ -429,6 +485,7 @@ export default function PartnerApp() {
       <div className="font-sans text-rv-ink antialiased">
         <Routes>
           <Route path="login" element={me ? <Navigate to="/partner" replace /> : <Login />} />
+          <Route path="set-password/:token" element={<SetPasswordLink />} />
           <Route path="*" element={<Protected />} />
         </Routes>
       </div>

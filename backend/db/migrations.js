@@ -6,6 +6,8 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 import { backupDb } from '../lib/backup.js';
 import { comparePassword } from '../utils/password.js';
+import { DEFAULT_AGREEMENT } from '../lib/partnerAgreement.js';
+import { OLD_HEADLINES, PROGRAM_DEFAULTS } from '../lib/partners.js';
 import { DEFAULT_SETTINGS, SEED_REDIRECTS } from './seed/settings.js';
 import { SEED_SERVICES } from './seed/services.js';
 import { SEED_CATEGORIES, SEED_POSTS } from './seed/blog.js';
@@ -502,6 +504,20 @@ const steps = [
       // Only when no logo was chosen in Admin → Products.
       const p = (d.products || []).find((x) => x.slug === 'docgen' && !x.legacy);
       if (p && !p.logo) { p.logo = '/assets/products/docgen.webp'; p.updatedAt = now(); }
+    }
+  },
+  {
+    version: 12,
+    name: 'Partner program: application → verification → onboarding, partnership agreement, email log',
+    run(d) {
+      // Program settings: the agreement (version 1), and the new headline if the old one was never changed.
+      const pr = (d.partnerProgram ||= {});
+      if (!pr.agreement) { pr.agreement = DEFAULT_AGREEMENT; pr.agreementVersion = 1; pr.agreementUpdatedAt = now(); }
+      pr.estimatePerSale ??= 0;
+      pr.notifyEmail ??= '';
+      if (!pr.headline || pr.headline === OLD_HEADLINES.headline) pr.headline = PROGRAM_DEFAULTS.headline;
+      if (!pr.subheadline || pr.subheadline === OLD_HEADLINES.subheadline) pr.subheadline = PROGRAM_DEFAULTS.subheadline;
+      d.emailLog ||= [];
     }
   }
 ];

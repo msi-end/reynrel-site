@@ -20,7 +20,7 @@ export default function CookieConsentBanner() {
   if (!visible || /^\/(admin|client|partner)(\/|$)/.test(pathname)) return null;
 
   return (
-    <div className="rv-site fixed inset-x-0 bottom-0 z-[60] p-3 sm:p-5" role="region" aria-label="Cookie consent">
+    <div className={`rv-site fixed inset-x-0 ${pathname === '/partners' ? 'bottom-[76px] md:bottom-0' : 'bottom-0'} z-[960] p-3 sm:p-5`} role="region" aria-label="Cookie consent">
       <div className="mx-auto flex max-w-3xl flex-col gap-4 rounded-2xl border border-white/10 bg-rv-navy p-5 text-white shadow-2xl sm:flex-row sm:items-center">
         <p className="flex-1 text-sm leading-relaxed text-white/80">
           We use essential cookies to run this site and, with your permission, analytics cookies to understand how it is used.{' '}

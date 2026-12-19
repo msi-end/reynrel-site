@@ -2,9 +2,15 @@ import React, { useEffect, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { api, apiError, fmtDay } from '../../api';
 import { Btn, Card, Empty, ErrorBox, Field, Loading, Modal, PageHeader, Table, Td, cx, inputCls, useToast } from '../../ui';
-import { PARTNER_TONE, PasswordModal, StatusPill, inr, labelOf, usePartnerMeta, waLink } from './shared';
+import { IN_PROGRESS, PARTNER_TONE, PasswordModal, StatusPill, inr, labelOf, usePartnerMeta, waLink } from './shared';
 
-const TABS = [['applied', 'Applications'], ['active', 'Active'], ['paused', 'Paused'], ['rejected', 'Rejected'], ['', 'All']];
+const APP_TABS = [['applied', '1. New applications'], ['approved', '2. Waiting for documents'], ['verifying', '3. Documents to check']];
+const TABS = [['active', 'Active'], ['paused', 'Paused'], ['rejected', 'Rejected'], ['', 'All']];
+const INTRO = {
+  applied: 'People who applied from the website or your ads. Call them, then approve. Approving sends them an email.',
+  approved: 'Approved applicants. After your call, send each one the verification link (Aadhaar, selfie, agreement).',
+  verifying: 'Applicants who sent their documents and accepted the agreement. Check them and onboard the partner.'
+};
 
 export default function PartnersList() {
   const meta = usePartnerMeta();
@@ -25,7 +31,7 @@ export default function PartnersList() {
   const approve = async (p) => {
     try {
       const r = await api.post(`/admin/partners/${p.id}/approve`);
-      setPw({ name: p.name, phone: p.phone, password: r.data.password });
+      toast(r.data.emailed ? `${p.name} approved. Email sent.` : `${p.name} approved. Next: call them and send the verification link.`);
       load();
     } catch (e) { toast(apiError(e).message, 'error'); }
   };
@@ -37,16 +43,16 @@ export default function PartnersList() {
       load();
     } catch (e) { toast(apiError(e).message, 'error'); }
   };
-  const applications = status === 'applied';
+  const applications = IN_PROGRESS.includes(status);
 
   return (
     <>
       <PageHeader title={applications ? 'Partner applications' : 'Partners'}
-        text={applications ? 'People who applied from the website or your ads. Call them, then approve to send their sign-in details.' : 'Everyone in the partner program, with what they have earned and what is waiting to be paid.'}
+        text={applications ? INTRO[status] : 'Everyone in the partner program, with what they have earned and what is waiting to be paid.'}
         actions={<Btn variant="primary" icon="UserPlus" onClick={() => setAdding(true)}>Add partner</Btn>} />
       <ErrorBox>{error}</ErrorBox>
       <div className="mb-4 flex flex-wrap gap-1.5" role="tablist">
-        {TABS.map(([k, l]) => (
+        {(applications ? APP_TABS : TABS).map(([k, l]) => (
           <button key={k} type="button" role="tab" aria-selected={status === k} onClick={() => setParams(k ? { status: k } : {}, { replace: true })}
             className={cx('rounded-full px-3.5 py-1.5 text-sm', status === k ? 'bg-slate-900 text-white' : 'bg-white text-slate-600 ring-1 ring-slate-200 hover:text-slate-900')}>
             {l}{k && data?.counts?.[k] ? <span className={cx('ml-1.5 text-xs', status === k ? 'text-white/70' : 'text-slate-400')}>{data.counts[k]}</span> : null}
@@ -58,22 +64,24 @@ export default function PartnersList() {
           <input className={inputCls} placeholder="Search name, mobile, city, business or partner code" value={q} onChange={(e) => setQ(e.target.value)} aria-label="Search partners" />
         </div>
         {!data ? <Loading /> : !data.items.length ? (
-          <Empty title={applications ? 'No new applications' : 'No partners here yet'} text={applications ? 'Applications from the partner page and your Facebook ads appear here.' : 'Add a partner yourself, or approve an application.'} />
+          <Empty title={applications ? 'Nothing here right now' : 'No partners here yet'} text={applications ? (status === 'applied' ? 'Applications from the partner page and your Facebook ads appear here.' : 'Applicants move here as they go through verification.') : 'Add a partner yourself, or onboard an application.'} />
         ) : (
-          <Table head={applications ? ['Applicant', 'Mobile', 'City', 'Works as', 'Came from', 'Applied', ''] : ['Partner', 'Mobile', 'City', 'Status', 'Sales', 'Earned', 'Balance', '']}>
+          <Table head={applications ? ['Applicant', 'Mobile', 'City', 'Does now', 'Came from', status === 'applied' ? 'Applied' : status === 'approved' ? 'Link sent' : 'Documents sent', ''] : ['Partner', 'Mobile', 'City', 'Status', 'Sales', 'Earned', 'Balance', '']}>
             {data.items.map((p) => (
               <tr key={p.id} className="hover:bg-slate-50">
                 <Td><Link to={`/admin/partners/${p.id}`} className="font-medium text-slate-900 hover:text-rv-blue">{p.name}</Link><span className="block text-xs text-slate-500">{p.businessName || p.code}</span></Td>
                 <Td className="whitespace-nowrap text-slate-600"><a href={`tel:+91${p.phone}`} className="hover:text-rv-blue">{p.phone}</a></Td>
                 <Td className="text-slate-600">{p.city || '—'}</Td>
                 {applications ? <>
-                  <Td className="text-slate-600">{labelOf(meta?.types, p.type)}</Td>
+                  <Td className="text-slate-600">{labelOf(meta?.occupations, p.occupation) || labelOf(meta?.types, p.type)}<span className="block max-w-[200px] truncate text-xs text-slate-500">{p.businessName || p.jobDetails}</span></Td>
                   <Td className="text-xs text-slate-500">{p.utm?.source ? `${p.utm.source}${p.utm.campaign ? ` · ${p.utm.campaign}` : ''}` : p.source}</Td>
-                  <Td className="whitespace-nowrap text-slate-500">{fmtDay(p.createdAt)}</Td>
+                  <Td className="whitespace-nowrap text-slate-500">{fmtDay(status === 'approved' ? p.verificationSentAt || p.approvedAt : status === 'verifying' ? p.verificationSubmittedAt : p.createdAt) || '—'}{status === 'approved' && !p.verificationSentAt && <span className="block text-xs text-amber-700">Link not sent yet</span>}</Td>
                   <Td className="whitespace-nowrap text-right">
                     <a href={waLink(p.phone, `Hi ${p.name}, thank you for applying to the Reyven Partner Program. When is a good time to talk?`)} target="_blank" rel="noreferrer" className="mr-1 inline-flex h-8 items-center rounded-lg px-2.5 text-xs font-medium text-emerald-700 hover:bg-emerald-50">WhatsApp</a>
-                    <Btn size="sm" variant="primary" onClick={() => approve(p)}>Approve</Btn>
-                    <Btn size="sm" variant="danger-ghost" onClick={() => reject(p)}>Reject</Btn>
+                    {status === 'applied' ? <>
+                      <Btn size="sm" variant="primary" onClick={() => approve(p)}>Approve</Btn>
+                      <Btn size="sm" variant="danger-ghost" onClick={() => reject(p)}>Reject</Btn>
+                    </> : <Btn size="sm" variant={status === 'verifying' ? 'primary' : 'secondary'} onClick={() => navigate(`/admin/partners/${p.id}`)}>{status === 'verifying' ? 'Check documents' : 'Open'}</Btn>}
                   </Td>
                 </> : <>
                   <Td><StatusPill list={meta?.statuses} value={p.status} tones={PARTNER_TONE} /></Td>

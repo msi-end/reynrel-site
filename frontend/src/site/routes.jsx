@@ -6,7 +6,8 @@ import { ProductsIndex, ProductRoute } from './pages/Products';
 import { ServicesIndex, ServicePage } from './pages/Services';
 import { InsightsIndex, CategoryPage, PostPage } from './pages/Insights';
 import { About, BookConsultation, Contact, FaqsPage, SiteNotFound } from './pages/Company';
-import { Partners, PartnerApply } from './pages/Partners';
+import { Partners, PartnerApply, PartnerTerms } from './pages/Partners';
+import PartnerVerify from './pages/PartnerVerify';
 import PrivacyPolicy from '../pages/legal/PrivacyPolicy';
 import TermsOfService from '../pages/legal/TermsOfService';
 import CookiePolicy from '../pages/legal/CookiePolicy';
@@ -35,6 +36,8 @@ export const siteRoutes = (
       <Route path="book-a-consultation" element={<BookConsultation />} />
       <Route path="partners" element={<Partners />} />
       <Route path="partners/apply" element={<PartnerApply />} />
+      <Route path="partners/terms" element={<PartnerTerms />} />
+      <Route path="partners/verify/:token" element={<PartnerVerify />} />
       <Route path="faqs" element={<FaqsPage />} />
       <Route path="privacy-policy" element={<PrivacyPolicy />} />
       <Route path="terms-of-service" element={<TermsOfService />} />

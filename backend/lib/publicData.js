@@ -3,7 +3,7 @@
 import { customPage } from './customPages.js';
 import { db } from '../db/lowdb.js';
 import { renderMarkdown, headings, readingMinutes } from './markdown.js';
-import { publicProgram } from './partners.js';
+import { publicAgreement, publicProgram } from './partners.js';
 
 const byOrder = (a, b) => (a.order ?? 999) - (b.order ?? 999) || String(a.name || a.title).localeCompare(String(b.name || b.title));
 
@@ -146,6 +146,7 @@ export function resolvePublic(rawPath) {
     case 'categories': return b ? getCategory(b) : listCategories();
     case 'apps': return b ? null : listApps();
     case 'partner-program': return b || db.data.settings?.partner?.enabled === false ? null : publicProgram();
+    case 'partner-terms': return b || db.data.settings?.partner?.enabled === false ? null : publicAgreement();
     default: return null;
   }
 }

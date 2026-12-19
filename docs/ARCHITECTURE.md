@@ -87,7 +87,9 @@ Deleting leads, users, settings, audit log and backups are administrator-only.
 - CSV export neutralises spreadsheet formulas.
 - Security headers (nosniff, frame-options, referrer and permissions policy, HSTS over HTTPS).
 - The admin API uses bearer tokens (not cookies), so cross-site request forgery does not apply.
-- Daily database backups (30 kept) plus a backup before every migration.
+- Daily database backups (30 kept) plus a backup before every migration. Partner verification
+  documents live in `backend/private/partner-docs/` (not served publicly, not in db.json): back that
+  folder up separately.
 - No secrets in the frontend bundle; Google Analytics loads only after cookie consent.
 
 ## Local development

@@ -6,7 +6,8 @@ import {
   BarChart3, FolderOpen, ShieldCheck, Code2, Database, LayoutDashboard, ClipboardList, Eye, Target, Handshake, Clock,
   Globe, Smartphone, Lock, Cloud, Zap, Printer, Wallet, Calculator, GraduationCap, Stethoscope, ShoppingCart, Factory,
   Sparkles, MessageSquare, Bell, CalendarDays, MapPin, Rocket, Lightbulb, Search, Headphones, Plug, BookOpen, Cpu, WifiOff,
-  PenTool, LineChart, ScanText, Keyboard, TrendingUp, BellRing, ScanBarcode, IndianRupee, ChefHat, QrCode, HandCoins, PackageCheck, ArrowRightLeft, HardDrive, Monitor, Ticket, ClipboardCheck, Banknote, NotebookPen, ShoppingBag, PiggyBank, Wifi, Tablet, MonitorSmartphone, CookingPot, Percent, UserCheck, Undo2, UserPlus, Share2, Presentation, MessageCircle, Megaphone, PhoneCall, Link2, BadgeCheck, LogOut, Settings
+  PenTool, LineChart, ScanText, Keyboard, TrendingUp, BellRing, ScanBarcode, IndianRupee, ChefHat, QrCode, HandCoins, PackageCheck, ArrowRightLeft, HardDrive, Monitor, Ticket, ClipboardCheck, Banknote, NotebookPen, ShoppingBag, PiggyBank, Wifi, Tablet, MonitorSmartphone, CookingPot, Percent, UserCheck, Undo2, UserPlus, Share2, Presentation, MessageCircle, Megaphone, PhoneCall, Link2, BadgeCheck, LogOut, Settings,
+  IdCard, Camera, FileSignature, Upload, Laptop, User, Mail, BriefcaseBusiness, Award, Hourglass, Route, Footprints, CircleCheck, Sun, Moon
 } from 'lucide-react';
 
 const ICONS = {
@@ -15,7 +16,8 @@ const ICONS = {
   BarChart3, FolderOpen, ShieldCheck, Code2, Database, LayoutDashboard, ClipboardList, Eye, Target, Handshake, Clock,
   Globe, Smartphone, Lock, Cloud, Zap, Printer, Wallet, Calculator, GraduationCap, Stethoscope, ShoppingCart, Factory,
   Sparkles, MessageSquare, Bell, CalendarDays, MapPin, Rocket, Lightbulb, Search, Headphones, Plug, BookOpen, Cpu, WifiOff,
-  PenTool, LineChart, ScanText, Keyboard, TrendingUp, BellRing, ScanBarcode, IndianRupee, ChefHat, QrCode, HandCoins, PackageCheck, ArrowRightLeft, HardDrive, Monitor, Ticket, ClipboardCheck, Banknote, NotebookPen, ShoppingBag, PiggyBank, Wifi, Tablet, MonitorSmartphone, CookingPot, Percent, UserCheck, Undo2, UserPlus, Share2, Presentation, MessageCircle, Megaphone, PhoneCall, Link2, BadgeCheck, LogOut, Settings
+  PenTool, LineChart, ScanText, Keyboard, TrendingUp, BellRing, ScanBarcode, IndianRupee, ChefHat, QrCode, HandCoins, PackageCheck, ArrowRightLeft, HardDrive, Monitor, Ticket, ClipboardCheck, Banknote, NotebookPen, ShoppingBag, PiggyBank, Wifi, Tablet, MonitorSmartphone, CookingPot, Percent, UserCheck, Undo2, UserPlus, Share2, Presentation, MessageCircle, Megaphone, PhoneCall, Link2, BadgeCheck, LogOut, Settings,
+  IdCard, Camera, FileSignature, Upload, Laptop, User, Mail, BriefcaseBusiness, Award, Hourglass, Route, Footprints, CircleCheck, Sun, Moon
 };
 export const ICON_NAMES = Object.keys(ICONS).filter((n) => n !== 'ArrowRight' && n !== 'Check').sort();
 

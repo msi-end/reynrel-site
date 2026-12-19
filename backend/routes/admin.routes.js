@@ -218,7 +218,7 @@ router.get('/badges', requirePerm('dashboard'), (req, res) => {
   const r = (perm) => can(req.admin.role, perm);
   res.json({
     leads: r('leads') ? db.data.leads.filter((l) => l.status === 'new').length : 0,
-    applications: r('partners') ? db.data.partners.filter((p) => p.status === 'applied').length : 0,
+    applications: r('partners') ? db.data.partners.filter((p) => p.status === 'applied' || p.status === 'verifying').length : 0,
     referrals: r('partners') ? db.data.partnerSales.filter((s) => s.status === 'new').length : 0,
     payouts: r('*') ? db.data.partnerPayouts.filter((p) => p.status === 'requested').length : 0
   });

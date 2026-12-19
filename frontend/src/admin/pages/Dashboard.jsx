@@ -54,7 +54,7 @@ export default function Dashboard() {
           </div>
           {!ps.reviewed && can('*') && <p className="mt-3 rounded-lg bg-amber-50 px-3 py-2 text-sm text-amber-900">Commission amounts are still the starting numbers. <Link to="/admin/partner-program" className="font-semibold underline">Check and save them</Link> before running partner ads.</p>}
           <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
-            <MiniLink label="New applications" value={ps.applications} to="/admin/partners?status=applied" />
+            <MiniLink label="New applications" value={ps.verifications ? `${ps.applications} · ${ps.verifications} to check` : ps.applications} to={ps.verifications && !ps.applications ? '/admin/partners?status=verifying' : '/admin/partners?status=applied'} />
             <MiniLink label="Active partners" value={ps.active} to="/admin/partners?status=active" />
             <MiniLink label="New referrals" value={ps.newReferrals} to="/admin/partner-sales" />
             <MiniLink label="Payouts waiting" value={ps.payoutRequests ? `${ps.payoutRequests} · ₹${ps.payoutRequestedAmount.toLocaleString('en-IN')}` : 0} to={can('*') ? '/admin/partner-payouts' : undefined} />

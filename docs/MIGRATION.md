@@ -146,6 +146,12 @@ Each runs once, automatically, the next time the backend starts. `db.json` is ba
   Approving it creates a new password for the partner.
 - **v11 — DocGen icon.** DocGen gets its product icon, unless a logo was already chosen in
   Admin → Products.
+- **v12 — Partner applications, verification and agreement.** Adds the partnership agreement
+  (version 1, editable in Admin → Partner program → Commission & rules), the email log, and the
+  earnings-estimate setting. The partner page headline changes to "Earn extra income selling
+  business software." only if it was still the original text. Existing partners and applications
+  are not changed; applications approved from now on go through verification before they are
+  active. Verification documents are stored in `backend/private/` — include it in your backups.
 
 ## Rolling back
 

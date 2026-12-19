@@ -4,7 +4,8 @@ import { api, apiError, fmtDate, fmtDay } from '../../api';
 import { useAuth } from '../../auth';
 import MediaPicker from '../../MediaPicker';
 import { Btn, Card, Empty, ErrorBox, Field, Loading, Modal, PageHeader, Table, Td, cx, inputCls, useToast } from '../../ui';
-import { MiniStat, PARTNER_TONE, PAYOUT_TONE, PasswordModal, SALE_TONE, StatusPill, inr, labelOf, usePartnerMeta, waLink } from './shared';
+import { IN_PROGRESS, MiniStat, PARTNER_TONE, PAYOUT_TONE, PasswordModal, SALE_TONE, StatusPill, inr, labelOf, usePartnerMeta, waLink } from './shared';
+import Workflow, { EmailsCard } from './PartnerWorkflow';
 import { SaleModal } from './PartnerSales';
 import { PayoutModal, PayoutTo } from './PartnerPayouts';
 
@@ -48,9 +49,6 @@ export default function PartnerDetail() {
     } catch (e) { setErrors(apiError(e).fields); toast(apiError(e).message, 'error'); }
     setBusy(false);
   };
-  const approve = async () => {
-    try { const r = await api.post(`/admin/partners/${id}/approve`); setPw({ name: p.name, phone: p.phone, password: r.data.password }); load(); } catch (e) { toast(apiError(e).message, 'error'); }
-  };
   const reset = async () => {
     if (!(await confirm(`Create a new password for ${p.name}? Their current password stops working.`, { danger: false, label: 'Create new password' }))) return;
     try { const r = await api.post(`/admin/partners/${id}/reset-password`); setPw({ name: p.name, phone: p.phone, password: r.data.password }); } catch (e) { toast(apiError(e).message, 'error'); }
@@ -60,31 +58,28 @@ export default function PartnerDetail() {
     try { await api.delete(`/admin/partners/${id}`); navigate('/admin/partners'); } catch (e) { toast(apiError(e).message, 'error'); }
   };
   const w = p.wallet;
+  const applying = IN_PROGRESS.includes(p.status) || p.status === 'rejected';
+  const showWorkflow = applying || !!p.verification?.submittedAt || !!p.onboardedAt;
   const pct = Math.min(100, Math.round((Math.max(0, w.available) / w.min) * 100));
 
   return (
     <>
-      <PageHeader back={{ to: p.status === 'applied' ? '/admin/partners?status=applied' : '/admin/partners', label: p.status === 'applied' ? 'Applications' : 'Partners' }}
+      <PageHeader back={{ to: IN_PROGRESS.includes(p.status) ? `/admin/partners?status=${p.status}` : '/admin/partners', label: IN_PROGRESS.includes(p.status) ? 'Applications' : 'Partners' }}
         title={<span className="flex flex-wrap items-center gap-3">{p.name}<StatusPill list={meta?.statuses} value={p.status} tones={PARTNER_TONE} /></span>}
         text={`Partner code ${p.code} · ${labelOf(meta?.types, p.type)} · joined ${fmtDay(p.createdAt)}${p.lastLoginAt ? ` · last signed in ${fmtDate(p.lastLoginAt)}` : ''}`}
         actions={<>
           <Btn icon="MessageCircle" onClick={() => window.open(waLink(p.phone, `Hi ${p.name}, `), '_blank', 'noopener')}>WhatsApp</Btn>
-          {p.status === 'applied' ? <>
-            <Btn variant="primary" icon="Check" onClick={approve}>Approve</Btn>
-            <Btn variant="danger-ghost" onClick={() => save({ status: 'rejected' })}>Reject</Btn>
+          {applying ? <>
+            {p.status !== 'rejected' && <Btn variant="danger-ghost" onClick={() => save({ status: 'rejected' })}>Reject</Btn>}
           </> : <>
             {p.status === 'active' && <Btn icon="KeyRound" onClick={reset}>Reset password</Btn>}
             {p.status === 'active' ? <Btn onClick={() => save({ status: 'paused' })}>Pause</Btn> : <Btn variant="primary" onClick={() => save({ status: 'active' })}>Make active</Btn>}
           </>}
         </>} />
 
-      {p.status === 'applied' && (
-        <div className="mb-6 rounded-xl border border-blue-200 bg-blue-50 p-4 text-sm text-blue-900">
-          <b>New application.</b> Call {p.name} on <a className="font-semibold underline" href={`tel:+91${p.phone}`}>{p.phone}</a> to explain the program. Approve to create their sign-in and send it on WhatsApp.
-          {(p.utm?.source || p.source) && <span className="mt-1 block text-xs text-blue-800/80">Came from: {p.utm?.source ? `${p.utm.source} / ${p.utm.medium || '-'} / ${p.utm.campaign || '-'}` : p.source}{p.landingPage ? ` · page ${p.landingPage}` : ''}{p.reapplied ? ` · applied ${p.reapplied + 1} times` : ''}</span>}
-        </div>
-      )}
+      {showWorkflow && <div className="mb-6"><Workflow p={p} meta={meta} reload={load} onOnboarded={setPw} /></div>}
 
+      {!applying && <>
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <MiniStat label="Total earned" value={inr(w.earned)} hint={`${w.won} paid sale${w.won === 1 ? '' : 's'} · ${w.open} open`} />
         <MiniStat label="Balance" value={inr(w.available)} tone={w.available >= w.min ? 'green' : undefined} hint={w.available >= w.min ? 'Can withdraw' : `${inr(w.toMinimum)} to the ${inr(w.min)} minimum`} />
@@ -92,9 +87,11 @@ export default function PartnerDetail() {
         <MiniStat label="Paid out" value={inr(w.paid)} />
       </div>
       <div className="mt-3 h-2 overflow-hidden rounded-full bg-slate-200" aria-hidden="true"><div className="h-full rounded-full bg-emerald-500" style={{ width: `${pct}%` }} /></div>
+      </>}
 
-      <div className="mt-6 grid gap-6 xl:grid-cols-[1.2fr_1fr]">
+      <div className={cx('grid gap-6 xl:grid-cols-[1.2fr_1fr]', !applying && 'mt-6')}>
         <div className="space-y-6">
+          {applying ? <EmailsCard emails={p.emails} /> : <>
           <Card title="Referrals & sales" actions={p.status === 'active' && <Btn size="sm" icon="Plus" onClick={() => setSale('new')}>Add</Btn>}>
             {!p.sales.length ? <Empty title="No referrals yet" text="Referrals the partner adds in their dashboard appear here." /> : (
               <Table head={['Customer', 'Product', 'Stage', 'Commission', '']}>
@@ -144,6 +141,8 @@ export default function PartnerDetail() {
             </div>
             <div className="border-t border-slate-100 px-5 py-3 text-right"><Btn variant="primary" disabled={busy} onClick={() => save()}>Save commission</Btn></div>
           </Card>
+          <EmailsCard emails={p.emails} />
+          </>}
         </div>
 
         <div className="space-y-6">
@@ -153,9 +152,13 @@ export default function PartnerDetail() {
               <Field label="Mobile" required error={errors.phone}><input className={inputCls} value={v.phone} onChange={set('phone')} /></Field>
               <Field label="Email" error={errors.email}><input className={inputCls} value={v.email || ''} onChange={set('email')} /></Field>
               <Field label="Business name"><input className={inputCls} value={v.businessName || ''} onChange={set('businessName')} /></Field>
+              <Field label="Address" className="sm:col-span-2"><input className={inputCls} value={v.address || ''} onChange={set('address')} /></Field>
               <Field label="City"><input className={inputCls} value={v.city || ''} onChange={set('city')} /></Field>
-              <Field label="State"><input className={inputCls} value={v.state || ''} onChange={set('state')} /></Field>
-              <Field label="Works as" className="sm:col-span-2"><select className={inputCls} value={v.type} onChange={set('type')}>{(meta?.types || []).map(([k, l]) => <option key={k} value={k}>{l}</option>)}</select></Field>
+              <Field label="State"><input className={inputCls} list="rv-states" value={v.state || ''} onChange={set('state')} /><datalist id="rv-states">{(meta?.states || []).map((x) => <option key={x} value={x} />)}</datalist></Field>
+              <Field label="PIN code"><input className={inputCls} inputMode="numeric" maxLength={6} value={v.pin || ''} onChange={set('pin')} /></Field>
+              <Field label="Does now"><select className={inputCls} value={v.occupation || ''} onChange={set('occupation')}><option value="">—</option>{(meta?.occupations || []).map(([k, l]) => <option key={k} value={k}>{l}</option>)}</select></Field>
+              {v.occupation === 'job' && <Field label="Job details" className="sm:col-span-2"><input className={inputCls} value={v.jobDetails || ''} onChange={set('jobDetails')} /></Field>}
+              <Field label="Works as (partner type)" className="sm:col-span-2"><select className={inputCls} value={v.type} onChange={set('type')}>{(meta?.types || []).map(([k, l]) => <option key={k} value={k}>{l}</option>)}</select></Field>
               {v.about && <p className="rounded-lg bg-slate-50 p-3 text-sm text-slate-600 sm:col-span-2"><b>About them:</b> {v.about}</p>}
               <Field label="Internal notes" className="sm:col-span-2" help="Only staff see this."><textarea rows={3} className={inputCls} value={v.adminNote || ''} onChange={set('adminNote')} /></Field>
             </div>
@@ -179,24 +182,26 @@ export default function PartnerDetail() {
             </div>
           </Card>
 
+          {!applying && (
           <Card title="Show on the website">
-            <div className="grid gap-3 p-5">
-              <label className="flex items-start gap-2 text-sm"><input type="checkbox" className="mt-0.5" checked={!!v.showOnSite} onChange={set('showOnSite')} disabled={p.status !== 'active'} />
-                <span>List this partner under “Our partners” on the partner page{p.status !== 'active' && <span className="block text-xs text-slate-500">Only active partners can be listed.</span>}<span className="block text-xs text-slate-500">Ask the partner first. Their phone number and email are never shown.</span></span></label>
-              {v.showOnSite && <>
-                <Field label="Name shown" help="Usually their business name."><input className={inputCls} value={v.publicName || ''} onChange={set('publicName')} placeholder={v.businessName || v.name} /></Field>
-                <Field label="One line about them"><input className={inputCls} value={v.blurb || ''} onChange={set('blurb')} maxLength={200} placeholder="Computer sales and service, Tezpur" /></Field>
-                <Field label="Website" error={errors.website}><input className={inputCls} value={v.website || ''} onChange={set('website')} placeholder="https://" /></Field>
-                <Field label="Logo" error={errors.logo}>
-                  <div className="flex items-center gap-3">
-                    {v.logo && <img src={v.logo} alt="" className="h-12 w-12 rounded-lg border border-slate-200 object-contain" />}
-                    {can('media') ? <Btn size="sm" onClick={() => setPicker(true)}>{v.logo ? 'Change' : 'Choose logo'}</Btn> : <input className={inputCls} value={v.logo || ''} onChange={set('logo')} placeholder="/uploads/…" />}
-                    {v.logo && <Btn size="sm" variant="ghost" onClick={() => setV((x) => ({ ...x, logo: '' }))}>Remove</Btn>}
-                  </div>
-                </Field>
-              </>}
-            </div>
-          </Card>
+              <div className="grid gap-3 p-5">
+                <label className="flex items-start gap-2 text-sm"><input type="checkbox" className="mt-0.5" checked={!!v.showOnSite} onChange={set('showOnSite')} disabled={p.status !== 'active'} />
+                  <span>List this partner under “Our partners” on the partner page{p.status !== 'active' && <span className="block text-xs text-slate-500">Only active partners can be listed.</span>}<span className="block text-xs text-slate-500">Ask the partner first. Their phone number and email are never shown.</span></span></label>
+                {v.showOnSite && <>
+                  <Field label="Name shown" help="Usually their business name."><input className={inputCls} value={v.publicName || ''} onChange={set('publicName')} placeholder={v.businessName || v.name} /></Field>
+                  <Field label="One line about them"><input className={inputCls} value={v.blurb || ''} onChange={set('blurb')} maxLength={200} placeholder="Computer sales and service, Tezpur" /></Field>
+                  <Field label="Website" error={errors.website}><input className={inputCls} value={v.website || ''} onChange={set('website')} placeholder="https://" /></Field>
+                  <Field label="Logo" error={errors.logo}>
+                    <div className="flex items-center gap-3">
+                      {v.logo && <img src={v.logo} alt="" className="h-12 w-12 rounded-lg border border-slate-200 object-contain" />}
+                      {can('media') ? <Btn size="sm" onClick={() => setPicker(true)}>{v.logo ? 'Change' : 'Choose logo'}</Btn> : <input className={inputCls} value={v.logo || ''} onChange={set('logo')} placeholder="/uploads/…" />}
+                      {v.logo && <Btn size="sm" variant="ghost" onClick={() => setV((x) => ({ ...x, logo: '' }))}>Remove</Btn>}
+                    </div>
+                  </Field>
+                </>}
+              </div>
+            </Card>
+          )}
           <div className="flex items-center justify-between">
             <Btn variant="danger-ghost" icon="Trash2" onClick={remove}>Delete partner</Btn>
             <Btn variant="primary" disabled={busy} onClick={() => save()}>Save changes</Btn>

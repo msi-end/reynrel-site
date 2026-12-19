@@ -3,6 +3,10 @@
 // Payouts and commission rules are for administrators only.
 import { Router } from 'express';
 import { nanoid } from 'nanoid';
+import { DEFAULT_AGREEMENT } from '../lib/partnerAgreement.js';
+import { DOC_KINDS, deleteDocs, docPath } from '../lib/partnerDocs.js';
+import { emailConfigured, sendEmail, TEMPLATES } from '../lib/mailer.js';
+import { siteUrl } from '../lib/ssr.js';
 import { db } from '../db/lowdb.js';
 import { requirePerm, requireAdmin } from '../middleware/auth.js';
 import { audit } from '../lib/audit.js';
@@ -10,8 +14,8 @@ import { contentChanged } from '../lib/content.js';
 import { ValidationError, safeUrl } from '../lib/validate.js';
 import { hashPassword } from '../utils/password.js';
 import {
-  PARTNER_STATUSES, PARTNER_TYPES, SALE_STATUSES, PAYOUT_STATUSES, PROGRAM_DEFAULTS,
-  commissionFor, newCode, partnerSummary, payoutInput, payoutReady, profileInput, program, rateFor, rateLabel,
+  PARTNER_STATUSES, PARTNER_TYPES, SALE_STATUSES, PAYOUT_STATUSES, PROGRAM_DEFAULTS, OCCUPATIONS, STATES,
+  commissionFor, estimatePerSale, issueLink, longDate, newCode, partnerSummary, payoutInput, payoutReady, profileInput, program, rateFor, rateLabel,
   saleInput, tempPassword, wallet, money
 } from '../lib/partners.js';
 
@@ -46,6 +50,8 @@ router.get('/summary', requirePerm('dashboard'), (req, res) => {
   const won = db.data.partnerSales.filter((s) => s.status === 'won');
   res.json({
     applications: db.data.partners.filter((p) => p.status === 'applied').length,
+    verifications: db.data.partners.filter((p) => p.status === 'verifying').length,
+    awaitingDocuments: db.data.partners.filter((p) => p.status === 'approved').length,
     active: db.data.partners.filter((p) => p.status === 'active').length,
     newReferrals: db.data.partnerSales.filter((s) => s.status === 'new').length,
     payoutRequests: db.data.partnerPayouts.filter((p) => p.status === 'requested').length,
@@ -57,11 +63,17 @@ router.get('/summary', requirePerm('dashboard'), (req, res) => {
   });
 });
 
-router.get('/meta', can, (req, res) => res.json({ statuses: PARTNER_STATUSES, types: PARTNER_TYPES, saleStatuses: SALE_STATUSES, payoutStatuses: PAYOUT_STATUSES, products: productsList(), minWithdrawal: program().minWithdrawal }));
+router.get('/meta', can, (req, res) => res.json({
+  statuses: PARTNER_STATUSES, types: PARTNER_TYPES, occupations: OCCUPATIONS, states: STATES, saleStatuses: SALE_STATUSES, payoutStatuses: PAYOUT_STATUSES,
+  products: productsList(), minWithdrawal: program().minWithdrawal, emailConfigured: emailConfigured()
+}));
 
 // ---------- Commission & rules (administrators) ----------
 router.get('/program', requireAdmin, (req, res) => {
-  res.json({ program: program(), partner: db.data.settings.partner || {}, products: db.data.products.map((p) => ({ id: p.id, name: p.name, slug: p.slug, status: p.status, logo: p.logo || '', icon: p.icon || 'Boxes' })) });
+  res.json({
+    program: program(), partner: db.data.settings.partner || {}, estimate: estimatePerSale(), emailConfigured: emailConfigured(), defaultAgreement: DEFAULT_AGREEMENT,
+    products: db.data.products.map((p) => ({ id: p.id, name: p.name, slug: p.slug, status: p.status, logo: p.logo || '', icon: p.icon || 'Boxes' }))
+  });
 });
 router.put('/program', requireAdmin, async (req, res) => {
   const b = req.body || {};
@@ -79,9 +91,19 @@ router.put('/program', requireAdmin, async (req, res) => {
     if (rates[p.id].enabled && !(value > 0)) errors[`rates.${p.id}.value`] = `${p.name}: enter the commission, or untick the product.`;
     if (type === 'percent' && value > 0 && !rates[p.id].price) errors[`rates.${p.id}.price`] = `${p.name}: enter the usual sale price so partners can see what ${value}% means.`;
   }
+  const notifyEmail = clean(b.notifyEmail, 150).toLowerCase();
+  if (notifyEmail && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(notifyEmail)) errors.notifyEmail = 'Enter a valid email address, or leave it empty.';
+  const estimate = Math.max(0, round(b.estimatePerSale));
+  if (estimate > 1000000) errors.estimatePerSale = 'Enter a smaller amount.';
+  const agreement = typeof b.agreement === 'string' ? b.agreement.replace(/\r\n/g, '\n').trim().slice(0, 30000) : program().agreement;
+  if (agreement.length < 200) errors.agreement = 'The agreement looks too short. Use “Restore the default text” to start again.';
   if (Object.keys(errors).length) throw new ValidationError(errors);
+  const before = program();
+  const agreementChanged = agreement !== (before.agreement || '').trim();
   db.data.partnerProgram = {
-    ...program(), rates, minWithdrawal: min,
+    ...before, rates, minWithdrawal: min, estimatePerSale: estimate, notifyEmail, agreement,
+    agreementVersion: agreementChanged ? (before.agreementVersion || 1) + 1 : before.agreementVersion || 1,
+    agreementUpdatedAt: agreementChanged ? now() : before.agreementUpdatedAt || '',
     payoutDays: Math.min(60, Math.max(1, round(b.payoutDays) || PROGRAM_DEFAULTS.payoutDays)),
     showPartners: b.showPartners !== false,
     headline: clean(b.headline, 120) || PROGRAM_DEFAULTS.headline,
@@ -92,7 +114,18 @@ router.put('/program', requireAdmin, async (req, res) => {
   audit(req, 'update', 'partner-program', '', `Minimum ${money(min)}; ${Object.values(rates).filter((r) => r.enabled && r.value).length} products with commission`);
   await db.write();
   contentChanged();
-  res.json({ program: program(), partner: db.data.settings.partner });
+  res.json({ program: program(), partner: db.data.settings.partner, estimate: estimatePerSale() });
+});
+
+// ---------- Emails (log of everything the partner program sent or would have sent) ----------
+router.get('/emails', can, (req, res) => {
+  const items = (db.data.emailLog || []).slice(-300).reverse().map(({ text, ...x }) => ({ ...x, partnerName: x.partnerId ? nameOf(x.partnerId) : '' })); // eslint-disable-line no-unused-vars
+  res.json({ items, configured: emailConfigured(), templates: Object.entries(TEMPLATES).map(([k, t]) => [k, t.label]) });
+});
+router.get('/emails/:id', can, (req, res) => {
+  const x = (db.data.emailLog || []).find((e) => e.id === req.params.id);
+  if (!x) return res.status(404).json({ error: 'Not found' });
+  res.json(x);
 });
 
 // ---------- Sales / referrals ----------
@@ -227,7 +260,8 @@ router.post('/', can, async (req, res) => {
 router.get('/:id', can, (req, res) => {
   const p = findPartner(req.params.id);
   if (!p) return res.status(404).json({ error: 'Not found' });
-  const { passwordHash, tokenVersion, ...rest } = p; // eslint-disable-line no-unused-vars
+  const { passwordHash, tokenVersion, verification, passwordSetup, ...rest } = p; // eslint-disable-line no-unused-vars
+  const v = verification || {};
   const rates = productsList().map((x) => {
     const base = rateFor(null, x.id);
     const own = p.rates?.[x.id] || null;
@@ -235,6 +269,14 @@ router.get('/:id', can, (req, res) => {
   });
   res.json({
     ...rest, hasPassword: !!passwordHash, wallet: wallet(p.id), payoutReady: payoutReady(p.payout), rates,
+    verification: {
+      sentAt: v.sentAt || '', expiresAt: v.expiresAt || '', note: v.note || '', submittedAt: v.submittedAt || '', panNumber: v.panNumber || '',
+      reviewedAt: v.reviewedAt || '', reviewedBy: v.reviewedBy || '', history: v.history || [],
+      documents: (v.documents || []).map((d) => ({ id: d.id, kind: d.kind, label: DOC_KINDS[d.kind]?.label || d.kind, mime: d.mime, size: d.size, uploadedAt: d.uploadedAt })),
+      agreement: v.agreement ? { version: v.agreement.version, acceptedAt: v.agreement.acceptedAt, signature: v.agreement.signature, ip: v.agreement.ip, userAgent: v.agreement.userAgent } : null
+    },
+    passwordLinkExpiresAt: passwordSetup?.expiresAt || '',
+    emails: (db.data.emailLog || []).filter((e) => e.partnerId === p.id).slice().reverse().map(({ text, ...x }) => x), // eslint-disable-line no-unused-vars
     sales: db.data.partnerSales.filter((s) => s.partnerId === p.id).slice().reverse(),
     payouts: db.data.partnerPayouts.filter((x) => x.partnerId === p.id).slice().reverse()
   });
@@ -250,7 +292,9 @@ router.put('/:id', can, async (req, res) => {
   if (website === null || (website && !/^https?:\/\//.test(website))) throw new ValidationError({ website: 'Enter the full website address, starting with https://' });
   const logo = safeUrl(b.logo || '');
   if (logo === null) throw new ValidationError({ logo: 'Choose an image from the media library.' });
+  const occupation = OCCUPATIONS.some(([k]) => k === b.occupation) ? b.occupation : p.occupation || '';
   Object.assign(p, d, {
+    address: clean(b.address, 300), pin: String(b.pin || '').replace(/\D/g, '').slice(0, 6), occupation, jobDetails: clean(b.jobDetails, 200),
     showOnSite: !!b.showOnSite, publicName: clean(b.publicName, 100), blurb: clean(b.blurb, 200), website: website || '', logo: logo || '',
     adminNote: String(b.adminNote || '').slice(0, 2000), updatedAt: now()
   });
@@ -278,17 +322,95 @@ router.put('/:id', can, async (req, res) => {
   res.json({ ...partnerSummary(p), password });
 });
 
-// Approve an application: activates the partner and creates a temporary password.
+// ---------- Application → verification → onboarding ----------
+const link = (path, token) => `${siteUrl()}${path}/${token}`;
+// True when the email is really being sent (not only logged because email is not set up).
+const queued = (e) => !!e && e.status !== 'not-sent';
+
+// 1. Approve an application. The applicant gets an email; staff call them next.
 router.post('/:id/approve', can, async (req, res) => {
   const p = findPartner(req.params.id);
   if (!p) return res.status(404).json({ error: 'Not found' });
-  p.status = 'active';
+  if (!['applied', 'rejected'].includes(p.status)) throw new ValidationError({ status: 'Only new or rejected applications can be approved.' });
+  p.status = 'approved';
   p.approvedAt = now();
   p.approvedBy = req.admin.username;
-  const password = setPassword(p);
+  const email = sendEmail('partner-application-approved', p.email, { name: p.name }, { partnerId: p.id });
   audit(req, 'approve', 'partners', p.id, p.name);
   await db.write();
-  res.json({ partner: partnerSummary(p), password });
+  res.json({ partner: partnerSummary(p), emailed: queued(email) });
+});
+
+// 2. Send (or send again) the verification link. Also used to ask for documents again.
+router.post('/:id/verification-link', can, async (req, res) => {
+  const p = findPartner(req.params.id);
+  if (!p) return res.status(404).json({ error: 'Not found' });
+  if (!['approved', 'verifying'].includes(p.status)) throw new ValidationError({ status: 'Approve the application first.' });
+  const note = clean(req.body?.note, 500);
+  if (p.status === 'verifying') {
+    p.verification.history = [...(p.verification.history || []), { at: now(), by: req.admin.username, action: 'asked to resubmit', note }];
+    p.verification.submittedAt = '';
+    p.status = 'approved';
+  }
+  const { token, expiresAt } = issueLink(p, 'verification', 14);
+  Object.assign(p.verification, { sentAt: now(), sentBy: req.admin.username, note });
+  const url = link('/partners/verify', token);
+  const email = sendEmail('partner-verification-request', p.email, { name: p.name, link: url, note, expires: longDate(expiresAt) }, { partnerId: p.id });
+  audit(req, 'verification_link', 'partners', p.id, p.name);
+  await db.write();
+  res.json({ link: url, expiresAt, emailed: queued(email), partner: partnerSummary(p) });
+});
+
+// Image or PDF the partner uploaded. Staff only, never cached.
+router.get('/:id/documents/:docId', can, (req, res) => {
+  const p = findPartner(req.params.id);
+  const d = p?.verification?.documents?.find((x) => x.id === req.params.docId);
+  const file = d && docPath(p.id, d);
+  if (!file) return res.status(404).json({ error: 'Not found' });
+  res.set({ 'Cache-Control': 'no-store', 'Content-Security-Policy': "default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; sandbox", 'Content-Disposition': 'inline' });
+  res.type(d.mime).sendFile(file);
+});
+
+function welcome(p) {
+  const { token, expiresAt } = issueLink(p, 'passwordSetup', 7);
+  const url = link('/partner/set-password', token);
+  const email = sendEmail('partner-onboarded', p.email, { name: p.name, code: p.code, link: url, expires: longDate(expiresAt) }, { partnerId: p.id });
+  return { url, emailed: queued(email) };
+}
+
+// 3. Documents checked: the partner becomes active. They get a welcome email with a link to set
+// their password, and staff also get a temporary password to send on WhatsApp.
+router.post('/:id/onboard', can, async (req, res) => {
+  const p = findPartner(req.params.id);
+  if (!p) return res.status(404).json({ error: 'Not found' });
+  if (p.status !== 'verifying' && !(req.body?.skipVerification && ['applied', 'approved'].includes(p.status))) {
+    throw new ValidationError({ status: 'The partner has not sent their documents yet.' });
+  }
+  p.verification ||= {};
+  p.verification.reviewedAt = now();
+  p.verification.reviewedBy = req.admin.username;
+  if (req.body?.skipVerification) p.verification.skipped = true;
+  p.status = 'active';
+  p.approvedAt ||= now();
+  p.approvedBy ||= req.admin.username;
+  p.onboardedAt = now();
+  const password = setPassword(p);
+  const w = welcome(p);
+  audit(req, 'onboard', 'partners', p.id, `${p.name}${req.body?.skipVerification ? ' (without verification)' : ''}`);
+  await db.write();
+  contentChanged();
+  res.json({ partner: partnerSummary(p), password, setupLink: w.url, emailed: w.emailed });
+});
+
+// Send the welcome email again with a new set-password link (e.g. after email was set up).
+router.post('/:id/welcome-email', can, async (req, res) => {
+  const p = findPartner(req.params.id);
+  if (!p) return res.status(404).json({ error: 'Not found' });
+  if (p.status !== 'active') throw new ValidationError({ status: 'Only active partners can sign in.' });
+  const w = welcome(p);
+  audit(req, 'welcome_email', 'partners', p.id, p.name);
+  await db.write();
+  res.json({ setupLink: w.url, emailed: w.emailed });
 });
 
 router.post('/:id/reset-password', can, async (req, res) => {
@@ -308,6 +430,7 @@ router.delete('/:id', can, async (req, res) => {
     throw new ValidationError({ id: 'This partner has earned commission. Pause the account instead of deleting it, so the records stay.' });
   }
   db.data.partners = db.data.partners.filter((x) => x.id !== p.id);
+  deleteDocs(p.id);
   db.data.partnerSales = db.data.partnerSales.filter((s) => s.partnerId !== p.id);
   audit(req, 'delete', 'partners', p.id, p.name);
   await db.write();

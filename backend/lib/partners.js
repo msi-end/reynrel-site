@@ -8,8 +8,22 @@
 import crypto from 'crypto';
 import { db } from '../db/lowdb.js';
 import { ValidationError } from './validate.js';
+import { renderMarkdown } from './markdown.js';
+import { DEFAULT_AGREEMENT } from './partnerAgreement.js';
 
-export const PARTNER_STATUSES = [['applied', 'New application'], ['active', 'Active'], ['paused', 'Paused'], ['rejected', 'Rejected']];
+// applied → approved (verification link sent) → verifying (documents in) → active
+export const PARTNER_STATUSES = [
+  ['applied', 'New application'], ['approved', 'Approved · verification pending'], ['verifying', 'Documents to check'],
+  ['active', 'Active'], ['paused', 'Paused'], ['rejected', 'Rejected']
+];
+export const OCCUPATIONS = [['job', 'Job'], ['business', 'Business'], ['freelancer', 'Freelancer'], ['student', 'Student'], ['other', 'Other']];
+export const STATES = [
+  'Andaman and Nicobar Islands', 'Andhra Pradesh', 'Arunachal Pradesh', 'Assam', 'Bihar', 'Chandigarh', 'Chhattisgarh',
+  'Dadra and Nagar Haveli and Daman and Diu', 'Delhi', 'Goa', 'Gujarat', 'Haryana', 'Himachal Pradesh', 'Jammu and Kashmir',
+  'Jharkhand', 'Karnataka', 'Kerala', 'Ladakh', 'Lakshadweep', 'Madhya Pradesh', 'Maharashtra', 'Manipur', 'Meghalaya',
+  'Mizoram', 'Nagaland', 'Odisha', 'Puducherry', 'Punjab', 'Rajasthan', 'Sikkim', 'Tamil Nadu', 'Telangana', 'Tripura',
+  'Uttar Pradesh', 'Uttarakhand', 'West Bengal'
+];
 export const PARTNER_TYPES = [
   ['referral', 'Refer customers'],
   ['reseller', 'IT shop / reseller'],
@@ -25,11 +39,23 @@ export const PROGRAM_DEFAULTS = {
   minWithdrawal: 5000,
   payoutDays: 7,
   showPartners: true,
-  headline: 'Earn money for every business you bring to Reyven.',
-  subheadline: 'Know a shop, restaurant or salon that still bills by hand? Refer them. We give the demo, install the software and support them. You earn a commission on every sale.',
+  headline: 'Earn extra income selling business software.',
+  subheadline: 'Sell Reyven’s billing and business software alongside your job, business or studies. We give the demos, set up the software and support the customer. You earn on every sale.',
   rates: {},
-  reviewed: false
+  reviewed: false,
+  // Average earning per sale used for the estimates on the partner page. 0 = work it out from the
+  // commission per product (or ₹3,000 while the commission amounts are still the starting numbers).
+  estimatePerSale: 0,
+  notifyEmail: '',
+  agreement: DEFAULT_AGREEMENT,
+  agreementVersion: 1,
+  agreementUpdatedAt: ''
 };
+export const OLD_HEADLINES = {
+  headline: 'Earn money for every business you bring to Reyven.',
+  subheadline: 'Know a shop, restaurant or salon that still bills by hand? Refer them. We give the demo, install the software and support them. You earn a commission on every sale.'
+};
+export const EXAMPLE_PER_SALE = 3000;
 
 const round = (n) => Math.round(Number(n) || 0);
 export const money = (n) => `₹${round(n).toLocaleString('en-IN')}`;
@@ -86,6 +112,23 @@ export function newCode() {
   }
 }
 
+// One-time links (verification form, set your password). Only a hash of the token is stored.
+export const tokenHash = (raw) => crypto.createHash('sha256').update(String(raw || '')).digest('hex');
+export function issueLink(p, kind, days) {
+  const raw = crypto.randomBytes(24).toString('base64url');
+  const expiresAt = new Date(Date.now() + days * 864e5).toISOString();
+  p[kind] = { ...(p[kind] || {}), tokenHash: tokenHash(raw), expiresAt };
+  return { token: raw, expiresAt };
+}
+export function findByLink(kind, raw) {
+  if (!/^[A-Za-z0-9_-]{20,64}$/.test(String(raw || ''))) return null;
+  const h = tokenHash(raw);
+  return db.data.partners.find((p) => p[kind]?.tokenHash && crypto.timingSafeEqual(Buffer.from(p[kind].tokenHash), Buffer.from(h))) || null;
+}
+export const linkExpired = (p, kind) => !p[kind]?.expiresAt || new Date(p[kind].expiresAt) < new Date();
+export const longDate = (iso) => new Date(iso).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Kolkata' });
+export const occupationLabel = (k) => OCCUPATIONS.find(([x]) => x === k)?.[1] || '';
+
 export function tempPassword() {
   const alphabet = 'abcdefghjkmnpqrstuvwxyz23456789';
   return Array.from(crypto.randomBytes(10), (b) => alphabet[b % alphabet.length]).join('').replace(/(.{5})/, '$1-');
@@ -115,6 +158,29 @@ export function profileInput(b, { requireAll = true } = {}) {
   if (!out.phone) errors.phone = 'Enter a valid 10-digit mobile number.';
   if (out.email && !EMAIL_RE.test(out.email)) errors.email = 'Enter a valid email address.';
   if (requireAll && out.city.length < 2) errors.city = 'Please enter your city.';
+  if (Object.keys(errors).length) throw new ValidationError(errors);
+  return out;
+}
+
+/** The public application form (and admin edits of an application). */
+export function applicationInput(b) {
+  const errors = {};
+  const occ = OCCUPATIONS.some(([k]) => k === b.occupation) ? b.occupation : '';
+  const out = {
+    name: clean(b.name, 100), phone: indianMobile(b.phone), email: clean(b.email, 150).toLowerCase(),
+    address: text(b.address, 300).replace(/\n/g, ', '), city: clean(b.city, 80), state: clean(b.state, 60), pin: String(b.pin || '').replace(/\D/g, '').slice(0, 6),
+    occupation: occ, businessName: occ === 'business' ? clean(b.businessName, 150) : '', jobDetails: occ === 'job' ? clean(b.jobDetails, 200) : ''
+  };
+  if (out.name.length < 2) errors.name = 'Please enter your full name.';
+  if (!out.phone) errors.phone = 'Enter a valid 10-digit mobile number.';
+  if (!EMAIL_RE.test(out.email)) errors.email = 'Enter a valid email address.';
+  if (out.address.length < 5) errors.address = 'Enter your house, street and area.';
+  if (out.city.length < 2) errors.city = 'Enter your city or town.';
+  if (!out.state) errors.state = 'Choose your state.';
+  if (!/^[1-9]\d{5}$/.test(out.pin)) errors.pin = 'Enter your 6-digit PIN code.';
+  if (!occ) errors.occupation = 'Choose what you do now.';
+  if (occ === 'business' && out.businessName.length < 2) errors.businessName = 'Enter your business name.';
+  if (occ === 'job' && out.jobDetails.length < 2) errors.jobDetails = 'Enter your role and where you work.';
   if (Object.keys(errors).length) throw new ValidationError(errors);
   return out;
 }
@@ -157,8 +223,10 @@ export function saleInput(b, { partner } = {}) {
 export function partnerSummary(p) {
   return {
     id: p.id, code: p.code, name: p.name, phone: p.phone, email: p.email || '', city: p.city || '', state: p.state || '',
-    businessName: p.businessName || '', type: p.type, status: p.status, showOnSite: !!p.showOnSite, createdAt: p.createdAt,
-    approvedAt: p.approvedAt || '', lastLoginAt: p.lastLoginAt || '', source: p.source || '', utm: p.utm || {}, wallet: wallet(p.id)
+    businessName: p.businessName || '', type: p.type, occupation: p.occupation || '', jobDetails: p.jobDetails || '',
+    status: p.status, showOnSite: !!p.showOnSite, createdAt: p.createdAt,
+    approvedAt: p.approvedAt || '', lastLoginAt: p.lastLoginAt || '', source: p.source || '', utm: p.utm || {}, wallet: wallet(p.id),
+    verificationSentAt: p.verification?.sentAt || '', verificationSubmittedAt: p.verification?.submittedAt || ''
   };
 }
 
@@ -184,20 +252,39 @@ export function partnerSelf(p) {
   };
 }
 
-/** Public data for the partner page: per-product commission and partners shown on the website. */
+/** Products partners can sell (published, with a commission set). */
+function partnerProducts() {
+  return db.data.products.filter((x) => x.status === 'published' && rateFor(null, x.id)).sort((a, b) => (a.order ?? 999) - (b.order ?? 999));
+}
+
+/**
+ * Average earning per sale for the estimates on the partner page. The commission per product is
+ * never sent to the website: only this average, which the calculator multiplies by sales a month.
+ */
+export function estimatePerSale() {
+  const pr = program();
+  if (Number(pr.estimatePerSale) > 0) return { perSale: round(pr.estimatePerSale), from: 'set' };
+  if (!pr.reviewed) return { perSale: EXAMPLE_PER_SALE, from: 'example' };
+  const list = partnerProducts().map((x) => commissionFor(rateFor(null, x.id))).filter((n) => n > 0);
+  return list.length ? { perSale: round(list.reduce((a, n) => a + n, 0) / list.length), from: 'average' } : { perSale: 0, from: 'none' };
+}
+
+/** Public data for the partner page: products to sell, the earnings estimate, partners shown on the site. */
 export function publicProgram() {
   const pr = program();
-  const products = db.data.products.filter((x) => x.status === 'published').sort((a, b) => (a.order ?? 999) - (b.order ?? 999)).map((x) => {
-    const rate = rateFor(null, x.id);
-    if (!rate) return null;
-    return { id: x.id, name: x.name, slug: x.slug, logo: x.logo || '', icon: x.icon || 'Boxes', tagline: x.tagline || '', type: rate.type, value: rate.value, price: rate.price, perSale: commissionFor(rate) };
-  }).filter(Boolean);
+  const products = partnerProducts().map((x) => ({ id: x.id, name: x.name, slug: x.slug, logo: x.logo || '', icon: x.icon || 'Boxes', tagline: x.tagline || '' }));
   const partners = pr.showPartners ? db.data.partners.filter((p) => p.status === 'active' && p.showOnSite).map((p) => ({
     id: p.id, name: p.publicName || p.businessName || p.name, city: p.city || '', state: p.state || '', logo: p.logo || '', website: p.website || '',
     blurb: p.blurb || '', type: PARTNER_TYPES.find(([k]) => k === p.type)?.[1] || ''
   })) : [];
   return {
     minWithdrawal: pr.minWithdrawal, payoutDays: pr.payoutDays, headline: pr.headline, subheadline: pr.subheadline,
-    products, partners, types: PARTNER_TYPES
+    products, partners, estimatePerSale: estimatePerSale().perSale, occupations: OCCUPATIONS, states: STATES
   };
+}
+
+/** The partnership agreement, as shown on /partners/terms and in the verification form. */
+export function publicAgreement() {
+  const pr = program();
+  return { version: pr.agreementVersion || 1, updatedAt: pr.agreementUpdatedAt || '', html: renderMarkdown(pr.agreement || DEFAULT_AGREEMENT) };
 }

@@ -25,9 +25,11 @@ function isActive(to, location) {
   const [path, qs] = to.split('?');
   const full = `/admin${path ? `/${path}` : ''}`;
   if (!path) return location.pathname === '/admin' || location.pathname === '/admin/';
-  if (qs) return location.pathname === full && location.search.includes(qs);
-  // "Partners" is active on the list (without the applications filter) and on a partner's page.
-  if (path === 'partners') return (location.pathname === full && !location.search.includes('status=applied')) || location.pathname.startsWith(`${full}/`);
+  // "Applications" covers new applications, pending verification and documents to check.
+  const appTab = /status=(applied|approved|verifying)/.test(location.search);
+  if (qs) return location.pathname === full && (qs === 'status=applied' ? appTab : location.search.includes(qs));
+  // "Partners" is active on the list (without an applications filter) and on a partner's page.
+  if (path === 'partners') return (location.pathname === full && !appTab) || location.pathname.startsWith(`${full}/`);
   return location.pathname === full || location.pathname.startsWith(`${full}/`);
 }
 
